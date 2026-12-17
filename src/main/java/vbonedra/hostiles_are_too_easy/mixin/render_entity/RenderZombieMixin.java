@@ -41,7 +41,7 @@ public abstract class RenderZombieMixin {
 
         boolean isPhase = hasCelestialType(celestialType, CelestialData.GroupZombie.PHASE.bit());
         boolean isPlague = hasCelestialType(celestialType, CelestialData.GroupZombie.PLAGUE.bit());
-        int celestialSubtype = CelestialSubtypeGetter.getCelestialSubtype(par1EntityZombie);
+        int celestialSubtype = CelestialTracker.getCelestialSubtype(par1EntityZombie);
         byte plagueSubtype = (byte) (celestialSubtype & 0xFF);
 
         if (isPlague) {

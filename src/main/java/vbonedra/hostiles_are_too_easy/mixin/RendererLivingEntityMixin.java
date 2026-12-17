@@ -5,6 +5,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTracker;
 import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
 
@@ -12,7 +13,7 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 
-import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasCelestialType;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.*;
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
 
 @Mixin(RendererLivingEntity.class)

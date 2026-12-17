@@ -6,6 +6,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTracker;
 import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
 
 import javax.imageio.ImageIO;
@@ -24,7 +25,7 @@ public abstract class RenderSilverfishMixin {
         if (par1EntitySilverfish.worldObj == null) return;
 
         int celestialType = CelestialTracker.getCelestialType(par1EntitySilverfish);
-        int celestialSubtype = CelestialSubtypeGetter.getCelestialSubtype(par1EntitySilverfish);
+        int celestialSubtype = CelestialTracker.getCelestialSubtype(par1EntitySilverfish);
 
         if (hasCelestialType(celestialType, CelestialData.GroupSilverfish.BLOCKFISH.bit())) {
             int metadata = 0;

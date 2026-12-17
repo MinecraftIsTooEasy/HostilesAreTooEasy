@@ -77,16 +77,16 @@ public class CelestialTracker {
         return CelestialData.celestialTypeUnset;
     }
 
-//    public static int getCelestialSubtype(Entity entity) {
-//        if (entity instanceof ICelestialType iCelestialType) {
-//            int type = iCelestialType.HATE$getCelestialSubtype();
-//            if (type != CelestialData.Unset) return type;
-//        }
-//        if (entity.worldObj != null && entity.worldObj.isRemote) {
-//            Integer cached = clientCelestialSubtypeMap.get(entity.entityId);
-//            if (cached != null) return cached;
-//        }
-//        return CelestialData.Unset;
-//    }
+    public static int getCelestialSubtype(Entity entity) {
+        if (entity instanceof ICelestialType iCelestialType) {
+            int type = iCelestialType.HATE$getCelestialSubtype();
+            if (type != CelestialData.celestialSubtypeUnset) return type;
+        }
+        if (entity.worldObj != null && entity.worldObj.isRemote) {
+            Integer cached = clientCelestialSubtypeMap.get(entity.entityId);
+            if (cached != null) return cached;
+        }
+        return CelestialData.celestialSubtypeUnset;
+    }
 
 }
