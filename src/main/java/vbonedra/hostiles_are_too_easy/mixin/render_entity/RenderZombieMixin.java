@@ -11,8 +11,7 @@ import vbonedra.hostiles_are_too_easy.network.C2SRequestCelestialSubtype;
 import vbonedra.hostiles_are_too_easy.network.C2SRequestCelestialType;
 import vbonedra.hostiles_are_too_easy.network.CelestialSubtypeGetter;
 import vbonedra.hostiles_are_too_easy.network.CelestialTypeGetter;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialSubtypeCache;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeCache;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeTracker;
 import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
 import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.*;
 
@@ -35,15 +34,15 @@ public abstract class RenderZombieMixin {
 
         int entityId = par1EntityZombie.entityId;
 
-        if (!CelestialTypeCache.clientCelestialTypeMap.containsKey(entityId)) {
-            if (!CelestialTypeCache.requestedEntities.contains(entityId) && par1EntityZombie.worldObj.isRemote) {
+        if (!CelestialTypeTracker.clientCelestialTypeMap.containsKey(entityId)) {
+            if (!CelestialTypeTracker.requestedEntities.contains(entityId) && par1EntityZombie.worldObj.isRemote) {
                 Network.sendToServer(new C2SRequestCelestialType(entityId));
-                CelestialTypeCache.requestedEntities.add(entityId);
+                CelestialTypeTracker.requestedEntities.add(entityId);
             }
             return;
         }
 
-        Integer typeObject = CelestialTypeCache.clientCelestialTypeMap.get(entityId);
+        Integer typeObject = CelestialTypeTracker.clientCelestialTypeMap.get(entityId);
         if (typeObject == null) return;
 
         int celestialType = CelestialTypeGetter.getCelestialType(par1EntityZombie);

@@ -8,9 +8,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vbonedra.hostiles_are_too_easy.network.C2SRequestCelestialType;
 import vbonedra.hostiles_are_too_easy.network.CelestialTypeGetter;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeTracker;
 import vbonedra.hostiles_are_too_easy.util.visual_util.ResourcePacker;
 import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.*;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeCache;
 
 import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.hasCelestialType;
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
@@ -30,15 +30,15 @@ public abstract class RenderSquidMixin {
 
         int entityId = squid.entityId;
 
-        if (!CelestialTypeCache.clientCelestialTypeMap.containsKey(entityId)) {
-            if (!CelestialTypeCache.requestedEntities.contains(entityId) && squid.worldObj.isRemote) {
+        if (!CelestialTypeTracker.clientCelestialTypeMap.containsKey(entityId)) {
+            if (!CelestialTypeTracker.requestedEntities.contains(entityId) && squid.worldObj.isRemote) {
                 Network.sendToServer(new C2SRequestCelestialType(entityId));
-                CelestialTypeCache.requestedEntities.add(entityId);
+                CelestialTypeTracker.requestedEntities.add(entityId);
             }
             return;
         }
 
-        Integer typeObject = CelestialTypeCache.clientCelestialTypeMap.get(entityId);
+        Integer typeObject = CelestialTypeTracker.clientCelestialTypeMap.get(entityId);
         if (typeObject == null) {
             return;
         }

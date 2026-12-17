@@ -3,7 +3,7 @@ package vbonedra.hostiles_are_too_easy.network;
 import net.minecraft.*;
 import moddedmite.rustedironcore.network.Packet;
 import moddedmite.rustedironcore.network.PacketByteBuf;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeCache;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeTracker;
 
 public class S2CResponseCelestialType implements Packet {
     private final int entityId;
@@ -28,7 +28,7 @@ public class S2CResponseCelestialType implements Packet {
     @Override
     public void apply(EntityPlayer player) {
         if (player != null && player.worldObj != null && player.worldObj.isRemote) {
-            CelestialTypeCache.receiveCelestialTypeFromServer(this.entityId, this.celestialType);
+            CelestialTypeTracker.receiveCelestialTypeFromServer(this.entityId, this.celestialType);
         }
     }
 

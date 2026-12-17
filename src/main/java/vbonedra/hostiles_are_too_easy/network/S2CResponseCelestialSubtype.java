@@ -4,7 +4,6 @@ import moddedmite.rustedironcore.network.Packet;
 import moddedmite.rustedironcore.network.PacketByteBuf;
 import net.minecraft.EntityPlayer;
 import net.minecraft.ResourceLocation;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialSubtypeCache;
 
 public class S2CResponseCelestialSubtype implements Packet {
     private final int entityId;

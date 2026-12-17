@@ -7,8 +7,8 @@ import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vbonedra.hostiles_are_too_easy.util.AchievementExtend;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.ICelestialType;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.IronGolemBlockType;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.IronGolemBlockType;
 
 import java.util.List;
 

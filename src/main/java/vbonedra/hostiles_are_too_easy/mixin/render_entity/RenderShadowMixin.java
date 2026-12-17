@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import moddedmite.rustedironcore.network.Network;
 import vbonedra.hostiles_are_too_easy.network.C2SRequestCelestialType;
 import vbonedra.hostiles_are_too_easy.network.CelestialTypeGetter;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeCache;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeTracker;
 import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
 import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD;
 
@@ -32,15 +32,15 @@ public abstract class RenderShadowMixin {
 
         int entityId = shadow.entityId;
 
-        if (!CelestialTypeCache.clientCelestialTypeMap.containsKey(entityId)) {
-            if (!CelestialTypeCache.requestedEntities.contains(entityId) && shadow.worldObj.isRemote) {
+        if (!CelestialTypeTracker.clientCelestialTypeMap.containsKey(entityId)) {
+            if (!CelestialTypeTracker.requestedEntities.contains(entityId) && shadow.worldObj.isRemote) {
                 Network.sendToServer(new C2SRequestCelestialType(entityId));
-                CelestialTypeCache.requestedEntities.add(entityId);
+                CelestialTypeTracker.requestedEntities.add(entityId);
             }
             return;
         }
 
-        Integer typeObject = CelestialTypeCache.clientCelestialTypeMap.get(entityId);
+        Integer typeObject = CelestialTypeTracker.clientCelestialTypeMap.get(entityId);
         if (typeObject == null) {
             return;
         }

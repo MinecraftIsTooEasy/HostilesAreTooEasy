@@ -4,7 +4,7 @@ import moddedmite.rustedironcore.network.Network;
 import moddedmite.rustedironcore.network.Packet;
 import moddedmite.rustedironcore.network.PacketByteBuf;
 import net.minecraft.*;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.ICelestialType;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
 
 public record C2SRequestCelestialSubtype(int entityId) implements Packet {
 

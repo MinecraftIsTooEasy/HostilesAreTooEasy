@@ -6,8 +6,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.ICelestialType;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.IronGolemBlockType;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.IronGolemBlockType;
 
 import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.addCelestialType;
 
