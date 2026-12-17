@@ -6,19 +6,16 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import moddedmite.rustedironcore.network.Network;
-import vbonedra.hostiles_are_too_easy.network.C2SRequestCelestialType;
-import vbonedra.hostiles_are_too_easy.network.CelestialTypeGetter;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeTracker;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTracker;
 import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
-import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.hasCelestialType;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasCelestialType;
 
 @Mixin(RenderShadow.class)
 public abstract class RenderShadowMixin {
@@ -32,24 +29,20 @@ public abstract class RenderShadowMixin {
 
         int entityId = shadow.entityId;
 
-        if (!CelestialTypeTracker.clientCelestialTypeMap.containsKey(entityId)) {
-            if (!CelestialTypeTracker.requestedEntities.contains(entityId) && shadow.worldObj.isRemote) {
-                Network.sendToServer(new C2SRequestCelestialType(entityId));
-                CelestialTypeTracker.requestedEntities.add(entityId);
-            }
+        if (!CelestialTracker.clientCelestialTypeMap.containsKey(entityId)) {
             return;
         }
 
-        Integer typeObject = CelestialTypeTracker.clientCelestialTypeMap.get(entityId);
+        Integer typeObject = CelestialTracker.clientCelestialTypeMap.get(entityId);
         if (typeObject == null) {
             return;
         }
 
-        int celestialType = CelestialTypeGetter.getCelestialType(shadow);
+        int celestialType = CelestialTracker.getCelestialType(shadow);
         String templateTexture = cir.getReturnValue().getResourcePath();
         Minecraft mc = Minecraft.getMinecraft();
 
-        if (hasCelestialType(celestialType, CelestialTypeDataOLD.CelestialShadow.GLOOM.id)) {
+        if (hasCelestialType(celestialType, CelestialData.GroupShadow.GLOOM.bit())) {
             String cacheKeyFinal = new StringBuilder(templateTexture)
                     .append("_")
                     .append(GLOOM_RL.getResourcePath())
@@ -79,7 +72,7 @@ public abstract class RenderShadowMixin {
             if (dynamicResource != null) {
                 cir.setReturnValue(dynamicResource);
             }
-        } else if (hasCelestialType(celestialType, CelestialTypeDataOLD.CelestialShadow.SPECTRAL.id)) {
+        } else if (hasCelestialType(celestialType, CelestialData.GroupShadow.SPECTRAL.bit())) {
             String cacheKeyFinal = new StringBuilder(templateTexture)
                     .append("_")
                     .append(SPECTRAL_RL.getResourcePath())

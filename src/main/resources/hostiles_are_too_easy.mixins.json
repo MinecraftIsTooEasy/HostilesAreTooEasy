@@ -5,8 +5,8 @@
   "target": "DEFAULT",
   "mixins": [
     "EntityLivingBaseMixin",
+    "EntityLivingBaseMixinInitializeCelestial",
     "EntityMixin",
-    "MixinWorldClient",
     "RendererLivingEntityMixin",
     "achievement.BlockSkullMixin",
     "achievement.GuiAchievementMixin",
@@ -36,6 +36,8 @@
     "misc.ExplosionMixin",
     "misc.ItemEnderEyeMixin",
     "misc.WorldServerMixin",
+    "network.EntityTrackerEntryMixin",
+    "network.WorldMixin",
     "render_entity.RenderArachnidMixin",
     "render_entity.RenderCreeperMixin",
     "render_entity.RenderIronGolemMixin",

@@ -6,9 +6,8 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import vbonedra.hostiles_are_too_easy.network.CelestialTypeGetter;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
 import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -18,7 +17,7 @@ import java.util.Map;
 
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.getBlockTexturePath;
-import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.hasCelestialType;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasCelestialType;
 
 @Mixin(RenderCreeper.class)
 public abstract class RenderCreeperMixin {
@@ -29,9 +28,9 @@ public abstract class RenderCreeperMixin {
     private void getCreeperTextures(EntityCreeper par1EntityCreeper, CallbackInfoReturnable<ResourceLocation> cir) throws IOException {
         if (par1EntityCreeper.worldObj == null) return;
 
-        int celestialType = CelestialTypeGetter.getCelestialType(par1EntityCreeper);
+        int celestialType = CelestialTracker.getCelestialType(par1EntityCreeper);
 
-        if (hasCelestialType(celestialType, CelestialTypeDataOLD.CelestialCreeper.MIMIC.id)) {
+        if (hasCelestialType(celestialType, CelestialData.GroupCreeper.MIMIC.bit())) {
             int entityId = par1EntityCreeper.entityId;
 
             int blockX = MathHelper.floor_double(par1EntityCreeper.posX);
@@ -104,7 +103,7 @@ public abstract class RenderCreeperMixin {
                     templateTexture,
                     cacheKeyFinal,
                     (baseImg) -> {
-                        String blockTexPath = getBlockTexturePath(block, finalMetadata, "CelestialCreeper.MIMIC");
+                        String blockTexPath = getBlockTexturePath(block, finalMetadata, "GroupCreeper.MIMIC");
                         BufferedImage maskImg = ImageIO.read(mc.getResourceManager().getResource(new ResourceLocation(blockTexPath)).getInputStream());
                         return TexturePacker.maskTemplateWithPixelSourceByBrightness(
                                 maskImg,

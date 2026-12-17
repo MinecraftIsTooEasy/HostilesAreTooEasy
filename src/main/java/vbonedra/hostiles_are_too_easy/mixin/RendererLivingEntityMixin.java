@@ -5,15 +5,14 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import vbonedra.hostiles_are_too_easy.network.CelestialTypeGetter;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTracker;
 import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.*;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 
-import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.hasCelestialType;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasCelestialType;
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
 
 @Mixin(RendererLivingEntity.class)
@@ -34,7 +33,7 @@ public abstract class RendererLivingEntityMixin {
 
     @ModifyVariable(method = "renderModelGlowing(Lnet/minecraft/EntityLivingBase;FFFFFF)V", at = @At(value = "STORE"), ordinal = 0)
     private ResourceLocation renderModelGlowing_replaceForCustomTextures(ResourceLocation glowing_texture, EntityLivingBase par1EntityLivingBase) throws IOException {
-        int celestialType = CelestialTypeGetter.getCelestialType(par1EntityLivingBase);
+        int celestialType = CelestialTracker.getCelestialType(par1EntityLivingBase);
 
         if (par1EntityLivingBase instanceof EntitySkeleton skeleton) {
             if (skeleton.isBoneLord()) {
@@ -55,7 +54,7 @@ public abstract class RendererLivingEntityMixin {
             }
         }
         if (par1EntityLivingBase instanceof EntitySquid) {
-            if (hasCelestialType(celestialType, CelestialSquid.GLOW.id)) {
+            if (hasCelestialType(celestialType, GroupSquid.GLOW.bit())) {
                 if (cacheResourceLocation.containsKey(SQUID_CACHE_KEY)) {
                     return cacheResourceLocation.get(SQUID_CACHE_KEY);
                 }
@@ -81,7 +80,7 @@ public abstract class RendererLivingEntityMixin {
             }
         }
         if (par1EntityLivingBase instanceof EntityGhoul) {
-            if (hasCelestialType(celestialType, CelestialGhoul.VAMPIRIC.id)) {
+            if (hasCelestialType(celestialType, GroupGhoul.VAMPIRIC.bit())) {
                 if (cacheResourceLocation.containsKey(GHOUL_CACHE_KEY)) {
                     return cacheResourceLocation.get(GHOUL_CACHE_KEY);
                 }
@@ -107,7 +106,7 @@ public abstract class RendererLivingEntityMixin {
             }
         }
         if (par1EntityLivingBase instanceof EntityShadow) {
-            if (hasCelestialType(celestialType, CelestialShadow.GLOOM.id)) {
+            if (hasCelestialType(celestialType, GroupShadow.GLOOM.bit())) {
                 if (cacheResourceLocation.containsKey(SHADOW_CACHE_KEY)) {
                     return cacheResourceLocation.get(SHADOW_CACHE_KEY);
                 }

@@ -6,15 +6,14 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import vbonedra.hostiles_are_too_easy.network.CelestialTypeGetter;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
 import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 
-import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.hasCelestialType;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasCelestialType;
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
 
 @Mixin(RenderSkeleton.class)
@@ -25,9 +24,9 @@ public abstract class RenderSkeletonMixin {
     private void func_110860_a(EntitySkeleton par1EntitySkeleton, CallbackInfoReturnable<ResourceLocation> cir) throws IOException {
         if (par1EntitySkeleton.worldObj == null) return;
 
-        int celestialType = CelestialTypeGetter.getCelestialType(par1EntitySkeleton);
+        int celestialType = CelestialTracker.getCelestialType(par1EntitySkeleton);
 
-        if (hasCelestialType(celestialType, CelestialTypeDataOLD.CelestialSkeleton.WITHERED.id)) {
+        if (hasCelestialType(celestialType, CelestialData.GroupSkeleton.WITHERED.bit())) {
             String templateTexture = cir.getReturnValue().getResourcePath();
 
             String cacheKeyFinal = new StringBuilder(templateTexture)

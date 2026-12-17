@@ -6,11 +6,11 @@ import net.fabricmc.api.ModInitializer;
 import net.xiaoyu233.fml.ModResourceManager;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import vbonedra.hostiles_are_too_easy.network.HATEBackgroundNetwork;
+import vbonedra.hostiles_are_too_easy.network.HATENetwork;
 
 public class HostilesAreTooEasyMod implements ModInitializer {
     public static final String MOD_ID = "hostiles_are_too_easy";
-    public static final String MOD_ID_COMPACT = "hate";
+    public static final String MOD_ID_ACRONYM = "hate";
     public static final String MOD_NAME = "HostilesAreTooEasy";
 
     public static final Logger HATE_LOGGER = LogManager.getLogger(MOD_NAME);
@@ -18,7 +18,7 @@ public class HostilesAreTooEasyMod implements ModInitializer {
     @Override
     public void onInitialize() {
         HATE_LOGGER.info("Zombies are Too Easy! Creepers are Too Easy! Phase Spiders are Too Easy! Too Easy! Too Easy! Too Easy!");
-        HATEBackgroundNetwork.init();
+        HATENetwork.init();
         ModResourceManager.addResourcePackDomain(MOD_ID);
 
 

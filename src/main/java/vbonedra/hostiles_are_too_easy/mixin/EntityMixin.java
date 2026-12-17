@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
 
-import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.*;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.*;
 
 @Mixin(Entity.class)
 public abstract class EntityMixin {
@@ -73,8 +73,8 @@ public abstract class EntityMixin {
             return;
         }
 
-
-        cir.setReturnValue(getPrefix(entity, celestialType) + name);
+        // TODO: write CelestialData.getPrefixedName(...)
+//        cir.setReturnValue(getPrefix(entity, celestialType) + name);
 
     }
 

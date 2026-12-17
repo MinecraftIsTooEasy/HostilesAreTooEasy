@@ -5,10 +5,10 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
 
-import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.hasCelestialType;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasCelestialType;
 
 @Mixin(EntityPhaseSpider.class)
 public abstract class EntityPhaseSpiderMixin extends EntityMob implements ICelestialType {
@@ -18,7 +18,7 @@ public abstract class EntityPhaseSpiderMixin extends EntityMob implements ICeles
 
     @Inject(method = "tryTeleportTo(DDD)Z", at = @At("RETURN"))
     private void tryTeleportTo(double pos_x, double pos_y, double pos_z, CallbackInfoReturnable<Boolean> cir) {
-        if (hasCelestialType(this.HATE$getCelestialType(), CelestialTypeDataOLD.CelestialArachnid.WARP.id)) {
+        if (hasCelestialType(this.HATE$getCelestialType(), CelestialData.GroupArachnid.WARP.bit())) {
             if (cir.getReturnValue()) {
 
                 double searchRadius = 4.0D;

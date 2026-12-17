@@ -6,16 +6,15 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import vbonedra.hostiles_are_too_easy.network.CelestialTypeGetter;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
 import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
-import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.hasCelestialType;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasCelestialType;
 
 @Mixin(RenderArachnid.class)
 public abstract class RenderArachnidMixin {
@@ -25,9 +24,9 @@ public abstract class RenderArachnidMixin {
     private void getArachnidTextures(EntityArachnid par1EntityArachnid, CallbackInfoReturnable<ResourceLocation> cir) throws IOException {
         if (par1EntityArachnid.worldObj == null) return;
 
-        int celestialType = CelestialTypeGetter.getCelestialType(par1EntityArachnid);
+        int celestialType = CelestialTracker.getCelestialType(par1EntityArachnid);
 
-        if (hasCelestialType(celestialType, CelestialTypeDataOLD.CelestialArachnid.WARP.id)) {
+        if (hasCelestialType(celestialType, CelestialData.GroupArachnid.WARP.bit())) {
             String templateTexture = cir.getReturnValue().getResourcePath();
 
             String cacheKeyFinal = new StringBuilder(WARP_RL.getResourcePath())

@@ -1,18 +1,15 @@
 package vbonedra.hostiles_are_too_easy.mixin.render_entity;
 
-import moddedmite.rustedironcore.network.Network;
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import vbonedra.hostiles_are_too_easy.network.C2SRequestCelestialType;
-import vbonedra.hostiles_are_too_easy.network.CelestialTypeGetter;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeTracker;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTracker;
 import vbonedra.hostiles_are_too_easy.util.visual_util.ResourcePacker;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.*;
 
-import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.hasCelestialType;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasCelestialType;
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
 
 @Mixin(RenderSquid.class)
@@ -30,22 +27,18 @@ public abstract class RenderSquidMixin {
 
         int entityId = squid.entityId;
 
-        if (!CelestialTypeTracker.clientCelestialTypeMap.containsKey(entityId)) {
-            if (!CelestialTypeTracker.requestedEntities.contains(entityId) && squid.worldObj.isRemote) {
-                Network.sendToServer(new C2SRequestCelestialType(entityId));
-                CelestialTypeTracker.requestedEntities.add(entityId);
-            }
+        if (!CelestialTracker.clientCelestialTypeMap.containsKey(entityId)) {
             return;
         }
 
-        Integer typeObject = CelestialTypeTracker.clientCelestialTypeMap.get(entityId);
+        Integer typeObject = CelestialTracker.clientCelestialTypeMap.get(entityId);
         if (typeObject == null) {
             return;
         }
 
-        int celestialType = CelestialTypeGetter.getCelestialType(squid);
+        int celestialType = CelestialTracker.getCelestialType(squid);
 
-        if (hasCelestialType(celestialType, CelestialShadow.GLOOM.id)) {
+        if (hasCelestialType(celestialType, CelestialData.GroupShadow.GLOOM.bit())) {
             String templateTexture = cir.getReturnValue().getResourcePath();
 
             String cacheKeyFinal = new StringBuilder("squid_")

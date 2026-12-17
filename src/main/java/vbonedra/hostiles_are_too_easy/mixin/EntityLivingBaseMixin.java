@@ -13,115 +13,31 @@ import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.IronGolemBlockT
 import java.util.List;
 
 import static vbonedra.hostiles_are_too_easy.util.DifficultyMode.get_difficulty_level;
-import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.*;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.*;
 
 @Mixin(EntityLivingBase.class)
 public abstract class EntityLivingBaseMixin extends Entity implements ICelestialType {
-
-    @Unique private int celestialType = celestialTypeUnset;
-    @Override public int HATE$getCelestialType() {
-        return this.celestialType;
-    }
-    @Override public void HATE$setCelestialType(int type) {
-        this.celestialType = type;
-    }
-    @Unique private int celestialSubtype = celestialSubtypeUnset;
-    @Override public int HATE$getCelestialSubtype() {
-        return this.celestialSubtype;
-    }
-    @Override public void HATE$setCelestialSubtype(int type) {
-        this.celestialSubtype = type;
-    }
+    
     public EntityLivingBaseMixin(World par1World) {
         super(par1World);
     }
 
-    @Inject(method = "applyEntityAttributes()V", at = @At("HEAD"))
-    private void applyEntityAttributes_celestialTypeInitialization(CallbackInfo ci) {
-        if (this.celestialType == celestialTypeUnset) {
-            // TODO: add canXray data
-            this.celestialType = celestialTypeVanilla;
-            World world = this.worldObj;
-            Object entity = this;
-            if (world != null && world.isWorldServer()) {
-                int difficulty = get_difficulty_level(world);
-                // TODO: dangerous, caused log spam cause chunk wasn't loaded, might be fixed by chunk check but still requires caution
-                boolean isLoaded = world.getChunkProvider().chunkExists(this.getChunkPosX(), this.getChunkPosZ());
-                double chanceLurkers = isLoaded && world.canBlockSeeTheSky(this.getBlockPosX(), this.getBlockPosY(), this.getBlockPosZ()) ? 0.05 : world.isOverworld() ? 0.1 : 0.2;
-                if (entity instanceof EntityPhaseSpider) {
-                    if (this.rand.nextFloat() < difficulty * chanceLurkers * 0.5) {
-                        this.celestialType = CelestialArachnid.WARP.id;
-                    }
-                }
-                else if (entity instanceof EntityCreeper) {
-//                    if (entity.getClass().getSimpleName().equals("EntityCreeper")) {
-//                        if (this.rand.nextFloat() < difficulty * 0.2) {
-//                            this.celestialType = CelestialCreeper_Fire;
-//                        }
-//                    }
-                    if (this.rand.nextFloat() < difficulty * 0.2) {
-                        this.celestialType = addCelestialType(this.celestialType, CelestialCreeper.MIMIC.id);
-                    }
-                }
-                else if (entity instanceof EntitySkeleton) {
-                    if (this.rand.nextFloat() < (difficulty - (world.isOverworld() ? 1 : 0)) * chanceLurkers) {
-                        this.celestialType = CelestialSkeleton.WITHERED.id;
-                    }
-                }
-                else if (entity instanceof EntityZombie) {
-                    if (true || this.rand.nextFloat() < (difficulty + 1) * chanceLurkers * 0.5) {
-                        this.celestialType = addCelestialType(this.celestialType, CelestialZombie.PHASE.id);
-                    }
-                    if (true || this.rand.nextFloat() < difficulty * chanceLurkers) {
-                        this.celestialType = addCelestialType(this.celestialType, CelestialZombie.PLAGUE.id);
-                        this.celestialSubtype = (byte) this.rand.nextInt(256);
-                    }
-                }
-                else if (entity instanceof EntityGhoul) {
-                    if (this.rand.nextFloat() < (difficulty + 1) * chanceLurkers) {
-                        this.celestialType = CelestialGhoul.VAMPIRIC.id;
-                    }
-                }
-                else if (entity instanceof EntityShadow) {
-                    if (this.rand.nextFloat() < (difficulty + 1) * 0.1) {
-                        this.celestialType = CelestialShadow.GLOOM.id;
-                    }
-                    if (this.rand.nextFloat() < difficulty * 0.1) {
-                        this.celestialType = CelestialShadow.SPECTRAL.id;
-                    }
-                }
-                else if (entity instanceof EntitySquid) {
-                    if (this.rand.nextFloat() < (difficulty + 1) * 0.1) {
-                        this.celestialType = CelestialSquid.GLOW.id;
-                    }
-                }
-                else if (entity instanceof EntityInvisibleStalker) {
-                    if (entity.getClass().getSimpleName().equals("EntityInvisibleStalker")) {
-                        if (this.rand.nextFloat() < difficulty * 0.05) {
-                            this.celestialType = CelestialInvisibleStalker.MIRROR.id;
-                        }
-                    }
-                }
+    // TODO: NineChallenges max health buff implementation
+//    @ModifyVariable(method = "setEntityAttribute(Lnet/minecraft/Attribute;D)Lnet/minecraft/AttributeInstance;", at = @At("HEAD"), ordinal = 0, argsOnly = true)
+//    private double setEntityAttribute(double value, Attribute attribute) {
+//        Object entity = this;
+//        int celestialType = this.HATE$getCelestialType();
+//
+//        if (attribute == SharedMonsterAttributes.maxHealth) {
+//            if (entity instanceof EntitySkeleton) {
+//                if (hasCelestialType(celestialType, GroupSkeleton.WITHERED.bit())) return value * 2.0D;
+//            }
+//        }
+//
+//        return value;
+//    }
 
-            }
-        }
-    }
-
-    @ModifyVariable(method = "setEntityAttribute(Lnet/minecraft/Attribute;D)Lnet/minecraft/AttributeInstance;", at = @At("HEAD"), ordinal = 0, argsOnly = true)
-    private double setEntityAttribute(double value, Attribute attribute) {
-        Object entity = this;
-        int celestialType = this.HATE$getCelestialType();
-
-        if (attribute == SharedMonsterAttributes.maxHealth) {
-            if (entity instanceof EntitySkeleton) {
-                if (hasCelestialType(celestialType, CelestialSkeleton.WITHERED.id)) return value * 2.0D;
-            }
-        }
-
-        return value;
-    }
-
-
+    // TODO: this must be dynamic aka there must be constructor for Celestial.class which also sets xp multiplier
     @Inject(method = "getExperienceValue()I", at = @At("RETURN"), cancellable = true, remap = false)
     private void getExperienceValue(CallbackInfoReturnable<Integer> cir) {
         Object entity = this;
@@ -131,24 +47,24 @@ public abstract class EntityLivingBaseMixin extends Entity implements ICelestial
             if (celestialType != celestialTypeVanilla) cir.setReturnValue(cir.getReturnValue() * 2);
         }
         else if (entity instanceof EntityZombie) {
-            if (hasCelestialType(celestialType, CelestialZombie.PHASE.id)) cir.setReturnValue(cir.getReturnValue() * 2);
-            if (hasCelestialType(celestialType, CelestialZombie.PLAGUE.id)) cir.setReturnValue(cir.getReturnValue() * 2);
+            if (hasCelestialType(celestialType, GroupZombie.PHASE.bit())) cir.setReturnValue(cir.getReturnValue() * 2);
+            if (hasCelestialType(celestialType, GroupZombie.PLAGUE.bit())) cir.setReturnValue(cir.getReturnValue() * 2);
         }
         else if (entity instanceof EntityCreeper) {
-            if (hasCelestialType(celestialType, CelestialCreeper.MIMIC.id)) cir.setReturnValue(cir.getReturnValue() * 2);
+            if (hasCelestialType(celestialType, GroupCreeper.MIMIC.bit())) cir.setReturnValue(cir.getReturnValue() * 2);
         }
         else if (entity instanceof EntityGhoul) {
-            if (hasCelestialType(celestialType, CelestialGhoul.VAMPIRIC.id)) cir.setReturnValue(cir.getReturnValue() * 2);
+            if (hasCelestialType(celestialType, GroupGhoul.VAMPIRIC.bit())) cir.setReturnValue(cir.getReturnValue() * 2);
         }
         else if (entity instanceof EntityShadow) {
-            if (hasCelestialType(celestialType, CelestialShadow.GLOOM.id)) cir.setReturnValue(cir.getReturnValue() * 2);
-            if (hasCelestialType(celestialType, CelestialShadow.SPECTRAL.id)) cir.setReturnValue(cir.getReturnValue() * 2);
+            if (hasCelestialType(celestialType, GroupShadow.GLOOM.bit())) cir.setReturnValue(cir.getReturnValue() * 2);
+            if (hasCelestialType(celestialType, GroupShadow.SPECTRAL.bit())) cir.setReturnValue(cir.getReturnValue() * 2);
         }
         else if (entity instanceof EntitySquid) {
-            if (hasCelestialType(celestialType, CelestialSquid.GLOW.id)) cir.setReturnValue(cir.getReturnValue() * 2);
+            if (hasCelestialType(celestialType, GroupSquid.GLOW.bit())) cir.setReturnValue(cir.getReturnValue() * 2);
         }
         else if (entity instanceof EntityInvisibleStalker) {
-            if (hasCelestialType(celestialType, CelestialInvisibleStalker.MIRROR.id)) cir.setReturnValue(cir.getReturnValue() * 2);
+            if (hasCelestialType(celestialType, GroupInvisibleStalker.MIRROR.bit())) cir.setReturnValue(cir.getReturnValue() * 2);
         }
 
     }
@@ -166,7 +82,7 @@ public abstract class EntityLivingBaseMixin extends Entity implements ICelestial
             }
         }
         if (entity instanceof EntityGhoul) {
-            if (hasCelestialType(celestialType, CelestialGhoul.VAMPIRIC.id)) cir.setReturnValue(cir.getReturnValue() + 4);
+            if (hasCelestialType(celestialType, GroupGhoul.VAMPIRIC.bit())) cir.setReturnValue(cir.getReturnValue() + 4);
         }
         else if (entity instanceof EntitySilverfish) {
             if (celestialType > 0) {
@@ -201,28 +117,13 @@ public abstract class EntityLivingBaseMixin extends Entity implements ICelestial
             Entity attacker = damage.getResponsibleEntity();
             if (attacker instanceof EntityZombie && attacker instanceof ICelestialType) {
                 int celestialType = ((ICelestialType) attacker).HATE$getCelestialType();
-                if (hasCelestialType(celestialType, CelestialZombie.PLAGUE.id)) {
+                if (hasCelestialType(celestialType, GroupZombie.PLAGUE.bit())) {
                     EntityLivingBase victim = (EntityLivingBase) (Object) this;
                     victim.addPotionEffect(new PotionEffect(Potion.poison.id, 480, 0));
                 }
             }
         }
     }
-
-    @Inject(method = "writeEntityToNBT(Lnet/minecraft/NBTTagCompound;)V", at = @At("RETURN"))
-    private void writeEntityToNBT(NBTTagCompound par1NBTTagCompound, CallbackInfo ci) {
-        par1NBTTagCompound.setInteger("HATECelestialType", this.HATE$getCelestialType());
-        par1NBTTagCompound.setInteger("HATECelestialSubtype", this.HATE$getCelestialSubtype());
-    }
-
-    @Inject(method = "readEntityFromNBT(Lnet/minecraft/NBTTagCompound;)V", at = @At("RETURN"))
-    private void readEntityFromNBT(NBTTagCompound par1NBTTagCompound, CallbackInfo ci) {
-        if (par1NBTTagCompound.hasKey("HATECelestialType")) {
-            this.HATE$setCelestialType(par1NBTTagCompound.getInteger("HATECelestialType"));
-            this.HATE$setCelestialSubtype(par1NBTTagCompound.getInteger("HATECelestialSubtype"));
-        }
-    }
-
 
     @Inject(method = "onDeath(Lnet/minecraft/DamageSource;)V", at = @At("HEAD"))
     private void onDeath(DamageSource damageSource, CallbackInfo ci) {
@@ -263,7 +164,7 @@ public abstract class EntityLivingBaseMixin extends Entity implements ICelestial
                 }
             }
             if ((Object) this instanceof EntityInvisibleStalker) {
-                if (this.HATE$getCelestialType() == CelestialInvisibleStalker.MIRROR.id) {
+                if (this.HATE$getCelestialType() == GroupInvisibleStalker.MIRROR.bit()) {
                     for (int slot = 0; slot <= 4; slot++) {
                         this.setCurrentItemOrArmor(slot, null);
                     }

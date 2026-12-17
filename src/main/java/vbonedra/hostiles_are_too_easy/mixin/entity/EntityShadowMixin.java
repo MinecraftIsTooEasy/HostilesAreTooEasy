@@ -7,10 +7,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
 
-import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.hasCelestialType;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasCelestialType;
 
 @Mixin(EntityShadow.class)
 public abstract class EntityShadowMixin extends EntityMob implements ICelestialType {
@@ -22,7 +22,7 @@ public abstract class EntityShadowMixin extends EntityMob implements ICelestialT
     @Inject(method = "isAIEnabled", at = @At("RETURN"), cancellable = true)
     protected void isAIEnabled(CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValue() == false) {
-            cir.setReturnValue(hasCelestialType(this.HATE$getCelestialType(), CelestialTypeDataOLD.CelestialShadow.SPECTRAL.id));
+            cir.setReturnValue(hasCelestialType(this.HATE$getCelestialType(), CelestialData.GroupShadow.SPECTRAL.bit()));
         }
     }
 
@@ -34,7 +34,7 @@ public abstract class EntityShadowMixin extends EntityMob implements ICelestialT
         }
 
         int celestialType = this.HATE$getCelestialType();
-        if (hasCelestialType(celestialType, CelestialTypeDataOLD.CelestialShadow.GLOOM.id)) {
+        if (hasCelestialType(celestialType, CelestialData.GroupShadow.GLOOM.bit())) {
             if (result.entityWasNegativelyAffected() && target instanceof EntityPlayer player) {
                 player.vision_dimming += target.getAsEntityLivingBase().getAmountAfterResistance(2.0F, 4);
             }
@@ -65,7 +65,7 @@ public abstract class EntityShadowMixin extends EntityMob implements ICelestialT
     public void onLivingUpdate(CallbackInfo ci) {
         if (this.onServer()) {
             int celestialType = this.HATE$getCelestialType();
-            if (hasCelestialType(celestialType, CelestialTypeDataOLD.CelestialShadow.GLOOM.id)) {
+            if (hasCelestialType(celestialType, CelestialData.GroupShadow.GLOOM.bit())) {
                 int lightLevel = this.worldObj.getBlockLightValue(
                         MathHelper.floor_double(this.posX),
                         MathHelper.floor_double(this.posY),
@@ -80,7 +80,7 @@ public abstract class EntityShadowMixin extends EntityMob implements ICelestialT
                 this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setAttribute(speedModifier);
                 this.getEntityAttribute(SharedMonsterAttributes.attackDamage).setAttribute(damageModifier);
             }
-            if (hasCelestialType(celestialType, CelestialTypeDataOLD.CelestialShadow.SPECTRAL.id)) {
+            if (hasCelestialType(celestialType, CelestialData.GroupShadow.SPECTRAL.bit())) {
                 if (this.onServer() && this.getHealth() > 0.0F) {
                     int ticks_existed_with_offset = this.getTicksExistedWithOffset();
                     if ((this.getTarget() != null || this.fleeing) && ticks_existed_with_offset % 10 == 0 && this.rand.nextInt(3) == 0) {
