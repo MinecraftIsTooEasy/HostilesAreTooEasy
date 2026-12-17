@@ -90,7 +90,6 @@ public abstract class EntityShadowMixin extends EntityMob implements ICelestialT
                             if (n > 1) {
                                 int path_index_advancement = MathHelper.clamp_int(this.rand.nextInt(n), 1, 4);
                                 PathPoint path_point = path.getPathPointFromCurrentIndex(path_index_advancement);
-                                System.out.println("0");
                                 if ((double)path_point.distanceSqTo(this) > (double)3.0F && this.tryTeleportTo((double)path_point.xCoord + (double)0.5F, path_point.yCoord, (double)path_point.zCoord + (double)0.5F)) {
                                     path.setCurrentPathIndex(path.getCurrentPathIndex() + path_index_advancement - 1);
                                 }

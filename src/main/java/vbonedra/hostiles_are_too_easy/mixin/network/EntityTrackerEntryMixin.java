@@ -9,6 +9,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import vbonedra.hostiles_are_too_easy.network.S2CSendCelestialSubtype;
 import vbonedra.hostiles_are_too_easy.network.S2CSendCelestialType;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
@@ -32,6 +33,7 @@ public class EntityTrackerEntryMixin {
         if (celestialType == CelestialData.celestialTypeUnset) return;
 
         Network.sendToClient(par1EntityPlayerMP, new S2CSendCelestialType(this.myEntity.entityId, celestialType));
+        Network.sendToClient(par1EntityPlayerMP, new S2CSendCelestialSubtype(this.myEntity.entityId, celestialType));
     }
 
 

@@ -6,16 +6,13 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTracker;
 import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
 
-import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasAnyCelestialType;
-import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasCelestialType;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.*;
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
 
 @Mixin(RenderZombie.class)
@@ -24,7 +21,7 @@ public abstract class RenderZombieMixin {
     @Unique private static final ResourceLocation PLAGUE_RL = new ResourceLocation("textures/items/spider_eye_fermented.png");
 
     @Inject(method = "func_110863_a(Lnet/minecraft/EntityZombie;)Lnet/minecraft/ResourceLocation;", at = @At("RETURN"), cancellable = true)
-    private void func_110863_a(EntityZombie par1EntityZombie, CallbackInfoReturnable<ResourceLocation> cir) throws IOException {
+    private void func_110863_a(EntityZombie par1EntityZombie, CallbackInfoReturnable<ResourceLocation> cir) {
         if (par1EntityZombie.worldObj == null) return;
 
         int entityId = par1EntityZombie.entityId;
@@ -39,17 +36,10 @@ public abstract class RenderZombieMixin {
         int celestialType = CelestialTracker.getCelestialType(par1EntityZombie);
         if (!hasAnyCelestialType(celestialType)) return;
 
-        boolean isPhase = hasCelestialType(celestialType, CelestialData.GroupZombie.PHASE.bit());
-        boolean isPlague = hasCelestialType(celestialType, CelestialData.GroupZombie.PLAGUE.bit());
+        boolean isPhase = hasCelestialType(celestialType, GroupZombie.PHASE.bit());
+        boolean isPlague = hasCelestialType(celestialType, GroupZombie.PLAGUE.bit());
         int celestialSubtype = CelestialTracker.getCelestialSubtype(par1EntityZombie);
         byte plagueSubtype = (byte) (celestialSubtype & 0xFF);
-
-        if (isPlague) {
-            if (!CelestialTracker.clientCelestialSubtypeMap.containsKey(entityId)) {
-                return;
-            }
-            if (CelestialTracker.clientCelestialSubtypeMap.get(entityId) == null) return;
-        }
 
         String templateTexture = cir.getReturnValue().getResourcePath();
 

@@ -73,7 +73,7 @@ public abstract class EntityLivingBaseMixinInitializeCelestial extends Entity im
 //                        }
 //                    }
                 if (this.rand.nextFloat() < difficulty * 0.2) {
-                    celestialTypePlanned = addCelestialType(this.celestialType, GroupCreeper.MIMIC.bit());
+                    celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupCreeper.MIMIC.bit());
                 }
             }
             else if (entity instanceof EntitySkeleton) {
@@ -83,11 +83,11 @@ public abstract class EntityLivingBaseMixinInitializeCelestial extends Entity im
             }
             else if (entity instanceof EntityZombie) {
                 if (true || this.rand.nextFloat() < (difficulty + 1) * chanceLurkers * 0.5) {
-                    celestialTypePlanned = addCelestialType(this.celestialType, GroupZombie.PHASE.bit());
+                    celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupZombie.PHASE.bit());
                 }
                 if (true || this.rand.nextFloat() < difficulty * chanceLurkers) {
-                    celestialTypePlanned = addCelestialType(this.celestialType, GroupZombie.PLAGUE.bit());
-                    this.celestialSubtype = (byte) this.rand.nextInt(256);
+                    celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupZombie.PLAGUE.bit());
+                    celestialSubtypePlanned = (byte) this.rand.nextInt(256);
                 }
             }
             else if (entity instanceof EntityGhoul) {
@@ -118,6 +118,8 @@ public abstract class EntityLivingBaseMixinInitializeCelestial extends Entity im
 
             HATE$setCelestialType(celestialTypePlanned);
             HATE$setCelestialSubtype(celestialSubtypePlanned);
+
+
 
         }
     }

@@ -37,6 +37,7 @@
     "misc.ItemEnderEyeMixin",
     "misc.WorldServerMixin",
     "network.EntityTrackerEntryMixin",
+    "network.MinecraftMixin",
     "network.WorldMixin",
     "render_entity.RenderArachnidMixin",
     "render_entity.RenderCreeperMixin",

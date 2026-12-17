@@ -1,22 +1,12 @@
 package vbonedra.hostiles_are_too_easy.util.celestial_type;
 
+import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
 import net.minecraft.Entity;
 import net.minecraft.Minecraft;
 
-import java.util.HashMap;
-import java.util.Map;
-
-// mob spawns
-// -> server send client data
-// -> client stores data
-// mob dies
-// -> client clears data DONE
-
-
-
 public class CelestialTracker {
-    public static final Map<Integer, Integer> clientCelestialTypeMap = new HashMap<>();
-    public static final Map<Integer, Integer> clientCelestialSubtypeMap = new HashMap<>();
+    public static final Int2IntOpenHashMap clientCelestialTypeMap = new Int2IntOpenHashMap();
+    public static final Int2IntOpenHashMap clientCelestialSubtypeMap = new Int2IntOpenHashMap();
 
     public static void receiveCelestialTypeFromServer(int entityId, int type) {
         clientCelestialTypeMap.put(entityId, type);
@@ -70,8 +60,8 @@ public class CelestialTracker {
         }
 
         if (entity.worldObj != null && entity.worldObj.isRemote) {
-            Integer cached = clientCelestialTypeMap.get(entity.entityId);
-            if (cached != null) return cached;
+            int cached = clientCelestialTypeMap.get(entity.entityId);
+            if (cached != 0) return cached;
         }
 
         return CelestialData.celestialTypeUnset;
@@ -83,8 +73,8 @@ public class CelestialTracker {
             if (type != CelestialData.celestialSubtypeUnset) return type;
         }
         if (entity.worldObj != null && entity.worldObj.isRemote) {
-            Integer cached = clientCelestialSubtypeMap.get(entity.entityId);
-            if (cached != null) return cached;
+            int cached = clientCelestialSubtypeMap.get(entity.entityId);
+            if (cached != 0) return cached;
         }
         return CelestialData.celestialSubtypeUnset;
     }

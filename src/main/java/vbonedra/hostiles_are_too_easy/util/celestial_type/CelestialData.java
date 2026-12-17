@@ -30,9 +30,6 @@ public class CelestialData {
         public Celestial(int bit, String langKey) {
             this((byte) bit, langKey);
         }
-        public int mask() {
-            return 1 << bit;
-        }
     }
 
     public static class GroupEntity {
@@ -310,6 +307,9 @@ public class CelestialData {
         return celestialType | (1 << celestialTypeTarget);
     }
 
+    public static boolean hasAnyCelestialSubtype(int celestialSubtype) {
+        return celestialSubtype != celestialSubtypeUnset && celestialSubtype != celestialSubtypeVanilla;
+    }
 
     // TODO: getNameWithPrefix
 
