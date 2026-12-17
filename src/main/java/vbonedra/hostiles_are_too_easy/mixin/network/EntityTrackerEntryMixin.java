@@ -20,14 +20,18 @@ public class EntityTrackerEntryMixin {
     @Shadow public Entity myEntity;
 
     @Inject(method = "tryStartWachingThis", at = @At(value = "TAIL"))
-    private void tryStartWatchingThis_SendChampionType(ServerPlayer player, CallbackInfo ci) {
-        if (player == null || player.isDead || player.playerNetServerHandler == null) return;
+    private void tryStartWachingThis_SendCelestialType(ServerPlayer par1EntityPlayerMP, CallbackInfo ci) {
+        if (par1EntityPlayerMP == null
+                || par1EntityPlayerMP.worldObj == null
+                || par1EntityPlayerMP.isDead
+                || par1EntityPlayerMP.playerNetServerHandler == null
+        ) return;
         if (!(this.myEntity instanceof ICelestialType iCelestialType)) return;
 
-        int celestialType = ((ICelestialType) this.myEntity).HATE$getCelestialType();
+        int celestialType = iCelestialType.HATE$getCelestialType();
         if (celestialType == CelestialData.celestialTypeUnset) return;
 
-        Network.sendToClient(player, new S2CSendCelestialType(this.myEntity.entityId, celestialType));
+        Network.sendToClient(par1EntityPlayerMP, new S2CSendCelestialType(this.myEntity.entityId, celestialType));
     }
 
 

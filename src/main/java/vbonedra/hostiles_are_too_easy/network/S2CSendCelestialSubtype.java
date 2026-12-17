@@ -23,7 +23,7 @@ public class S2CSendCelestialSubtype implements Packet {
     @Override
     public void write(PacketByteBuf buf) {
         buf.writeInt(this.entityId);
-        buf.writeByte(this.celestialSubtype);
+        buf.writeInt(this.celestialSubtype);
     }
 
     @Override

@@ -29,7 +29,7 @@
     "fishmodloader": ">=3.4.0",
     "minecraft": "1.6.4-mite",
     "java": ">=17",
-    "rusted_iron_core": ">=1.6.2",
+    "rusted_iron_core": ">=1.5.7",
     "achievement_lib": ">=1.0.5"
   },
   "suggests": {
