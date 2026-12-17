@@ -8,14 +8,14 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vbonedra.hostiles_are_too_easy.network.CelestialTypeGetter;
 import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeData;
+import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
-import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeData.hasCelestialType;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.hasCelestialType;
 
 @Mixin(RenderArachnid.class)
 public abstract class RenderArachnidMixin {
@@ -27,7 +27,7 @@ public abstract class RenderArachnidMixin {
 
         int celestialType = CelestialTypeGetter.getCelestialType(par1EntityArachnid);
 
-        if (hasCelestialType(celestialType, CelestialTypeData.CelestialArachnid.WARP.id)) {
+        if (hasCelestialType(celestialType, CelestialTypeDataOLD.CelestialArachnid.WARP.id)) {
             String templateTexture = cir.getReturnValue().getResourcePath();
 
             String cacheKeyFinal = new StringBuilder(WARP_RL.getResourcePath())

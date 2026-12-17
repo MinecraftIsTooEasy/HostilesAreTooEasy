@@ -2,10 +2,9 @@ package vbonedra.hostiles_are_too_easy.network;
 
 import moddedmite.rustedironcore.network.Network;
 import net.minecraft.Entity;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeCache;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
+import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeCache;
 
-import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeData.celestialTypeVanilla;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.celestialTypeVanilla;
 
 public class CelestialTypeGetter {
 

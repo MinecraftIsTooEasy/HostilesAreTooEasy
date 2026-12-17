@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vbonedra.hostiles_are_too_easy.network.CelestialTypeGetter;
 import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeData;
+import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -18,7 +18,7 @@ import java.util.Map;
 
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.getBlockTexturePath;
-import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeData.hasCelestialType;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.hasCelestialType;
 
 @Mixin(RenderCreeper.class)
 public abstract class RenderCreeperMixin {
@@ -31,7 +31,7 @@ public abstract class RenderCreeperMixin {
 
         int celestialType = CelestialTypeGetter.getCelestialType(par1EntityCreeper);
 
-        if (hasCelestialType(celestialType, CelestialTypeData.CelestialCreeper.MIMIC.id)) {
+        if (hasCelestialType(celestialType, CelestialTypeDataOLD.CelestialCreeper.MIMIC.id)) {
             int entityId = par1EntityCreeper.entityId;
 
             int blockX = MathHelper.floor_double(par1EntityCreeper.posX);

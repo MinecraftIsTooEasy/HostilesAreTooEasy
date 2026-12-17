@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeCache;
+import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeCache;
 
 @Mixin(WorldClient.class)
 public class MixinWorldClient {

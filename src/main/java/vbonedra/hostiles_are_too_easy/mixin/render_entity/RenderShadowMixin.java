@@ -9,16 +9,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import moddedmite.rustedironcore.network.Network;
 import vbonedra.hostiles_are_too_easy.network.C2SRequestCelestialType;
 import vbonedra.hostiles_are_too_easy.network.CelestialTypeGetter;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeCache;
+import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeCache;
 import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeData;
+import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
-import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeData.hasCelestialType;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.hasCelestialType;
 
 @Mixin(RenderShadow.class)
 public abstract class RenderShadowMixin {
@@ -49,7 +49,7 @@ public abstract class RenderShadowMixin {
         String templateTexture = cir.getReturnValue().getResourcePath();
         Minecraft mc = Minecraft.getMinecraft();
 
-        if (hasCelestialType(celestialType, CelestialTypeData.CelestialShadow.GLOOM.id)) {
+        if (hasCelestialType(celestialType, CelestialTypeDataOLD.CelestialShadow.GLOOM.id)) {
             String cacheKeyFinal = new StringBuilder(templateTexture)
                     .append("_")
                     .append(GLOOM_RL.getResourcePath())
@@ -79,7 +79,7 @@ public abstract class RenderShadowMixin {
             if (dynamicResource != null) {
                 cir.setReturnValue(dynamicResource);
             }
-        } else if (hasCelestialType(celestialType, CelestialTypeData.CelestialShadow.SPECTRAL.id)) {
+        } else if (hasCelestialType(celestialType, CelestialTypeDataOLD.CelestialShadow.SPECTRAL.id)) {
             String cacheKeyFinal = new StringBuilder(templateTexture)
                     .append("_")
                     .append(SPECTRAL_RL.getResourcePath())

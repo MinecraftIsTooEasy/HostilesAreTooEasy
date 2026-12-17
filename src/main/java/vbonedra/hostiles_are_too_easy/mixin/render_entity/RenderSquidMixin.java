@@ -9,11 +9,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vbonedra.hostiles_are_too_easy.network.C2SRequestCelestialType;
 import vbonedra.hostiles_are_too_easy.network.CelestialTypeGetter;
 import vbonedra.hostiles_are_too_easy.util.visual_util.ResourcePacker;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeData.*;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeCache;
-import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
+import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.*;
+import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeCache;
 
-import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeData.hasCelestialType;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.hasCelestialType;
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
 
 @Mixin(RenderSquid.class)

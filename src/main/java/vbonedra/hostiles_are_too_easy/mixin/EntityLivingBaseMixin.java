@@ -7,13 +7,13 @@ import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vbonedra.hostiles_are_too_easy.util.AchievementExtend;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.IronGolemBlockType;
+import vbonedra.hostiles_are_too_easy.util.celestial_type_old.ICelestialType;
+import vbonedra.hostiles_are_too_easy.util.celestial_type_old.IronGolemBlockType;
 
 import java.util.List;
 
 import static vbonedra.hostiles_are_too_easy.util.DifficultyMode.get_difficulty_level;
-import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeData.*;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.*;
 
 @Mixin(EntityLivingBase.class)
 public abstract class EntityLivingBaseMixin extends Entity implements ICelestialType {

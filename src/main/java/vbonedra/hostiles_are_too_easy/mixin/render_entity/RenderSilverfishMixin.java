@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vbonedra.hostiles_are_too_easy.network.CelestialSubtypeGetter;
 import vbonedra.hostiles_are_too_easy.network.CelestialTypeGetter;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeData;
+import vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD;
 import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
 
 import javax.imageio.ImageIO;
@@ -15,7 +15,7 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.getBlockTexturePath;
-import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTypeData.hasCelestialType;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type_old.CelestialTypeDataOLD.hasCelestialType;
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
 
 @Mixin(RenderSilverfish.class)
@@ -28,7 +28,7 @@ public abstract class RenderSilverfishMixin {
         int celestialType = CelestialTypeGetter.getCelestialType(par1EntitySilverfish);
         int celestialSubtype = CelestialSubtypeGetter.getCelestialSubtype(par1EntitySilverfish);
 
-        if (hasCelestialType(celestialType, CelestialTypeData.CelestialSilverfish.BLOCKFISH.id)) {
+        if (hasCelestialType(celestialType, CelestialTypeDataOLD.CelestialSilverfish.BLOCKFISH.id)) {
             int metadata = 0;
             int biomeTint = -1;
             Block block = Block.blocksList[celestialSubtype];
