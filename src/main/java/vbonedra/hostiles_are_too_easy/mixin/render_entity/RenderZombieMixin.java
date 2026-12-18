@@ -30,11 +30,10 @@ public abstract class RenderZombieMixin {
             return;
         }
 
-        Integer typeObject = CelestialTracker.clientCelestialTypeMap.get(entityId);
-        if (typeObject == null) return;
+        if (CelestialTracker.clientCelestialTypeMap.get(entityId) == 0) return;
 
         int celestialType = CelestialTracker.getCelestialType(par1EntityZombie);
-        if (!hasAnyCelestialType(celestialType)) return;
+        if (hasNoCelestialType(celestialType)) return;
 
         boolean isPhase = hasCelestialType(celestialType, GroupZombie.PHASE.bit());
         boolean isPlague = hasCelestialType(celestialType, GroupZombie.PLAGUE.bit());

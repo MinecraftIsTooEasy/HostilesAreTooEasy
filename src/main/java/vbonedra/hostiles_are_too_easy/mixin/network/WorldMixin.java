@@ -13,7 +13,8 @@ public abstract class WorldMixin {
     @Inject(method = "removeEntity(Lnet/minecraft/Entity;)V", at = @At("HEAD"))
     private void removeEntity_ClearCelestialCached(Entity par1Entity, CallbackInfo ci) {
         if (par1Entity != null && par1Entity.worldObj != null && par1Entity.worldObj.isRemote) {
-            CelestialTracker.remove(par1Entity.entityId);
+            // TODO: add config toggle
+//            CelestialTracker.remove(par1Entity.entityId);
         }
     }
 }

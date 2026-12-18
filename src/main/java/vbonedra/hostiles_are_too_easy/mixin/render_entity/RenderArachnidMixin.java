@@ -19,7 +19,7 @@ import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.h
 
 @Mixin(RenderArachnid.class)
 public abstract class RenderArachnidMixin {
-    @Unique private static final ResourceLocation WARP_RL = new ResourceLocation("textures/items/blocks/wool_colored_lime.png");
+    @Unique private static final ResourceLocation WARP_RL = new ResourceLocation("textures/blocks/wool_colored_lime.png");
 
     @Inject(method = "getArachnidTextures(Lnet/minecraft/EntityArachnid;)Lnet/minecraft/ResourceLocation;", at = @At("RETURN"), cancellable = true)
     private void getArachnidTextures(EntityArachnid par1EntityArachnid, CallbackInfoReturnable<ResourceLocation> cir) throws IOException {

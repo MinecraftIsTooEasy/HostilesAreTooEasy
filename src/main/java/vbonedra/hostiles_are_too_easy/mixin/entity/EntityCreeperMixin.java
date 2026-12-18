@@ -87,8 +87,8 @@ public abstract class EntityCreeperMixin extends Entity implements ICelestialTyp
     }
 
 
-@Inject(method = "onUpdate()V", at = @At("HEAD"))
-private void onUpdate_jumpBeforeExploding(CallbackInfo ci){
+    @Inject(method = "onUpdate()V", at = @At("HEAD"))
+    private void onUpdate_jumpBeforeExploding(CallbackInfo ci){
     EntityCreeper creeper = (EntityCreeper) (Object)this;
     if (this.timeSinceIgnited == (this.fuseTime - 8) && creeper.getCreeperState() == 1) {
         EntityLivingBase target = creeper.getAttackTarget();
