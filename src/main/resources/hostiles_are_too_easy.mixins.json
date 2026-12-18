@@ -8,10 +8,7 @@
     "EntityLivingBaseMixinInitializeCelestial",
     "EntityMixin",
     "EntityMixinNames",
-    "RendererLivingEntityMixin",
     "achievement.BlockSkullMixin",
-    "achievement.GuiAchievementMixin",
-    "achievement.ServerConfigurationManagerMixin",
     "ai.EntityAIArrowAttackMixin",
     "ai.EntityAIAttackOnCollideMixin",
     "ai.EntityAICreeperSwellMixin",
@@ -38,16 +35,20 @@
     "misc.ItemEnderEyeMixin",
     "misc.WorldServerMixin",
     "network.EntityTrackerEntryMixin",
-    "network.MinecraftMixin",
-    "network.WorldMixin",
-    "render_entity.RenderArachnidMixin",
-    "render_entity.RenderCreeperMixin",
-    "render_entity.RenderIronGolemMixin",
-    "render_entity.RenderShadowMixin",
-    "render_entity.RenderSilverfishMixin",
-    "render_entity.RenderSkeletonMixin",
-    "render_entity.RenderSquidMixin",
-    "render_entity.RenderZombieMixin"
+    "network.WorldMixin"
+  ],
+  "client": [
+    "achievement.ServerConfigurationManagerMixin",
+    "client.render.RendererLivingEntityMixin",
+    "client.render.entity.RenderArachnidMixin",
+    "client.render.entity.RenderCreeperMixin",
+    "client.render.entity.RenderIronGolemMixin",
+    "client.render.entity.RenderShadowMixin",
+    "client.render.entity.RenderSilverfishMixin",
+    "client.render.entity.RenderSkeletonMixin",
+    "client.render.entity.RenderSquidMixin",
+    "client.render.entity.RenderZombieMixin",
+    "client.MinecraftMixin"
   ],
   "injectors": {
     "defaultRequire": 1

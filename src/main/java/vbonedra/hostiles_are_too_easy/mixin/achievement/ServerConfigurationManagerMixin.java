@@ -12,9 +12,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ServerConfigurationManagerMixin {
 
     @Inject(method = "playerLoggedIn(Lnet/minecraft/ServerPlayer;)V", at = @At("RETURN"))
-    private void playerLoggedIn_grantAchievement(ServerPlayer player, CallbackInfo ci) {
-        if (player != null && AchievementExtend.normalMode != null) {
-            player.addStat(AchievementExtend.normalMode, 1);
+    private void playerLoggedIn_grantAchievement(ServerPlayer par1EntityPlayerMP, CallbackInfo ci) {
+        if (par1EntityPlayerMP != null && AchievementExtend.normalMode != null) {
+            par1EntityPlayerMP.addStat(AchievementExtend.normalMode, 1);
         }
     }
 }
