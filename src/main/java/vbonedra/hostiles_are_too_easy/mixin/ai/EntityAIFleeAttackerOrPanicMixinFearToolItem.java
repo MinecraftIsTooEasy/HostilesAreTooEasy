@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.List;
 
 @Mixin(EntityAIFleeAttackerOrPanic.class)
-public class EntityAIFleeAttackerOrPanicMixin {
+public class EntityAIFleeAttackerOrPanicMixinFearToolItem {
 
     @Shadow private int panic_countdown;
     @Shadow public void startPanicking() {}

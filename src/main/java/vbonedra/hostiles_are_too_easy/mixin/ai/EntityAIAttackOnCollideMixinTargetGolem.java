@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(EntityAIAttackOnCollide.class)
-public class EntityAIAttackOnCollideMixin {
+public class EntityAIAttackOnCollideMixinTargetGolem {
 
     @Inject(method = "<init>(Lnet/minecraft/EntityCreature;Ljava/lang/Class;DZ)V", at = @At("RETURN"))
     private void init_addGolemTarget(EntityCreature par1EntityCreature, Class par2Class, double par3, boolean par5, CallbackInfo ci) {

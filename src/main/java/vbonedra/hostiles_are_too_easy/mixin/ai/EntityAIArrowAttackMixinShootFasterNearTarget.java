@@ -3,6 +3,7 @@ package vbonedra.hostiles_are_too_easy.mixin.ai;
 import net.minecraft.EntityAIArrowAttack;
 import net.minecraft.EntityLiving;
 import net.minecraft.EntityLivingBase;
+import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -12,11 +13,11 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import static vbonedra.hostiles_are_too_easy.util.DifficultyMode.get_difficulty_level;
 
 @Mixin(EntityAIArrowAttack.class)
-public class EntityAIArrowAttackMixin {
+public class EntityAIArrowAttackMixinShootFasterNearTarget {
     @Final @Shadow private EntityLiving entityHost;
     @Shadow private EntityLivingBase attackTarget;
 
-    @Redirect(method = "updateTask", at = @At(value = "FIELD", target = "Lnet/minecraft/EntityAIArrowAttack;maxRangedAttackTime:I"))
+    @Redirect(method = "updateTask", at = @At(value = "FIELD", target = "Lnet/minecraft/EntityAIArrowAttack;maxRangedAttackTime:I", opcode = Opcodes.GETFIELD))
     private int updateTask(EntityAIArrowAttack entityAIArrowAttack) {
         int maxRangedAttackTime = entityAIArrowAttack.maxRangedAttackTime;
         if (this.attackTarget != null) {

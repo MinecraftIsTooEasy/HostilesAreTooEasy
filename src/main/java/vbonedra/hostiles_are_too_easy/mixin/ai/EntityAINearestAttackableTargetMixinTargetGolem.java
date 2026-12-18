@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(EntityAINearestAttackableTarget.class)
-public class EntityAINearestAttackableTargetMixin {
+public class EntityAINearestAttackableTargetMixinTargetGolem {
 
     @Inject(method = "<init>(Lnet/minecraft/EntityCreature;Ljava/lang/Class;IZZLnet/minecraft/IEntitySelector;)V", at = @At("RETURN"))
     private void init_addGolemTarget(EntityCreature par1EntityCreature, Class par2Class, int par3, boolean par4, boolean par5, IEntitySelector par6IEntitySelector, CallbackInfo ci) {
