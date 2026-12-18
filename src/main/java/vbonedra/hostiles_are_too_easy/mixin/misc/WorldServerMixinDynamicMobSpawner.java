@@ -11,13 +11,13 @@ import static vbonedra.hostiles_are_too_easy.util.DifficultyMode.get_difficulty_
 
 
 @Mixin(WorldServer.class)
-public abstract class WorldServerMixin extends World {
+public abstract class WorldServerMixinDynamicMobSpawner extends World {
 
     @Unique int nextIntSafe(int n) {
         return n > 0 ? this.rand.nextInt(n) : 0;
     }
 
-    public WorldServerMixin(ISaveHandler par1ISaveHandler, String par2Str, WorldProvider par3WorldProvider, WorldSettings par4WorldSettings, Profiler par5Profiler, ILogAgent par6ILogAgent, long world_creation_time, long total_world_time) {
+    public WorldServerMixinDynamicMobSpawner(ISaveHandler par1ISaveHandler, String par2Str, WorldProvider par3WorldProvider, WorldSettings par4WorldSettings, Profiler par5Profiler, ILogAgent par6ILogAgent, long world_creation_time, long total_world_time) {
         super(par1ISaveHandler, par2Str, par3WorldProvider, par4WorldSettings, par5Profiler, par6ILogAgent, world_creation_time, total_world_time);
     }
 
@@ -152,7 +152,7 @@ public abstract class WorldServerMixin extends World {
 ////                }
 ////            }
 //
-//            // TODO?: add EntitySlime.class to BiomeGenBase but don't spawn it in non swamp biomes in normal_mode
+//            // T O D O: add EntitySlime.class to BiomeGenBase but don't spawn it in non swamp biomes in normal_mode
 ////            if (entity_class == EntitySlime.class) {
 ////                if (!this.blockTypeIsAbove(Block.stone, x, y, z)) {
 ////                    cir.setReturnValue(entity_class);

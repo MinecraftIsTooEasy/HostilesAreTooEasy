@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Explosion.class)
-public abstract class ExplosionMixin {
+public abstract class ExplosionMixinCreeperOnFire {
 
     @Shadow public boolean isFlaming;
     @Shadow public Entity exploder;

@@ -7,8 +7,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(BiomeGenHell.class)
-public class BiomeGenHellMixin extends BiomeGenBase {
-    protected BiomeGenHellMixin(int par1) {
+public class BiomeGenHellMixinMoreHellishMobs extends BiomeGenBase {
+    protected BiomeGenHellMixinMoreHellishMobs(int par1) {
         super(par1);
     }
 

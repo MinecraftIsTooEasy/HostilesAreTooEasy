@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vbonedra.hostiles_are_too_easy.achievement_lib.HATEAchievementList;
 
 @Mixin(ItemEnderEye.class)
-public class ItemEnderEyeMixin {
+public class ItemEnderEyeMixinWitherRequirement {
     // TODO?: it doesn't need to be complex,
     //  but maybe it's better to make delay player-specific,
     //  so 2 players clicking frame won't interrupt each other, though who cares?
