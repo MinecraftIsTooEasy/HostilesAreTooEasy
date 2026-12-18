@@ -12,10 +12,10 @@ import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
 
-import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
 import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasCelestialType;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasNoCelestialType;
+import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
 
 @Mixin(RenderShadow.class)
 public abstract class RenderShadowMixin {
@@ -23,85 +23,57 @@ public abstract class RenderShadowMixin {
     @Unique private static final ResourceLocation SPECTRAL_RL = new ResourceLocation("textures/blocks/wool_colored_yellow.png");
 
     @Inject(method = "getEntityTexture(Lnet/minecraft/Entity;)Lnet/minecraft/ResourceLocation;", at = @At("RETURN"), cancellable = true)
-    private void getEntityTexture(Entity par1Entity, CallbackInfoReturnable<ResourceLocation> cir) throws IOException {
+    private void getEntityTexture(Entity par1Entity, CallbackInfoReturnable<ResourceLocation> cir) {
+        if (par1Entity.worldObj == null) return;
         if (!(par1Entity instanceof EntityShadow shadow)) return;
-        if (shadow.worldObj == null) return;
 
         int entityId = shadow.entityId;
 
-        if (!CelestialTracker.clientCelestialTypeMap.containsKey(entityId)) {
-            return;
-        }
-
-        Integer typeObject = CelestialTracker.clientCelestialTypeMap.get(entityId);
-        if (typeObject == null) {
-            return;
-        }
+        if (!CelestialTracker.clientCelestialTypeMap.containsKey(entityId)) return;
+        if (CelestialTracker.clientCelestialTypeMap.get(entityId) == 0) return;
 
         int celestialType = CelestialTracker.getCelestialType(shadow);
+        if (hasNoCelestialType(celestialType)) return;
+
+        boolean isGloom    = hasCelestialType(celestialType, CelestialData.GroupShadow.GLOOM.bit());
+        boolean isSpectral = hasCelestialType(celestialType, CelestialData.GroupShadow.SPECTRAL.bit());
+        if (!isGloom && !isSpectral) return;
+
         String templateTexture = cir.getReturnValue().getResourcePath();
+
+        StringBuilder sb = new StringBuilder(templateTexture);
+        if (isGloom)    sb.append("_").append(GLOOM_RL.getResourcePath());
+        if (isSpectral) sb.append("_").append(SPECTRAL_RL.getResourcePath());
+        String cacheKeyFinal = sb.toString();
+
+        if (cacheResourceLocation.containsKey(cacheKeyFinal)) {
+            cir.setReturnValue(cacheResourceLocation.get(cacheKeyFinal));
+            return;
+        }
+
         Minecraft mc = Minecraft.getMinecraft();
+        ResourceLocation dynamicResource = TexturePacker.getOrCreateInMemoryTexture(
+                templateTexture,
+                cacheKeyFinal,
+                (baseImg) -> {
+                    BufferedImage current = baseImg;
 
-        if (hasCelestialType(celestialType, CelestialData.GroupShadow.GLOOM.bit())) {
-            String cacheKeyFinal = new StringBuilder(templateTexture)
-                    .append("_")
-                    .append(GLOOM_RL.getResourcePath())
-                    .toString();
-
-            if (cacheResourceLocation.containsKey(cacheKeyFinal)) {
-                cir.setReturnValue(cacheResourceLocation.get(cacheKeyFinal));
-                return;
-            }
-
-            ResourceLocation dynamicResource = TexturePacker.getOrCreateInMemoryTexture(
-                    templateTexture,
-                    cacheKeyFinal,
-                    (baseImg) -> {
-                        BufferedImage maskImg = ImageIO.read(mc.getResourceManager().getResource(GLOOM_RL).getInputStream());
-                        return TexturePacker.maskTemplateWithPixelSourceByBrightness(
-                                maskImg,
-                                baseImg,
-                                1.0F,
-                                15.0F,
-                                -1,
-                                false
-                        );
+                    if (isGloom) {
+                        BufferedImage mask = ImageIO.read(mc.getResourceManager().getResource(GLOOM_RL).getInputStream());
+                        current = TexturePacker.maskTemplateWithPixelSourceByBrightness(mask, current, 1.0F, 15.0F, -1, false);
                     }
-            );
 
-            if (dynamicResource != null) {
-                cir.setReturnValue(dynamicResource);
-            }
-        } else if (hasCelestialType(celestialType, CelestialData.GroupShadow.SPECTRAL.bit())) {
-            String cacheKeyFinal = new StringBuilder(templateTexture)
-                    .append("_")
-                    .append(SPECTRAL_RL.getResourcePath())
-                    .toString();
-
-            if (cacheResourceLocation.containsKey(cacheKeyFinal)) {
-                cir.setReturnValue(cacheResourceLocation.get(cacheKeyFinal));
-                return;
-            }
-
-            ResourceLocation dynamicResource = TexturePacker.getOrCreateInMemoryTexture(
-                    templateTexture,
-                    cacheKeyFinal,
-                    (baseImg) -> {
-                        BufferedImage maskImg = ImageIO.read(mc.getResourceManager().getResource(SPECTRAL_RL).getInputStream());
-                        return TexturePacker.maskTemplateWithPixelSourceByBrightness(
-                                maskImg,
-                                baseImg,
-                                1.0F,
-                                7.0F,
-                                -1,
-                                false
-                        );
+                    if (isSpectral) {
+                        BufferedImage mask = ImageIO.read(mc.getResourceManager().getResource(SPECTRAL_RL).getInputStream());
+                        current = TexturePacker.maskTemplateWithPixelSourceByBrightness(mask, current, 1.0F, 7.0F, -1, false);
                     }
-            );
 
-            if (dynamicResource != null) {
-                cir.setReturnValue(dynamicResource);
-            }
+                    return current;
+                }
+        );
+
+        if (dynamicResource != null) {
+            cir.setReturnValue(dynamicResource);
         }
     }
 }

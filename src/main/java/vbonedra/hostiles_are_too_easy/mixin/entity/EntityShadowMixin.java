@@ -85,7 +85,7 @@ public abstract class EntityShadowMixin extends EntityMob implements ICelestialT
                     int ticks_existed_with_offset = this.getTicksExistedWithOffset();
                     if ((this.getTarget() != null || this.fleeing) && ticks_existed_with_offset % 10 == 0 && this.rand.nextInt(3) == 0) {
                         PathEntity path = this.worldObj.getPathEntityToEntity(this, this.getTarget(), 32.0F, true, false, this.avoidsPathingThroughWater(), true);
-                        if (!path.isFinished()) {
+                        if (path != null && !path.isFinished()) {
                             int n = path.getNumRemainingPathPoints();
                             if (n > 1) {
                                 int path_index_advancement = MathHelper.clamp_int(this.rand.nextInt(n), 1, 4);
@@ -101,6 +101,7 @@ public abstract class EntityShadowMixin extends EntityMob implements ICelestialT
         }
     }
 
+    // TODO: move to helper class
     @Unique
     public boolean tryTeleportTo(double pos_x, double pos_y, double pos_z) {
         if (!this.isDead && !(this.getHealth() <= 0.0F)) {

@@ -26,10 +26,7 @@ public abstract class RenderZombieMixin {
 
         int entityId = par1EntityZombie.entityId;
 
-        if (!CelestialTracker.clientCelestialTypeMap.containsKey(entityId)) {
-            return;
-        }
-
+        if (!CelestialTracker.clientCelestialTypeMap.containsKey(entityId)) return;
         if (CelestialTracker.clientCelestialTypeMap.get(entityId) == 0) return;
 
         int celestialType = CelestialTracker.getCelestialType(par1EntityZombie);
