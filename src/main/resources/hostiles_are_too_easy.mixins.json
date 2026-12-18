@@ -7,6 +7,7 @@
     "EntityLivingBaseMixin",
     "EntityLivingBaseMixinInitializeCelestial",
     "EntityMixin",
+    "EntityMixinNames",
     "RendererLivingEntityMixin",
     "achievement.BlockSkullMixin",
     "achievement.GuiAchievementMixin",

@@ -17,9 +17,6 @@ achievement.killWither.desc=and don't hold back.
 notification.end_frame_block=§4The Wither is yet to be slayed.
 notification.wither_block=§4The Wither needs more free space.
 
-entity.prefix.pre=
-entity.prefix.space=
-entity.prefix.post=
 entity.arachnid.warp=Warp
 entity.creeper.mimic=Mimic
 entity.skeleton.withered=Withered

@@ -35,7 +35,7 @@ public class CelestialData {
         }
     }
 
-    public static List<GroupEntity> allGroups = List.of();
+    public static ArrayList<GroupEntity> allGroups = new ArrayList<>();
 
     public static class GroupEntity {
         public List<Celestial> all = new ArrayList<>();
@@ -361,28 +361,14 @@ public class CelestialData {
         );
     }
 
-    // TODO: those must
-    public static String getCelestialTypesStringSpace() {
-        String space = StatCollector.translateToLocal("entity.prefix.space");
-        return isTranslated(space, "entity.prefix.space") ? space : " ";
-    }
-    public static String getCelestialTypesStringPrefix() {
-        String prefix = StatCollector.translateToLocal("entity.prefix.pre");
-        return isTranslated(prefix, "entity.prefix.pre") ? prefix : " ";
-    }
-    public static String getCelestialTypesStringPostfix() {
-        String postfix = StatCollector.translateToLocal("entity.prefix.post");
-        return isTranslated(postfix, "entity.prefix.post") ? postfix : " ";
-    }
-
     // TODO: maybe cache?
-    // take type and entityClass, determine if there is such entityClass, check all its Celestials, on each encounter
+    // take type and entityClass, determine if there is such entityClass, check all its Celestials, on each encounter add corresponding prefix
     public static String getPrefix(int type, Class<? extends EntityLivingBase> entityClass) {
         if (hasNoCelestialType(type)) return "";
 
         GroupEntity groupClassOfEntity = null;
         for (GroupEntity groupEntity : allGroups) {
-            if (entityClass.isAssignableFrom(groupEntity.entityClass)) {
+            if (groupEntity.entityClass.isAssignableFrom(entityClass)) {
                 groupClassOfEntity = groupEntity;
                 break;
             }
@@ -392,12 +378,10 @@ public class CelestialData {
         StringBuilder sb = new StringBuilder();
         for (Celestial celestial : groupClassOfEntity.all) {
             if (hasCelestialType(type, celestial.bit())) {
-                sb.append(getCelestialTypesStringPrefix());
                 sb.append(StatCollector.translateToLocal(celestial.langKey));
-                sb.append()
+                sb.append(" ");
             }
         }
-        sb.append(getCelestialTypesStringPostfix());
         return StatCollector.translateToLocal(sb.toString());
     }
 
