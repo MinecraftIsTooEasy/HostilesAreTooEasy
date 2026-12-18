@@ -16,7 +16,7 @@
     "ai.EntityAINearestAttackableTargetMixinTargetGolem",
     "ai.EntityAITargetMixin",
     "block.BlockMixin",
-    "block.BlockPumpkinMixin",
+    "block.BlockPumpkinMixinMetalGolem",
     "entity.EntityArachnidMixin",
     "entity.EntityBoneLordMixin",
     "entity.EntityCreeperMixin",
@@ -34,7 +34,7 @@
     "misc.ExplosionMixinCreeperOnFire",
     "misc.ItemEnderEyeMixinWitherRequirement",
     "misc.WorldServerMixinDynamicMobSpawner",
-    "network.EntityTrackerEntryMixin",
+    "network.EntityTrackerEntryMixinSendCelestialData",
     "network.WorldMixin"
   ],
   "client": [
@@ -48,7 +48,7 @@
     "client.render.entity.RenderSkeletonMixin",
     "client.render.entity.RenderSquidMixin",
     "client.render.entity.RenderZombieMixin",
-    "client.MinecraftMixin"
+    "client.MinecraftMixinClearCelestialTracker"
   ],
   "injectors": {
     "defaultRequire": 1

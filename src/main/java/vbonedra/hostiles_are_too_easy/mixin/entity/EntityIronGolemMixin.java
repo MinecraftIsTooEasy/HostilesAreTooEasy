@@ -7,8 +7,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTracker;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.IronGolemBlockType;
+
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.GroupIronGolem.METAL_GOLEM;
 
 @Mixin(EntityIronGolem.class)
 public abstract class EntityIronGolemMixin extends EntityGolem implements ICelestialType {
@@ -16,14 +20,11 @@ public abstract class EntityIronGolemMixin extends EntityGolem implements ICeles
         super(par1World);
     }
 
-
-
     @Shadow private int attackTimer;
-
 
     @Inject(method = "applyEntityAttributes()V", at = @At("RETURN"))
     private void applyEntityAttributes(CallbackInfo ci) {
-        int celestialType = this.HATE$getCelestialType();
+        int celestialType = CelestialTracker.getCelestialType(this);
         if (celestialType >= 0) {
             double calculatedHealth = IronGolemBlockType.getMaxHealthForBlockId(celestialType);
             this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setAttribute(calculatedHealth);
@@ -33,11 +34,10 @@ public abstract class EntityIronGolemMixin extends EntityGolem implements ICeles
 
     @Inject(method = "attackEntityAsMob(Lnet/minecraft/Entity;)Lnet/minecraft/EntityDamageResult;", at = @At("HEAD"), cancellable = true)
     private void attackEntityAsMob(Entity target, CallbackInfoReturnable<EntityDamageResult> cir) {
-        int celestialType = this.HATE$getCelestialType();
-        if (celestialType >= 0) {
+        int celestialType = CelestialTracker.getCelestialType(this);
+        if (CelestialData.hasCelestialType(celestialType, METAL_GOLEM.bit())) {
             this.attackTimer = 10;
             this.worldObj.setEntityState(this, EnumEntityState.golem_throw);
-
 
             DamageSource damageSource = DamageSource.causeMobDamage(this);
 
@@ -62,9 +62,9 @@ public abstract class EntityIronGolemMixin extends EntityGolem implements ICeles
     }
 
     @Inject(method = "dropFewItems(ZLnet/minecraft/DamageSource;)V", at = @At("HEAD"), cancellable = true)
-    private void dropFewItems(boolean recentlyHitByPlayer, DamageSource damageSource, CallbackInfo ci) {
-        int celestialType = this.HATE$getCelestialType();
-        if (celestialType >= 0) {
+    private void dropFewItems(boolean recently_hit_by_player, DamageSource damage_source, CallbackInfo ci) {
+        int celestialType = CelestialTracker.getCelestialType(this);
+        if (CelestialData.hasCelestialType(celestialType, METAL_GOLEM.bit())) {
             ci.cancel();
 
             int numFlowers = this.rand.nextInt(3);
@@ -72,8 +72,8 @@ public abstract class EntityIronGolemMixin extends EntityGolem implements ICeles
                 this.dropItem(Block.plantRed.blockID, 1);
             }
 
-            if (recentlyHitByPlayer && !this.has_taken_massive_fall_damage) {
-                int numDrops = 3 + this.rand.nextInt(3 + damageSource.getLootingModifier());
+            if (recently_hit_by_player && !this.has_taken_massive_fall_damage) {
+                int numDrops = 3 + this.rand.nextInt(3 + damage_source.getLootingModifier());
 
                 Item matchingNugget = IronGolemBlockType.getItemForBlockId(celestialType);
 
@@ -89,9 +89,10 @@ public abstract class EntityIronGolemMixin extends EntityGolem implements ICeles
 
     @Inject(method = "getExperienceValue()I", at = @At("RETURN"), cancellable = true)
     private void getExperienceValue(CallbackInfoReturnable<Integer> cir) {
-        int celestialType = this.HATE$getCelestialType();
-        if (celestialType >= 0) {
+        int celestialType = CelestialTracker.getCelestialType(this);
+        if (CelestialData.hasCelestialType(celestialType, METAL_GOLEM.bit())) {
             cir.setReturnValue(cir.getReturnValue() + IronGolemBlockType.getExperienceForBlockId(celestialType));
         }
     }
+
 }

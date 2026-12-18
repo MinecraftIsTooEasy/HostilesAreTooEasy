@@ -14,7 +14,6 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 
 import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasCelestialType;
-import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasNoCelestialType;
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
 
 @Mixin(RenderShadow.class)
@@ -33,7 +32,7 @@ public abstract class RenderShadowMixin {
         if (CelestialTracker.clientCelestialTypeMap.get(entityId) == 0) return;
 
         int celestialType = CelestialTracker.getCelestialType(shadow);
-        if (hasNoCelestialType(celestialType)) return;
+        if (!CelestialData.hasAnyCelestialTypeSet(celestialType)) return;
 
         boolean isGloom    = hasCelestialType(celestialType, CelestialData.GroupShadow.GLOOM.bit());
         boolean isSpectral = hasCelestialType(celestialType, CelestialData.GroupShadow.SPECTRAL.bit());

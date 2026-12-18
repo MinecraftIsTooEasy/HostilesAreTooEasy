@@ -35,6 +35,6 @@ public class S2CSendCelestialSubtype implements Packet {
 
     @Override
     public ResourceLocation getChannel() {
-        return HATENetwork.CELESTIAL_TYPE;
+        return HATENetwork.CELESTIAL_SUBTYPE;
     }
 }

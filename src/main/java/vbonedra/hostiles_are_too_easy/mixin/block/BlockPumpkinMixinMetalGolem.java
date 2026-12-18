@@ -12,7 +12,7 @@ import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.IronGolemBlockT
 import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.addCelestialType;
 
 @Mixin(BlockPumpkin.class)
-public abstract class BlockPumpkinMixin {
+public abstract class BlockPumpkinMixinMetalGolem {
 
     @Inject(method = "onBlockAdded(Lnet/minecraft/World;III)V", at = @At("HEAD"), cancellable = true)
     private void onBlockAdded_spawnMetalGolem(World world, int x, int y, int z, CallbackInfo ci) {
@@ -56,7 +56,10 @@ public abstract class BlockPumpkinMixin {
             customGolem.setPlayerCreated(true);
             customGolem.setLocationAndAngles((double)x + 0.5D, (double)y - 1.95D, (double)z + 0.5D, 0.0F, 0.0F);
 
-            ((ICelestialType) customGolem).HATE$setCelestialType(addCelestialType(0, CelestialData.GroupIronGolem.METAL_GOLEM.bit()));
+            ((ICelestialType) customGolem).HATE$setCelestialType(addCelestialType(
+                    CelestialData.celestialTypeVanilla,
+                    CelestialData.GroupIronGolem.METAL_GOLEM.bit())
+            );
             ((ICelestialType) customGolem).HATE$setCelestialSubtype(blockId);
 
             customGolem.reapplyEntityAttributes();
@@ -64,7 +67,13 @@ public abstract class BlockPumpkinMixin {
             world.spawnEntityInWorld(customGolem);
 
             for (int i = 0; i < 120; ++i) {
-                world.spawnParticle(EnumParticle.snowballpoof, (double)x + world.rand.nextDouble(), (double)(y - 2) + world.rand.nextDouble() * 3.9D, (double)z + world.rand.nextDouble(), 0.0D, 0.0D, 0.0D);
+                world.spawnParticle(
+                        EnumParticle.snowballpoof,
+                        (double)x + world.rand.nextDouble(),
+                        (double)(y - 2) + world.rand.nextDouble() * 3.9D,
+                        (double)z + world.rand.nextDouble(),
+                        0.0D, 0.0D, 0.0D
+                );
             }
 
             world.notifyBlockChange(x, y, z, 0);

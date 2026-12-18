@@ -119,8 +119,6 @@ public abstract class EntityLivingBaseMixinInitializeCelestial extends Entity im
             HATE$setCelestialType(celestialTypePlanned);
             HATE$setCelestialSubtype(celestialSubtypePlanned);
 
-
-
         }
     }
 

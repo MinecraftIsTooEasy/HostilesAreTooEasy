@@ -1,6 +1,5 @@
 package vbonedra.hostiles_are_too_easy.util.celestial_type;
 
-import com.google.common.collect.ClassToInstanceMap;
 import net.minecraft.*;
 
 import java.util.*;
@@ -342,13 +341,12 @@ public class CelestialData {
     public static boolean hasCelestialType(int type, byte target) {
         return (type & (1 << target)) != 0;
     }
-    public static boolean hasNoCelestialType(int type) {
-        return (type & 1) == 0;
+    public static boolean hasAnyCelestialTypeSet(int type) {
+        return (type & ~1) == 0;
     }
     public static int addCelestialType(int type, byte target) {
         return type | (1 << target);
     }
-
     public static boolean hasAnyCelestialSubtype(int celestialSubtype) {
         return celestialSubtype != celestialSubtypeUnset && celestialSubtype != celestialSubtypeVanilla;
     }
@@ -364,7 +362,7 @@ public class CelestialData {
     // TODO: maybe cache?
     // take type and entityClass, determine if there is such entityClass, check all its Celestials, on each encounter add corresponding prefix
     public static String getPrefix(int type, Class<? extends EntityLivingBase> entityClass) {
-        if (hasNoCelestialType(type)) return "";
+        if (!hasAnyCelestialTypeSet(type)) return "";
 
         GroupEntity groupClassOfEntity = null;
         for (GroupEntity groupEntity : allGroups) {
@@ -387,14 +385,26 @@ public class CelestialData {
 
     // take name and add Prefix at its start
     public static String getNameWithPrefix(Entity entity, String name) {
-        if (name == null || !(entity instanceof EntityLivingBase)) return name;
+        if (name == null || !(entity instanceof ICelestialType)) return name;
+
+        String prefix = getDebugCelestialDataString(entity);
 
         int celestialType = CelestialTracker.getCelestialType(entity);
-        if (hasNoCelestialType(celestialType)) return name;
+        if (hasAnyCelestialTypeSet(celestialType)) {
+            prefix = getDebugCelestialDataString(entity) +
+                    getPrefix(celestialType, entity.getAsEntityLivingBase().getClass());
+        }
 
-        String prefix = getPrefix(celestialType, entity.getAsEntityLivingBase().getClass());
         if (prefix.isEmpty() || name.startsWith(prefix)) return name;
         return prefix + name;
+    }
+
+    private static String getDebugCelestialDataString(Entity entity) {
+        // TODO: add manylib config
+        return "["
+                + Integer.toBinaryString(CelestialTracker.getCelestialType(entity)) + "-"
+                + CelestialTracker.getCelestialSubtype(entity)
+                + "] ";
     }
 
 }

@@ -16,7 +16,7 @@ import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
 
 
 @Mixin(EntityTrackerEntry.class)
-public class EntityTrackerEntryMixin {
+public class EntityTrackerEntryMixinSendCelestialData {
 
     @Shadow public Entity myEntity;
 
@@ -30,10 +30,11 @@ public class EntityTrackerEntryMixin {
         if (!(this.myEntity instanceof ICelestialType iCelestialType)) return;
 
         int celestialType = iCelestialType.HATE$getCelestialType();
-        if (celestialType == CelestialData.celestialTypeUnset) return;
-
-        Network.sendToClient(par1EntityPlayerMP, new S2CSendCelestialType(this.myEntity.entityId, celestialType));
-        Network.sendToClient(par1EntityPlayerMP, new S2CSendCelestialSubtype(this.myEntity.entityId, celestialType));
+        if (celestialType != CelestialData.celestialTypeUnset)
+            Network.sendToClient(par1EntityPlayerMP, new S2CSendCelestialType(this.myEntity.entityId, celestialType));
+        int celestialSubtype = iCelestialType.HATE$getCelestialSubtype();
+        if (celestialSubtype != CelestialData.celestialSubtypeUnset)
+            Network.sendToClient(par1EntityPlayerMP, new S2CSendCelestialSubtype(this.myEntity.entityId, celestialSubtype));
     }
 
 
