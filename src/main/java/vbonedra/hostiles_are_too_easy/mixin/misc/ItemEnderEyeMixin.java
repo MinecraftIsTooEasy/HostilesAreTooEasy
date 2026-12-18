@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import vbonedra.hostiles_are_too_easy.util.AchievementExtend;
+import vbonedra.hostiles_are_too_easy.achievement_lib.HATEAchievementList;
 
 @Mixin(ItemEnderEye.class)
 public class ItemEnderEyeMixin {
@@ -21,7 +21,7 @@ public class ItemEnderEyeMixin {
 
     @Inject(method = "onItemRightClick(Lnet/minecraft/EntityPlayer;FZ)Z", at = @At("HEAD"), cancellable = true)
     private void restrictEyePlacement(EntityPlayer player, float partial_tick, boolean ctrl_is_down, CallbackInfoReturnable<Boolean> cir) {
-        if (!player.worldObj.getWorldInfo().hasAchievementUnlocked(AchievementExtend.killWither)) {
+        if (!player.worldObj.getWorldInfo().hasAchievementUnlocked(HATEAchievementList.killWither)) {
             net.minecraft.RaycastCollision rc = player.getSelectedObject(partial_tick, false);
 
             if (rc != null && rc.isBlock() && rc.getBlockHit() == net.minecraft.Block.endPortalFrame && !net.minecraft.BlockEndPortalFrame.isEnderEyeInserted(rc.block_hit_metadata)) {

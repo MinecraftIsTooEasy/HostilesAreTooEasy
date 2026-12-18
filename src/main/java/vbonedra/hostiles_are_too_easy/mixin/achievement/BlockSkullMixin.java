@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import vbonedra.hostiles_are_too_easy.util.AchievementExtend;
+import vbonedra.hostiles_are_too_easy.achievement_lib.HATEAchievementList;
 
 import java.util.List;
 
@@ -29,7 +29,7 @@ public class BlockSkullMixin {
                     double dZ = player.posZ - z;
 
                     if ((dX * dX + dY * dY + dZ * dZ) <= sqRadius) {
-                        player.triggerAchievement(AchievementExtend.spawnWither);
+                        player.triggerAchievement(HATEAchievementList.spawnWither);
                     }
                 }
             }

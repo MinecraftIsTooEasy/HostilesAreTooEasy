@@ -2,7 +2,7 @@ package vbonedra.hostiles_are_too_easy.util;
 
 import net.minecraft.World;
 
-import static vbonedra.hostiles_are_too_easy.util.AchievementExtend.*;
+import static vbonedra.hostiles_are_too_easy.achievement_lib.HATEAchievementList.*;
 
 public class DifficultyMode {
 

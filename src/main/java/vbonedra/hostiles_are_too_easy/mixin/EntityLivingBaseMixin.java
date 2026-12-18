@@ -2,17 +2,15 @@ package vbonedra.hostiles_are_too_easy.mixin;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import vbonedra.hostiles_are_too_easy.util.AchievementExtend;
+import vbonedra.hostiles_are_too_easy.achievement_lib.HATEAchievementList;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.IronGolemBlockType;
 
 import java.util.List;
 
-import static vbonedra.hostiles_are_too_easy.util.DifficultyMode.get_difficulty_level;
 import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.*;
 
 @Mixin(EntityLivingBase.class)
@@ -137,11 +135,11 @@ public abstract class EntityLivingBaseMixin extends Entity implements ICelestial
                         double dY = player.posY - this.posY;
                         double dZ = player.posZ - this.posZ;
                         if ((dX * dX + dY * dY + dZ * dZ) <= sqRadius) {
-                            if (AchievementExtend.killWither != null) {
-                                player.addStat(AchievementExtend.killWither, 1);
+                            if (HATEAchievementList.killWither != null) {
+                                player.addStat(HATEAchievementList.killWither, 1);
                             }
-                            if (AchievementExtend.legendaryMode != null) {
-                                player.addStat(AchievementExtend.legendaryMode, 1);
+                            if (HATEAchievementList.legendaryMode != null) {
+                                player.addStat(HATEAchievementList.legendaryMode, 1);
                             }
                         }
                     }
@@ -156,8 +154,8 @@ public abstract class EntityLivingBaseMixin extends Entity implements ICelestial
                         double dY = player.posY - this.posY;
                         double dZ = player.posZ - this.posZ;
                         if ((dX * dX + dY * dY + dZ * dZ) <= sqRadius) {
-                            if (AchievementExtend.endgameMode != null) {
-                                player.addStat(AchievementExtend.endgameMode, 1);
+                            if (HATEAchievementList.endgameMode != null) {
+                                player.addStat(HATEAchievementList.endgameMode, 1);
                             }
                         }
                     }
