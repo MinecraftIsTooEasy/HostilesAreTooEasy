@@ -71,7 +71,7 @@ public class CelestialTracker {
             return clientCelestialSubtypeMap.get(entity.entityId);
         }
         if (entity instanceof ICelestialType iCelestialType) {
-            return iCelestialType.HATE$getCelestialType();
+            return iCelestialType.HATE$getCelestialSubtype();
         }
         return CelestialData.celestialSubtypeUnset;
     }

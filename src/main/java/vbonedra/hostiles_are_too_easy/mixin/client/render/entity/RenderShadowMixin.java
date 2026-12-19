@@ -29,7 +29,7 @@ public abstract class RenderShadowMixin {
         int celestialType = CelestialTracker.getCelestialType(shadow);
         if (!CelestialData.hasAnyCelestialTypeSet(celestialType)) return;
 
-        boolean isGloom    = hasCelestialType(celestialType, CelestialData.GroupShadow.GLOOM.bit());
+        boolean isGloom = hasCelestialType(celestialType, CelestialData.GroupShadow.GLOOM.bit());
         boolean isSpectral = hasCelestialType(celestialType, CelestialData.GroupShadow.SPECTRAL.bit());
         if (!isGloom && !isSpectral) return;
 

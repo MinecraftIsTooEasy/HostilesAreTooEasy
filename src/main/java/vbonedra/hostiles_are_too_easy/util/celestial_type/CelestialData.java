@@ -1,6 +1,7 @@
 package vbonedra.hostiles_are_too_easy.util.celestial_type;
 
 import net.minecraft.*;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.IronGolemBlockType;
 
 import java.util.*;
 
@@ -278,15 +279,15 @@ public class CelestialData {
         private GroupSnowman() { super(EntitySnowman.class); }
         public static final GroupSnowman INSTANCE = new GroupSnowman();
         public static final Celestial
-                BLOCK_GOLEM = INSTANCE.newCelestial(1, "entity.snowman.blockgolem");
+                BLOCK = INSTANCE.newCelestial(1, "entity.snowman.block");
         // BlockGolem
     }
     public static final class GroupIronGolem extends GroupEntity {
         private GroupIronGolem() { super(EntityIronGolem.class); }
         public static final GroupIronGolem INSTANCE = new GroupIronGolem();
         public static final Celestial
-                METAL_GOLEM = INSTANCE.newCelestial(1, "entity.iron_golem.metalgolem");
-        // MetalGolem - golems for each metal
+                BLOCK = INSTANCE.newCelestial(1, "entity.iron_golem.block");
+        // MetalGolem - golems for each metal and some other blocks
     }
     public static final class GroupMagmaCube extends GroupEntity {
         private GroupMagmaCube() { super(EntityMagmaCube.class); }
@@ -361,8 +362,8 @@ public class CelestialData {
 
     // TODO: maybe cache?
     // take type and entityClass, determine if there is such entityClass, check all its Celestials, on each encounter add corresponding prefix
-    public static String getPrefix(int type, Class<? extends EntityLivingBase> entityClass) {
-        if (!hasAnyCelestialTypeSet(type)) return "";
+    public static String getPrefix(int celestialType, int celestialSubtype, Class<? extends EntityLivingBase> entityClass) {
+        if (!hasAnyCelestialTypeSet(celestialType)) return "";
 
         GroupEntity groupClassOfEntity = null;
         for (GroupEntity groupEntity : allGroups) {
@@ -375,8 +376,12 @@ public class CelestialData {
 
         StringBuilder sb = new StringBuilder();
         for (Celestial celestial : groupClassOfEntity.all) {
-            if (hasCelestialType(type, celestial.bit())) {
-                sb.append(StatCollector.translateToLocal(celestial.langKey));
+            if (hasCelestialType(celestialType, celestial.bit())) {
+                if (celestial.equals(GroupIronGolem.BLOCK)) {
+                    sb.append(StatCollector.translateToLocal(IronGolemBlockType.getGolemData(celestialSubtype).langKey()));
+                } else {
+                    sb.append(StatCollector.translateToLocal(celestial.langKey));
+                }
                 sb.append(" ");
             }
         }
@@ -390,8 +395,10 @@ public class CelestialData {
         String prefix = getDebugCelestialDataString(entity);
 
         int celestialType = CelestialTracker.getCelestialType(entity);
+        int celestialSubtype = CelestialTracker.getCelestialSubtype(entity);
+
         if (hasAnyCelestialTypeSet(celestialType)) {
-            prefix += getPrefix(celestialType, entity.getAsEntityLivingBase().getClass());
+            prefix += getPrefix(celestialType, celestialSubtype, entity.getAsEntityLivingBase().getClass());
         }
 
         if (prefix.isEmpty() || name.startsWith(prefix)) return name;

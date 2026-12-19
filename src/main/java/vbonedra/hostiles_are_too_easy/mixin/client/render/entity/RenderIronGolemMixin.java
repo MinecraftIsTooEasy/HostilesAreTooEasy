@@ -29,7 +29,7 @@ public abstract class RenderIronGolemMixin {
         int celestialSubtype = CelestialTracker.getCelestialSubtype(par1EntityIronGolem);
         if (!CelestialData.hasAnyCelestialSubtypeSet(celestialSubtype)) return;
 
-        boolean isMetal = hasCelestialType(celestialType, CelestialData.GroupIronGolem.METAL_GOLEM.bit());
+        boolean isMetal = hasCelestialType(celestialType, CelestialData.GroupIronGolem.BLOCK.bit());
 
         if (isMetal) {
             if (celestialSubtype <= 0 || celestialSubtype >= Block.blocksList.length) return;

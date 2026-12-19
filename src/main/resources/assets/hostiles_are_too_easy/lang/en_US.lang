@@ -28,4 +28,14 @@ entity.shadow.gloom=Gloom
 entity.shadow.spectral=Spectral
 entity.squid.glow=Glow
 entity.stalker.mirror=Mirror
-
+entity.iron_golem.block=Block
+entity.iron_golem.block.iron=Rusted
+entity.iron_golem.block.copper=Corroded
+entity.iron_golem.block.silver=Clearance
+entity.iron_golem.block.gold=Royal
+entity.iron_golem.block.ancient_metal=Ancient
+entity.iron_golem.block.mithril=Mythic
+entity.iron_golem.block.adamantium=Hardened
+entity.iron_golem.block.quartz=Polished
+entity.iron_golem.block.emerald=Jewelery
+entity.iron_golem.block.diamond=Shiny

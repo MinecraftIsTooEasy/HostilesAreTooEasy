@@ -14,40 +14,9 @@ public abstract class EntityMixinNames {
 
     @Inject(method = "getEntityName()Ljava/lang/String;", at = @At("RETURN"), cancellable = true)
     private void getEntityName(CallbackInfoReturnable<String> cir) {
-        String prefixed_name = CelestialData.getNameWithPrefix((Entity) (Object) this, cir.getReturnValue());
+        Entity entity = (Entity) (Object) this;
+        String prefixed_name = CelestialData.getNameWithPrefix(entity, cir.getReturnValue());
         cir.setReturnValue(prefixed_name);
     }
-
-
-//    @Inject(method = "getEntityName()Ljava/lang/String;", at = @At("RETURN"), cancellable = true)
-//    private void getEntityName(CallbackInfoReturnable<String> cir) {
-//        Object entity = this;
-//
-//        if (!(entity instanceof ICelestialType)) {
-//            return;
-//        }
-//
-//        int celestialType = ((ICelestialType) entity).HATE$getCelestialType();
-//        String name = cir.getReturnValue();
-//
-//        if (entity instanceof EntityIronGolem) {
-//            if (Block.blocksList[celestialType] != null) {
-//                cir.setReturnValue(Block.blocksList[celestialType].getLocalizedName() + " " + name);
-//            }
-//        }
-//        if (entity instanceof EntitySilverfish) {
-//            if (Block.blocksList[celestialType] != null) {
-//                cir.setReturnValue(Block.blocksList[celestialType].getLocalizedName() + " " + name);
-//            }
-//        }
-//
-//        if (celestialType <= 0) {
-//            return;
-//        }
-//
-//        // TODO: write CelestialData.getPrefixedName(...)
-////        cir.setReturnValue(getPrefix(entity, celestialType) + name);
-//
-//    }
 
 }

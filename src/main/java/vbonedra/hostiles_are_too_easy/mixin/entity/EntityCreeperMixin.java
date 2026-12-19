@@ -20,13 +20,14 @@ public abstract class EntityCreeperMixin extends Entity implements ICelestialTyp
     @Shadow private int fuseTime;
     @Shadow private int timeSinceIgnited;
 
+    // TODO: what must be done at 1st update tick, not at init
     @Inject(method = "<init>", at = @At("RETURN"))
-    private void init(World world, CallbackInfo ci) {
+    private void init(World par1World, CallbackInfo ci) {
         int difficulty = get_difficulty_level(this.getWorld());
 
-        if (world != null && world.isWorldServer()) {
+        if (par1World != null && par1World.isWorldServer()) {
             if (this.rand.nextFloat() < difficulty * 0.1F) {
-                this.onStruckByLightning(null);
+//                this.dataWatcher.updateObject(17, (byte)1);
             }
         }
 
