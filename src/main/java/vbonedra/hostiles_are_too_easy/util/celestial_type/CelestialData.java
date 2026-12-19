@@ -342,12 +342,12 @@ public class CelestialData {
         return (type & (1 << target)) != 0;
     }
     public static boolean hasAnyCelestialTypeSet(int type) {
-        return (type & ~1) == 0;
+        return (type & ~1) != 0;
     }
     public static int addCelestialType(int type, byte target) {
         return type | (1 << target);
     }
-    public static boolean hasAnyCelestialSubtype(int celestialSubtype) {
+    public static boolean hasAnyCelestialSubtypeSet(int celestialSubtype) {
         return celestialSubtype != celestialSubtypeUnset && celestialSubtype != celestialSubtypeVanilla;
     }
 
@@ -391,8 +391,7 @@ public class CelestialData {
 
         int celestialType = CelestialTracker.getCelestialType(entity);
         if (hasAnyCelestialTypeSet(celestialType)) {
-            prefix = getDebugCelestialDataString(entity) +
-                    getPrefix(celestialType, entity.getAsEntityLivingBase().getClass());
+            prefix += getPrefix(celestialType, entity.getAsEntityLivingBase().getClass());
         }
 
         if (prefix.isEmpty() || name.startsWith(prefix)) return name;

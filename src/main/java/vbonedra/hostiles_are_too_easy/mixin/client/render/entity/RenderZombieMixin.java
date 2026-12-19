@@ -6,6 +6,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTracker;
 import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
 
@@ -24,24 +25,19 @@ public abstract class RenderZombieMixin {
     private void func_110863_a(EntityZombie par1EntityZombie, CallbackInfoReturnable<ResourceLocation> cir) {
         if (par1EntityZombie.worldObj == null) return;
 
-        int entityId = par1EntityZombie.entityId;
-
-        if (!CelestialTracker.clientCelestialTypeMap.containsKey(entityId)) return;
-        if (CelestialTracker.clientCelestialTypeMap.get(entityId) == 0) return;
-
         int celestialType = CelestialTracker.getCelestialType(par1EntityZombie);
-        if (!hasAnyCelestialTypeSet(celestialType)) return;
+        if (!CelestialData.hasAnyCelestialTypeSet(celestialType)) return;
+        int celestialSubtype = CelestialTracker.getCelestialSubtype(par1EntityZombie);
+        if (!CelestialData.hasAnyCelestialSubtypeSet(celestialSubtype)) return;
 
         boolean isPhase = hasCelestialType(celestialType, GroupZombie.PHASE.bit());
         boolean isPlague = hasCelestialType(celestialType, GroupZombie.PLAGUE.bit());
-        int celestialSubtype = CelestialTracker.getCelestialSubtype(par1EntityZombie);
-        byte plagueSubtype = (byte) (celestialSubtype & 0xFF);
 
         String templateTexture = cir.getReturnValue().getResourcePath();
 
         StringBuilder sb = new StringBuilder(templateTexture);
         if (isPhase) sb.append("_").append(PHASE_RL.getResourcePath());
-        if (isPlague) sb.append("_plague_").append(plagueSubtype);
+        if (isPlague) sb.append("_plague_").append((byte) (celestialSubtype & 0xFF));
         String cacheKeyFinal = sb.toString();
 
         if (cacheResourceLocation.containsKey(cacheKeyFinal)) {
@@ -63,7 +59,7 @@ public abstract class RenderZombieMixin {
 
                     if (isPlague) {
                         BufferedImage mask = ImageIO.read(mc.getResourceManager().getResource(PLAGUE_RL).getInputStream());
-                        current = TexturePacker.maskTemplateWithPixelSourceByPattern(mask, current, 1.0F, 1.0F, plagueSubtype, 0.15F);
+                        current = TexturePacker.maskTemplateWithPixelSourceRandomDots(mask, current, 1.0F, 1.0F, (byte) (celestialSubtype & 0xFF), 0.15F);
                     }
 
                     return current;

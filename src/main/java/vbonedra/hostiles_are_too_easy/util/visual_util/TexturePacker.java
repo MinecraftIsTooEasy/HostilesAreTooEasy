@@ -258,8 +258,8 @@ public class TexturePacker {
     }
 
     // puts random pixels of color with factor - add red pimples to infected zombie
-    public static BufferedImage maskTemplateWithPixelSourceByPattern(BufferedImage pixelSourceImage, BufferedImage templateImage,
-                                                                     float sourceFactor, float templateFactor, byte patternId, float amountFactor) {
+    public static BufferedImage maskTemplateWithPixelSourceRandomDots(BufferedImage pixelSourceImage, BufferedImage templateImage,
+                                                                      float sourceFactor, float templateFactor, byte patternId, float amountFactor) {
         try {
             int pixelSourceW = pixelSourceImage.getWidth();
             int pixelSourceH = pixelSourceImage.getHeight();

@@ -26,11 +26,6 @@ public abstract class RenderShadowMixin {
         if (par1Entity.worldObj == null) return;
         if (!(par1Entity instanceof EntityShadow shadow)) return;
 
-        int entityId = shadow.entityId;
-
-        if (!CelestialTracker.clientCelestialTypeMap.containsKey(entityId)) return;
-        if (CelestialTracker.clientCelestialTypeMap.get(entityId) == 0) return;
-
         int celestialType = CelestialTracker.getCelestialType(shadow);
         if (!CelestialData.hasAnyCelestialTypeSet(celestialType)) return;
 

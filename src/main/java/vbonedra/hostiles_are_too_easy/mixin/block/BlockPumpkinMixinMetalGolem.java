@@ -56,11 +56,9 @@ public abstract class BlockPumpkinMixinMetalGolem {
             customGolem.setPlayerCreated(true);
             customGolem.setLocationAndAngles((double)x + 0.5D, (double)y - 1.95D, (double)z + 0.5D, 0.0F, 0.0F);
 
-            ((ICelestialType) customGolem).HATE$setCelestialType(addCelestialType(
-                    CelestialData.celestialTypeVanilla,
-                    CelestialData.GroupIronGolem.METAL_GOLEM.bit())
-            );
-            ((ICelestialType) customGolem).HATE$setCelestialSubtype(blockId);
+            ICelestialType iCelestialType = (ICelestialType) customGolem;
+            iCelestialType.HATE$setCelestialType(addCelestialType(CelestialData.celestialTypeVanilla, CelestialData.GroupIronGolem.METAL_GOLEM.bit()));
+            iCelestialType.HATE$setCelestialSubtype(blockId);
 
             customGolem.reapplyEntityAttributes();
 
