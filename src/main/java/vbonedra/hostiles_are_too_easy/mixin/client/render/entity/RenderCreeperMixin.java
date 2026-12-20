@@ -100,7 +100,7 @@ public abstract class RenderCreeperMixin {
             final int finalBiomeTint = biomeTint;
 
             Minecraft mc = Minecraft.getMinecraft();
-            ResourceLocation dynamicResource = TexturePacker.getOrCreateInMemoryTexture(
+            ResourceLocation dynamicResource = TexturePacker.createInMemoryTexture(
                     templateTexture,
                     cacheKeyFinal,
                     (baseImg) -> {

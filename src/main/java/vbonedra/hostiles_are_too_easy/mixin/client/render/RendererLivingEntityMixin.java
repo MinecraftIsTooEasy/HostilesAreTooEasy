@@ -10,27 +10,17 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTracker;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
 import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
 
 import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.*;
-import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
+import static vbonedra.hostiles_are_too_easy.util.visual_util.TextureCreator.*;
+import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.*;
 
 @Mixin(RendererLivingEntity.class)
 public abstract class RendererLivingEntityMixin {
-    @Unique private static final ResourceLocation BONE_LORD_GLOW = new ResourceLocation("textures/entity/skeleton/bone_lord_glow.png");
-    @Unique private static final ResourceLocation LONGDEAD_GUARDIAN_GLOW = new ResourceLocation("textures/entity/skeleton/longdead_guardian_glow.png");
-    @Unique private static final ResourceLocation REVENANT_GLOW = new ResourceLocation("textures/entity/zombie/revenant_glow.png");
-    @Unique private static final ResourceLocation PHASE_SPIDER_GLOW = new ResourceLocation("textures/entity/spider/phase_spider_glow.png");
-
-    @Unique private static final ResourceLocation SQUID_MASK = new ResourceLocation("textures/blocks/wool_colored_cyan.png");
-    @Unique private static final ResourceLocation SQUID_BASE = new ResourceLocation("textures/entity/squid.png");
-    @Unique private static final ResourceLocation GHOUL_SHADOW_MASK = new ResourceLocation("textures/entity/zombie/revenant_glow.png");
-    @Unique private static final ResourceLocation GHOUL_SHADOW_BASE = new ResourceLocation("textures/entity/earth_elemental/earth_elemental_glow.png");
 
     @Unique private static final String SQUID_CACHE_KEY = "squid_glow";
     @Unique private static final String GHOUL_CACHE_KEY = "ghoul_vampire_glow";
@@ -68,7 +58,7 @@ public abstract class RendererLivingEntityMixin {
                 }
 
                 Minecraft mc = Minecraft.getMinecraft();
-                ResourceLocation dynamicResource = TexturePacker.getOrCreateInMemoryTexture(
+                ResourceLocation dynamicResource = TexturePacker.createInMemoryTexture(
                         SQUID_BASE.getResourcePath(),
                         SQUID_CACHE_KEY,
                         (baseImg) -> {
@@ -94,7 +84,7 @@ public abstract class RendererLivingEntityMixin {
                 }
 
                 Minecraft mc = Minecraft.getMinecraft();
-                ResourceLocation dynamicResource = TexturePacker.getOrCreateInMemoryTexture(
+                ResourceLocation dynamicResource = TexturePacker.createInMemoryTexture(
                         GHOUL_SHADOW_BASE.getResourcePath(),
                         GHOUL_CACHE_KEY,
                         (baseImg) -> {

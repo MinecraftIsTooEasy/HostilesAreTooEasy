@@ -4,7 +4,7 @@ import net.minecraft.*;
 
 import java.awt.image.BufferedImage;
 
-public class ResourcePacker {
+public class TextureCreator {
     // oneBlackTransparentPixel used to remove texture
     public static String oneBlackTransparentPixelName = "oneBlackTransparentPixel";
     public static BufferedImage oneBlackTransparentPixelTexture = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
@@ -12,7 +12,7 @@ public class ResourcePacker {
     public static ResourceLocation oneBlackTransparentPixelResourceLocation = new ResourceLocation("oneBlackTransparentPixelName");
 
     // needs bug test, might call minecraft when it isn't ready
-    private ResourcePacker() {
+    private TextureCreator() {
         oneBlackTransparentPixelTexture.setRGB(0, 0, 0x00FFFFFF);
 
         // is it even required?
@@ -20,6 +20,17 @@ public class ResourcePacker {
         Minecraft mc = Minecraft.getMinecraft();
         oneBlackTransparentPixelResourceLocation = mc.getTextureManager().getDynamicTextureLocation(oneBlackTransparentPixelName, oneBlackTransparentPixelDynamicTexture);
     }
+
+    public static final ResourceLocation BONE_LORD_GLOW = new ResourceLocation("textures/entity/skeleton/bone_lord_glow.png");
+    public static final ResourceLocation LONGDEAD_GUARDIAN_GLOW = new ResourceLocation("textures/entity/skeleton/longdead_guardian_glow.png");
+    public static final ResourceLocation REVENANT_GLOW = new ResourceLocation("textures/entity/zombie/revenant_glow.png");
+    public static final ResourceLocation PHASE_SPIDER_GLOW = new ResourceLocation("textures/entity/spider/phase_spider_glow.png");
+
+    public static final ResourceLocation SQUID_MASK = new ResourceLocation("textures/blocks/wool_colored_cyan.png");
+    public static final ResourceLocation SQUID_BASE = new ResourceLocation("textures/entity/squid.png");
+    public static final ResourceLocation GHOUL_SHADOW_MASK = new ResourceLocation("textures/entity/zombie/revenant_glow.png");
+    public static final ResourceLocation GHOUL_SHADOW_BASE = new ResourceLocation("textures/entity/earth_elemental/earth_elemental_glow.png");
+
 
 
     // this must take texture data, change it and return

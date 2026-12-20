@@ -1,9 +1,11 @@
 package vbonedra.hostiles_are_too_easy.util.celestial_type;
 
 import net.minecraft.*;
+import net.xiaoyu233.fml.FishModLoader;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.IronGolemBlockType;
 
 import java.util.*;
+import java.util.function.BiFunction;
 
 public class CelestialData {
 
@@ -35,12 +37,12 @@ public class CelestialData {
         }
     }
 
-    public static ArrayList<GroupEntity> allGroups = new ArrayList<>();
+    public static ArrayList<GroupClass> allGroups = new ArrayList<>();
 
-    public static class GroupEntity {
+    public static class GroupClass {
         public List<Celestial> all = new ArrayList<>();
         public Class<? extends EntityLivingBase> entityClass;
-        public GroupEntity(Class<? extends EntityLivingBase> entityClass) {
+        public GroupClass(Class<? extends EntityLivingBase> entityClass) {
             this.entityClass = entityClass;
             allGroups.add(this);
         }
@@ -51,7 +53,7 @@ public class CelestialData {
         }
     }
 
-    public static final class GroupSquid extends GroupEntity {
+    public static final class GroupSquid extends GroupClass {
         private GroupSquid() { super(EntitySquid.class); }
         public static GroupSquid INSTANCE = new GroupSquid();
         public static Celestial
@@ -60,7 +62,7 @@ public class CelestialData {
         // Glow - spawns in dark waters, alongside slowness poisons target
         // Kraken - spawns in deep dark waters, large scale, pulls nearby players and animals to itself
     }
-    public static final class GroupVillager extends GroupEntity {
+    public static final class GroupVillager extends GroupClass {
         private GroupVillager() { super(EntityVillager.class); }
         public static final GroupVillager INSTANCE = new GroupVillager();
         public static final Celestial
@@ -69,21 +71,21 @@ public class CelestialData {
         // Sick - cant trade or breed, must be cured with golden apple
         // BloodClump - villager turns into blood clump, loses all interactions, scares other villagers which prevents trading, could be cured by enchanted golden apple while has strong regeneration effect
     }
-    public static final class GroupWolf extends GroupEntity {
+    public static final class GroupWolf extends GroupClass {
         private GroupWolf() { super(EntityWolf.class); }
         public static final GroupWolf INSTANCE = new GroupWolf();
         public static final Celestial
                 BEAST = INSTANCE.newCelestial(1, "entity.wolf.beast");
         // Beast
     }
-    public static final class GroupHellhound extends GroupEntity {
+    public static final class GroupHellhound extends GroupClass {
         private GroupHellhound() { super(EntityHellhound.class); }
         public static final GroupHellhound INSTANCE = new GroupHellhound();
         public static final Celestial
                 BLOOD_BEAST = INSTANCE.newCelestial(1, "entity.hellhound.bloodbeast");
         // BloodBeast
     }
-    public static final class GroupChicken extends GroupEntity {
+    public static final class GroupChicken extends GroupClass {
         private GroupChicken() { super(EntityChicken.class); }
         public static final GroupChicken INSTANCE = new GroupChicken();
         public static final Celestial
@@ -94,7 +96,7 @@ public class CelestialData {
         // Hellspawn - instead of laying eggs gives birth to small hostiles like silverfishes
         // Resource - instead laying eggs and dropping feathers drops metal nuggets, each one damages it, cant regenerate health, could be cured by shearing
     }
-    public static final class GroupSheep extends GroupEntity {
+    public static final class GroupSheep extends GroupClass {
         private GroupSheep() { super(EntitySheep.class); }
         public static final GroupSheep INSTANCE = new GroupSheep();
         public static final Celestial
@@ -105,7 +107,7 @@ public class CelestialData {
         // Bloated - flies into the sky when has wool
         // Parasite - full of silverfishes under wool, when dies or gets sheared summons silverfishes, could be cured washing in water
     }
-    public static final class GroupPig extends GroupEntity {
+    public static final class GroupPig extends GroupClass {
         private GroupPig() { super(EntityPig.class); }
         public static final GroupPig INSTANCE = new GroupPig();
         public static final Celestial
@@ -116,7 +118,7 @@ public class CelestialData {
         // ManPig - turns into player like entity that has pig texture, after some time turns into PigZombie
         // Gluttony - eats small animals, eats all grass, each time it eats entity, it gets bigger, when dies drops additional meat
     }
-    public static final class GroupCow extends GroupEntity {
+    public static final class GroupCow extends GroupClass {
         private GroupCow() { super(EntityCow.class); }
         public static final GroupCow INSTANCE = new GroupCow();
         public static final Celestial
@@ -127,21 +129,21 @@ public class CelestialData {
         // Mad - would attack anything that approaches it, drops rotten flesh instead of meat, looks sick
         // Spore - spreads mycelium around slowly turning nearby cows into Spore subtype, drops no more than 1 meat, other meat replaced by mushrooms, at some point would turn into Mooshroom
     }
-    public static final class GroupMooshroom extends GroupEntity {
+    public static final class GroupMooshroom extends GroupClass {
         private GroupMooshroom() { super(EntityMooshroom.class); }
         public static final GroupMooshroom INSTANCE = new GroupMooshroom();
         public static final Celestial
                 WILD = INSTANCE.newCelestial(1, "entity.mooshroom.wild");
         // Wild - uses custom texture, leg kicks attacker when attacked or milked, won't stop attacking until has less than 25% health
     }
-    public static final class GroupWither extends GroupEntity {
+    public static final class GroupWither extends GroupClass {
         private GroupWither() { super(EntityWither.class); }
         public static final GroupWither INSTANCE = new GroupWither();
         public static final Celestial
                 BLOOD_MOON = INSTANCE.newCelestial(1, "entity.wither.bloodmoon");
         // BloodMoon - wither built in overworld on surface during blood moon, must be killed to enter end and use diamond enchanting table
     }
-    public static final class GroupWight extends GroupEntity {
+    public static final class GroupWight extends GroupClass {
         private GroupWight() { super(EntityWight.class); }
         public static final GroupWight INSTANCE = new GroupWight();
         public static final Celestial
@@ -150,7 +152,7 @@ public class CelestialData {
         // Lieutenant - buffs nearby undead and gives 80% damage shield to nearby wights, wears plate armor and uses swords
         // Hermit - drains xp faster, wears chain armor and uses clubs
     }
-    public static final class GroupShadow extends GroupEntity {
+    public static final class GroupShadow extends GroupClass {
         private GroupShadow() { super(EntityShadow.class); }
         public static final GroupShadow INSTANCE = new GroupShadow();
         public static final Celestial
@@ -159,7 +161,7 @@ public class CelestialData {
         // Gloom - stats and attack effects based on light level
         // Spectral - phases a few path nodes, transparency based on light level with being fully invisible in darkness
     }
-    public static final class GroupWitch extends GroupEntity {
+    public static final class GroupWitch extends GroupClass {
         private GroupWitch() { super(EntityWitch.class); }
         public static final GroupWitch INSTANCE = new GroupWitch();
         public static final Celestial
@@ -168,7 +170,7 @@ public class CelestialData {
         // Crazy - throws potions faster, when dies turns into big vampire bat that flies away, drops potion of disenchanting, summons stronger foes, when summons foes could turn into one of them to blend in
         // Zombie - summons zombies
     }
-    public static final class GroupBlaze extends GroupEntity {
+    public static final class GroupBlaze extends GroupClass {
         private GroupBlaze() { super(EntityBlaze.class); }
         public static final GroupBlaze INSTANCE = new GroupBlaze();
         public static final Celestial
@@ -177,7 +179,7 @@ public class CelestialData {
         // Melting - instead of shooting it flies towards player and attacks with no delay
         // Pyromaniac - throws rows of small fireballs
     }
-    public static final class GroupEnderman extends GroupEntity {
+    public static final class GroupEnderman extends GroupClass {
         private GroupEnderman() { super(EntityEnderman.class); }
         public static final GroupEnderman INSTANCE = new GroupEnderman();
         public static final Celestial
@@ -188,28 +190,28 @@ public class CelestialData {
         // Void - teleports target when attacks or gets attacked
         // Delirium - applies visual debuffs to target and nearby entities
     }
-    public static final class GroupInvisibleStalker extends GroupEntity {
+    public static final class GroupInvisibleStalker extends GroupClass {
         private GroupInvisibleStalker() { super(EntityInvisibleStalker.class); }
         public static final GroupInvisibleStalker INSTANCE = new GroupInvisibleStalker();
         public static final Celestial
                 MIRROR = INSTANCE.newCelestial(1, "entity.stalker.mirror");
         // Mirror - mirrors targets equipment, wont drop equipment on death
     }
-    public static final class GroupFireElemental extends GroupEntity {
+    public static final class GroupFireElemental extends GroupClass {
         private GroupFireElemental() { super(EntityFireElemental.class); }
         public static final GroupFireElemental INSTANCE = new GroupFireElemental();
         public static final Celestial
                 STOKED = INSTANCE.newCelestial(1, "entity.fire_elemental.stoked");
         // Stoked - heat spreads fire and evaporates water, could shoot small fireball if target is too far
     }
-    public static final class GroupGhoul extends GroupEntity {
+    public static final class GroupGhoul extends GroupClass {
         private GroupGhoul() { super(EntityGhoul.class); }
         public static final GroupGhoul INSTANCE = new GroupGhoul();
         public static final Celestial
                 VAMPIRIC = INSTANCE.newCelestial(1, "entity.ghoul.vampire");
         // Vampire - when attacks heals dealt damage
     }
-    public static final class GroupEarthElemental extends GroupEntity {
+    public static final class GroupEarthElemental extends GroupClass {
         private GroupEarthElemental() { super(EntityEarthElemental.class); }
         public static final GroupEarthElemental INSTANCE = new GroupEarthElemental();
         public static final Celestial
@@ -218,7 +220,7 @@ public class CelestialData {
         // Mimic - mimics surrounding blocks
         // Shuffle - when attacked switches type to random block that could be mined with iron tools
     }
-    public static final class GroupZombie extends GroupEntity {
+    public static final class GroupZombie extends GroupClass {
         private GroupZombie() { super(EntityZombie.class); }
         public static final GroupZombie INSTANCE = new GroupZombie();
         public static final Celestial
@@ -233,7 +235,7 @@ public class CelestialData {
         // Brute - when dies heals back 60% max health and loses 3% max health each second; slightly more saturated Revenant in better armor
         // Piglin - attacks players without golden armor; ZombiePig with fewer wounds
     }
-    public static final class GroupCreeper extends GroupEntity {
+    public static final class GroupCreeper extends GroupClass {
         private GroupCreeper() { super(EntityCreeper.class); }
         public static final GroupCreeper INSTANCE = new GroupCreeper();
         public static final Celestial
@@ -248,7 +250,7 @@ public class CelestialData {
         // Lava - spreads lava on explosion
         // Doom - insanely high blocks explosion
     }
-    public static final class GroupSkeleton extends GroupEntity {
+    public static final class GroupSkeleton extends GroupClass {
         private GroupSkeleton() { super(EntitySkeleton.class); }
         public static final GroupSkeleton INSTANCE = new GroupSkeleton();
         public static final Celestial
@@ -257,7 +259,7 @@ public class CelestialData {
         // Withered - has wither skeletons traits, drops wither skull rarely
         // Bloated - explodes with bones when killed with hammer-like weapon
     }
-    public static final class GroupArachnid extends GroupEntity {
+    public static final class GroupArachnid extends GroupClass {
         private GroupArachnid() { super(EntityArachnid.class); }
         public static final GroupArachnid INSTANCE = new GroupArachnid();
         public static final Celestial
@@ -266,7 +268,7 @@ public class CelestialData {
         // Broodmother
         // Warp - teleports nearby entity to its position before teleporting
     }
-    public static final class GroupSilverfish extends GroupEntity {
+    public static final class GroupSilverfish extends GroupClass {
         private GroupSilverfish() { super(EntitySilverfish.class); }
         public static final GroupSilverfish INSTANCE = new GroupSilverfish();
         public static final Celestial
@@ -275,21 +277,21 @@ public class CelestialData {
         // Blockfish - spawns from broken blocks, usually from ores
         // Facehugger - jumps like spider
     }
-    public static final class GroupSnowman extends GroupEntity {
+    public static final class GroupSnowman extends GroupClass {
         private GroupSnowman() { super(EntitySnowman.class); }
         public static final GroupSnowman INSTANCE = new GroupSnowman();
         public static final Celestial
                 BLOCK = INSTANCE.newCelestial(1, "entity.snowman.block");
         // BlockGolem
     }
-    public static final class GroupIronGolem extends GroupEntity {
+    public static final class GroupIronGolem extends GroupClass {
         private GroupIronGolem() { super(EntityIronGolem.class); }
         public static final GroupIronGolem INSTANCE = new GroupIronGolem();
         public static final Celestial
                 BLOCK = INSTANCE.newCelestial(1, "entity.iron_golem.block");
         // MetalGolem - golems for each metal and some other blocks
     }
-    public static final class GroupMagmaCube extends GroupEntity {
+    public static final class GroupMagmaCube extends GroupClass {
         private GroupMagmaCube() { super(EntityMagmaCube.class); }
         public static final GroupMagmaCube INSTANCE = new GroupMagmaCube();
         public static final Celestial
@@ -298,35 +300,35 @@ public class CelestialData {
         // Obsidian - has high damage resistance in normal state, when touches lava enters heated state, in heated state has no resistance, cools down with time
         // Magma - spreads lava on death, sets close entities on fire
     }
-    public static final class GroupGelatinousCube extends GroupEntity {
+    public static final class GroupGelatinousCube extends GroupClass {
         private GroupGelatinousCube() { super(EntityGelatinousCube.class); }
         public static final GroupGelatinousCube INSTANCE = new GroupGelatinousCube();
         public static final Celestial
                 SLUDGE = INSTANCE.newCelestial(1, "entity.gelatinous_cube.sludge");
         // Sludge - looks dirty, large and medium cubes could throw small cubes at target
     }
-    public static final class GroupNightwing extends GroupEntity {
+    public static final class GroupNightwing extends GroupClass {
         private GroupNightwing() { super(EntityNightwing.class); }
         public static final GroupNightwing INSTANCE = new GroupNightwing();
         public static final Celestial
                 ECHO = INSTANCE.newCelestial(1, "entity.nightwing.echo");
         // Echo - screeches and spreads information about target to nearby monsters
     }
-    public static final class GroupVampireBat extends GroupEntity {
+    public static final class GroupVampireBat extends GroupClass {
         private GroupVampireBat() { super(EntityVampireBat.class); }
         public static final GroupVampireBat INSTANCE = new GroupVampireBat();
         public static final Celestial
                 VENOMOUS = INSTANCE.newCelestial(1, "entity.vampire_bat.venomous");
         // Venomous - poison attacks
     }
-    public static final class GroupGiantVampireBat extends GroupEntity {
+    public static final class GroupGiantVampireBat extends GroupClass {
         private GroupGiantVampireBat() { super(EntityGiantVampireBat.class); }
         public static final GroupGiantVampireBat INSTANCE = new GroupGiantVampireBat();
         public static final Celestial
                 STEALER = INSTANCE.newCelestial(1, "entity.giant_vampire_bat.stealer");
         // Stealer - when attacks steals 1 item from inventory and flies away
     }
-    public static final class GroupGhast extends GroupEntity {
+    public static final class GroupGhast extends GroupClass {
         private GroupGhast() { super(EntityGhast.class); }
         public static final GroupGhast INSTANCE = new GroupGhast();
         public static final Celestial
@@ -345,72 +347,71 @@ public class CelestialData {
     public static boolean hasAnyCelestialTypeSet(int type) {
         return (type & ~1) != 0;
     }
-    public static int addCelestialType(int type, byte target) {
-        return type | (1 << target);
-    }
     public static boolean hasAnyCelestialSubtypeSet(int celestialSubtype) {
         return celestialSubtype != celestialSubtypeUnset && celestialSubtype != celestialSubtypeVanilla;
     }
-
-
-    private static boolean isTranslated(String string, String key) {
-        return !(Objects.equals(string, key)
-                || Objects.equals(string, "")
-                || Objects.equals(string, " ")
-        );
+    public static int addCelestialType(int type, byte target) {
+        return type | (1 << target);
     }
 
-    // TODO: maybe cache?
-    // take type and entityClass, determine if there is such entityClass, check all its Celestials, on each encounter add corresponding prefix
-    public static String getPrefix(int celestialType, int celestialSubtype, Class<? extends EntityLivingBase> entityClass) {
-        if (!hasAnyCelestialTypeSet(celestialType)) return "";
 
-        GroupEntity groupClassOfEntity = null;
-        for (GroupEntity groupEntity : allGroups) {
+    public static String getCelestialKey(Celestial celestial, int celestialSubtype) {
+        return celestial.langKey + " ";
+    }
+
+    // TODO: this must have hardcode HashMap (for all vanilla entities)
+    //  (for modded entities) if we cant find entityClass in such HashMap we compute the way it is rn
+    //  (for modded entities) we can conditionally add modded entities into HashMap if its public
+    public static GroupClass getCorrespondingGroupClass(Class<? extends EntityLivingBase> entityClass) {
+        GroupClass groupClass = null;
+        for (GroupClass groupEntity : allGroups) {
             if (groupEntity.entityClass.isAssignableFrom(entityClass)) {
-                groupClassOfEntity = groupEntity;
+                groupClass = groupEntity;
                 break;
             }
         }
-        if (groupClassOfEntity == null) return "";
+        return groupClass;
+    }
 
+    /**
+     * String sum of all function's returns, calls function(Celestial, celestialSubtype)->String on each Celestial match on celestialType
+     */
+    public static String onCelestialMatchFunction(int celestialType, int celestialSubtype, GroupClass groupClass,
+                                                  BiFunction<Celestial, Integer, String> function
+    ) {
         StringBuilder sb = new StringBuilder();
-        for (Celestial celestial : groupClassOfEntity.all) {
+        for (Celestial celestial : groupClass.all) {
             if (hasCelestialType(celestialType, celestial.bit())) {
-                if (celestial.equals(GroupIronGolem.BLOCK)) {
-                    sb.append(StatCollector.translateToLocal(IronGolemBlockType.getGolemData(celestialSubtype).langKey()));
-                } else {
-                    sb.append(StatCollector.translateToLocal(celestial.langKey));
-                }
-                sb.append(" ");
+                sb.append(function.apply(celestial, celestialSubtype));
             }
         }
-        return StatCollector.translateToLocal(sb.toString());
+        return sb.toString();
     }
 
-    // take name and add Prefix at its start
-    public static String getNameWithPrefix(Entity entity, String name) {
+    public static String getCelestialPrefix(Celestial celestial, int celestialSubtype) {
+        if (celestial.equals(GroupIronGolem.BLOCK)) {
+            return StatCollector.translateToLocal(IronGolemBlockType.getGolemData(celestialSubtype).langKey());
+        }
+        return StatCollector.translateToLocal(celestial.langKey);
+    }
+    public static String getCelestialPrefixWithSpaces(Celestial celestial, int celestialSubtype) {
+        return getCelestialPrefix(celestial, celestialSubtype) + " ";
+    }
+
+    public static String getNameWithCelestialPrefix(Entity entity, String name) {
         if (name == null || !(entity instanceof ICelestialType)) return name;
 
-        String prefix = getDebugCelestialDataString(entity);
-
         int celestialType = CelestialTracker.getCelestialType(entity);
+        if (!hasAnyCelestialTypeSet(celestialType)) return name;
         int celestialSubtype = CelestialTracker.getCelestialSubtype(entity);
 
-        if (hasAnyCelestialTypeSet(celestialType)) {
-            prefix += getPrefix(celestialType, celestialSubtype, entity.getAsEntityLivingBase().getClass());
-        }
+        String prefix = "";
+        if (FishModLoader.isDevelopmentEnvironment()) prefix += "[" + Integer.toBinaryString(celestialType) + " | " + celestialSubtype + "] ";
 
-        if (prefix.isEmpty() || name.startsWith(prefix)) return name;
-        return prefix + name;
-    }
+        GroupClass groupClass = getCorrespondingGroupClass(entity.getAsEntityLivingBase().getClass());
+        if (groupClass != null) prefix += onCelestialMatchFunction(celestialType, celestialSubtype, groupClass, CelestialData::getCelestialPrefixWithSpaces);
 
-    private static String getDebugCelestialDataString(Entity entity) {
-        // TODO: add manylib config
-        return "["
-                + Integer.toBinaryString(CelestialTracker.getCelestialType(entity)) + "-"
-                + CelestialTracker.getCelestialSubtype(entity)
-                + "] ";
+        return name.startsWith(prefix) ? name : prefix + name;
     }
 
 }

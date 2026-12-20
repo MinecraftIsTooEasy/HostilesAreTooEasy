@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTracker;
-import vbonedra.hostiles_are_too_easy.util.visual_util.ResourcePacker;
+import vbonedra.hostiles_are_too_easy.util.visual_util.TextureCreator;
 
 import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasCelestialType;
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
@@ -50,7 +50,7 @@ public abstract class RenderSquidMixin {
                 return;
             }
 
-            ResourceLocation finalBlendedTexture = ResourcePacker.oneBlackTransparentPixelResourceLocation;
+            ResourceLocation finalBlendedTexture = TextureCreator.oneBlackTransparentPixelResourceLocation;
             cacheResourceLocation.put(cacheKeyFinal, finalBlendedTexture);
             cir.setReturnValue(finalBlendedTexture);
         }

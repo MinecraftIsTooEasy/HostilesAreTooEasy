@@ -7,8 +7,7 @@
     "EntityLivingBaseMixin",
     "EntityLivingBaseMixinInitializeCelestial",
     "EntityMixin",
-    "EntityMixinNames",
-    "achievement.BlockSkullMixin",
+    "achievement.trigger.BlockSkullMixin",
     "ai.EntityAIArrowAttackMixinShootFasterNearTarget",
     "ai.EntityAIAttackOnCollideMixinTargetGolem",
     "ai.EntityAICreeperSwellMixinExplodeThroughWalls",
@@ -17,6 +16,7 @@
     "ai.EntityAITargetMixin",
     "block.BlockMixin",
     "block.BlockPumpkinMixinMetalGolem",
+    "client.render.entity.RenderGhoulMixin",
     "entity.EntityArachnidMixin",
     "entity.EntityBoneLordMixin",
     "entity.EntityCreeperMixin",
@@ -35,10 +35,12 @@
     "misc.ItemEnderEyeMixinWitherRequirement",
     "misc.WorldServerMixinDynamicMobSpawner",
     "network.EntityTrackerEntryMixinSendCelestialData",
-    "network.WorldMixin"
+    "network.WorldMixin",
+    "EntityMixinNames",
   ],
   "client": [
     "achievement.ServerConfigurationManagerMixin",
+    "client.MinecraftMixinClearCelestialTracker",
     "client.render.RendererLivingEntityMixin",
     "client.render.entity.RenderArachnidMixin",
     "client.render.entity.RenderCreeperMixin",
@@ -47,8 +49,7 @@
     "client.render.entity.RenderSilverfishMixin",
     "client.render.entity.RenderSkeletonMixin",
     "client.render.entity.RenderSquidMixin",
-    "client.render.entity.RenderZombieMixin",
-    "client.MinecraftMixinClearCelestialTracker"
+    "client.render.entity.RenderZombieMixin"
   ],
   "injectors": {
     "defaultRequire": 1

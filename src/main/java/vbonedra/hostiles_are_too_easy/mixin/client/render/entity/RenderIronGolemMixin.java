@@ -49,7 +49,7 @@ public abstract class RenderIronGolemMixin {
             Minecraft mc = Minecraft.getMinecraft();
             ResourceLocation dynamicResource;
             try {
-                dynamicResource = TexturePacker.getOrCreateInMemoryTexture(
+                dynamicResource = TexturePacker.createInMemoryTexture(
                         templateTexture,
                         cacheKeyFinal,
                         (baseImg) -> {

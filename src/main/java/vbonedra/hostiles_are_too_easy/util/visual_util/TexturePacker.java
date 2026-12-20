@@ -15,6 +15,11 @@ public class TexturePacker {
     public static final Map<String, ResourceLocation> cacheResourceLocation = new HashMap<>();
     public static final Map<String, BufferedImage> cacheBufferedImage = new HashMap<>();
 
+    // used to store customGlowingTextures in pairs of customTexture-customGlowingTexture
+    public static final Map<ResourceLocation, ResourceLocation> customGlowingTextures = new HashMap<>();
+
+    // TODO: add cutTemplateInSource(), which would be mainly used to cut out customGlowingTexture from customTexture
+
     private static int getPixelSourcePixel(List<Double> templateBrightnesses, double currentTemplateBrightness, List<PixelSourcePixelData> pixelSourcePalette, boolean reverseBrightness) {
         int rankInTemplate = java.util.Collections.binarySearch(templateBrightnesses, currentTemplateBrightness);
         if (rankInTemplate < 0) rankInTemplate = -rankInTemplate - 1;
@@ -358,9 +363,9 @@ public class TexturePacker {
         BufferedImage process(BufferedImage base) throws Exception;
     }
 
-    public static ResourceLocation getOrCreateInMemoryTexture(String templateTexture, String cacheKeyFinal, TextureProcessor processor) {
-        if (cacheResourceLocation.containsKey(cacheKeyFinal)) {
-            return cacheResourceLocation.get(cacheKeyFinal);
+    public static ResourceLocation createInMemoryTexture(String templateTexture, String cacheKey, TextureProcessor processor) {
+        if (cacheResourceLocation.containsKey(cacheKey)) {
+            return cacheResourceLocation.get(cacheKey);
         }
 
         try {
@@ -374,12 +379,12 @@ public class TexturePacker {
 
             BufferedImage resultImg = processor.process(baseImg);
 
-            saveToCache(resultImg, cacheKeyFinal);
+            saveToCache(resultImg, cacheKey);
 
-            return cacheResourceLocation.get(cacheKeyFinal);
+            return cacheResourceLocation.get(cacheKey);
 
         } catch (Exception e) {
-            HATE_LOGGER.error(e);;
+            HATE_LOGGER.error("Error when trying to create {}: {}", cacheKey, e);
             return new ResourceLocation(templateTexture);
         }
     }

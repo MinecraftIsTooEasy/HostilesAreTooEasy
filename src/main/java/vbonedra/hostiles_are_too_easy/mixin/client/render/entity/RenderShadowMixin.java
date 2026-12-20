@@ -36,7 +36,7 @@ public abstract class RenderShadowMixin {
         String templateTexture = cir.getReturnValue().getResourcePath();
 
         StringBuilder sb = new StringBuilder(templateTexture);
-        if (isGloom)    sb.append("_").append(GLOOM_RL.getResourcePath());
+        if (isGloom) sb.append("_").append(GLOOM_RL.getResourcePath());
         if (isSpectral) sb.append("_").append(SPECTRAL_RL.getResourcePath());
         String cacheKeyFinal = sb.toString();
 
@@ -46,23 +46,31 @@ public abstract class RenderShadowMixin {
         }
 
         Minecraft mc = Minecraft.getMinecraft();
-        ResourceLocation dynamicResource = TexturePacker.getOrCreateInMemoryTexture(
+        ResourceLocation dynamicResource = TexturePacker.createInMemoryTexture(
                 templateTexture,
                 cacheKeyFinal,
                 (baseImg) -> {
-                    BufferedImage current = baseImg;
+                    BufferedImage customTextureImage = baseImg;
 
                     if (isGloom) {
                         BufferedImage mask = ImageIO.read(mc.getResourceManager().getResource(GLOOM_RL).getInputStream());
-                        current = TexturePacker.maskTemplateWithPixelSourceByBrightness(mask, current, 1.0F, 15.0F, -1, false);
+                        customTextureImage = TexturePacker.maskTemplateWithPixelSourceByBrightness(
+                                mask, customTextureImage,
+                                1.0F, 15.0F,
+                                -1, false
+                        );
                     }
 
                     if (isSpectral) {
                         BufferedImage mask = ImageIO.read(mc.getResourceManager().getResource(SPECTRAL_RL).getInputStream());
-                        current = TexturePacker.maskTemplateWithPixelSourceByBrightness(mask, current, 1.0F, 7.0F, -1, false);
+                        customTextureImage = TexturePacker.maskTemplateWithPixelSourceByBrightness(
+                                mask, customTextureImage,
+                                1.0F, 7.0F,
+                                -1, false
+                        );
                     }
 
-                    return current;
+                    return customTextureImage;
                 }
         );
 

@@ -50,7 +50,7 @@ public abstract class RenderSilverfishMixin {
             }
 
             Minecraft mc = Minecraft.getMinecraft();
-            ResourceLocation dynamicResource = TexturePacker.getOrCreateInMemoryTexture(
+            ResourceLocation dynamicResource = TexturePacker.createInMemoryTexture(
                     templateTexture,
                     cacheKeyFinal,
                     (baseImg) -> {
