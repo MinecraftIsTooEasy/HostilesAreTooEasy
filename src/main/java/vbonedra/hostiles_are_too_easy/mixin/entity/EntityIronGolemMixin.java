@@ -22,11 +22,12 @@ public abstract class EntityIronGolemMixin extends EntityGolem implements ICeles
 
     @Shadow private int attackTimer;
 
+    // it's fine to do it like this, since we set celestialType for BLOCK golems before they tick even once
     @Inject(method = "applyEntityAttributes()V", at = @At("RETURN"))
     private void applyEntityAttributes(CallbackInfo ci) {
         int celestialType = CelestialTracker.getCelestialType(this);
-        int celestialSubtype = CelestialTracker.getCelestialSubtype(this);
         if (CelestialData.hasCelestialType(celestialType, BLOCK.bit())) {
+            int celestialSubtype = CelestialTracker.getCelestialSubtype(this);
             double calculatedHealth = IronGolemBlockType.getMaxHealthForBlockId(celestialSubtype);
             this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setAttribute(calculatedHealth);
             this.setHealth((float)calculatedHealth);
@@ -36,8 +37,8 @@ public abstract class EntityIronGolemMixin extends EntityGolem implements ICeles
     @Inject(method = "attackEntityAsMob(Lnet/minecraft/Entity;)Lnet/minecraft/EntityDamageResult;", at = @At("HEAD"), cancellable = true)
     private void attackEntityAsMob(Entity target, CallbackInfoReturnable<EntityDamageResult> cir) {
         int celestialType = CelestialTracker.getCelestialType(this);
-        int celestialSubtype = CelestialTracker.getCelestialSubtype(this);
         if (CelestialData.hasCelestialType(celestialType, BLOCK.bit())) {
+            int celestialSubtype = CelestialTracker.getCelestialSubtype(this);
             this.attackTimer = 10;
             this.worldObj.setEntityState(this, EnumEntityState.golem_throw);
 
@@ -90,8 +91,8 @@ public abstract class EntityIronGolemMixin extends EntityGolem implements ICeles
     @Inject(method = "getExperienceValue()I", at = @At("RETURN"), cancellable = true)
     private void getExperienceValue(CallbackInfoReturnable<Integer> cir) {
         int celestialType = CelestialTracker.getCelestialType(this);
-        int celestialSubtype = CelestialTracker.getCelestialSubtype(this);
         if (CelestialData.hasCelestialType(celestialType, BLOCK.bit())) {
+            int celestialSubtype = CelestialTracker.getCelestialSubtype(this);
             cir.setReturnValue(cir.getReturnValue() + IronGolemBlockType.getExperienceForBlockId(celestialSubtype));
         }
     }

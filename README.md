@@ -51,7 +51,7 @@
 
 [//]: # (  * Vampire: has green glowing eyes, heals when attacks by 1.0 health or dealt damage health whichever is greater)
 * Shadow
-  * Gloom: has red glowing eyes, speed and damage based on brightness, based on brightness could apply effects such as Wither, Nausea and Blindness
+  * Gloom: speed, damage and visibility based on brightness, could apply effects such as Wither, Nausea and Blindness based on brightness
   * Spectral: skips a few path nodes in darkness
 
 [//]: # (* Creepers &#40;All&#41;)
