@@ -1,4 +1,4 @@
-package vbonedra.hostiles_are_too_easy.mixin.achievement;
+package vbonedra.hostiles_are_too_easy.mixin.achievement_trigger;
 
 import net.minecraft.ServerPlayer;
 import net.minecraft.ServerConfigurationManager;
@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ServerConfigurationManagerMixin {
 
     @Inject(method = "playerLoggedIn(Lnet/minecraft/ServerPlayer;)V", at = @At("RETURN"))
-    private void playerLoggedIn_grantAchievement(ServerPlayer par1EntityPlayerMP, CallbackInfo ci) {
+    private void playerLoggedIn(ServerPlayer par1EntityPlayerMP, CallbackInfo ci) {
         if (par1EntityPlayerMP != null) {
             par1EntityPlayerMP.addStat(HATEAchievementList.normalMode, 1);
         }

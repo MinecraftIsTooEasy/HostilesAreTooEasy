@@ -7,7 +7,7 @@
     "EntityLivingBaseMixin",
     "EntityLivingBaseMixinInitializeCelestial",
     "EntityMixin",
-    "achievement.trigger.BlockSkullMixin",
+    "achievement_trigger.BlockSkullMixin",
     "ai.EntityAIArrowAttackMixinShootFasterNearTarget",
     "ai.EntityAIAttackOnCollideMixinTargetGolem",
     "ai.EntityAICreeperSwellMixinExplodeThroughWalls",
@@ -36,10 +36,10 @@
     "misc.WorldServerMixinDynamicMobSpawner",
     "network.EntityTrackerEntryMixinSendCelestialData",
     "network.WorldMixin",
-    "EntityMixinNames",
+    "EntityMixinNames"
   ],
   "client": [
-    "achievement.ServerConfigurationManagerMixin",
+    "achievement_trigger.ServerConfigurationManagerMixin",
     "client.MinecraftMixinClearCelestialTracker",
     "client.render.RendererLivingEntityMixin",
     "client.render.entity.RenderArachnidMixin",
