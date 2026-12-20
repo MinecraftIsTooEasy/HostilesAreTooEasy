@@ -37,7 +37,8 @@ public abstract class RendererLivingEntityMixin {
 
     // TODO: instead of replacing glowing_texture its better to create separate HashMap with custom_texture-custom_glowing_texture pairs
     //  then in head injection to Render.class getGlowingTextureCounterpart() texture would be checked for custom_texture being in HashMap,
-    //  and return would be replaced with custom_glowing_texture
+    //  and return would be replaced with custom_glowing_texture;
+    //  this way we can stop bothering with modifying this method, instead we would just dynamically add glowing textures
     @ModifyVariable(method = "renderModelGlowing(Lnet/minecraft/EntityLivingBase;FFFFFF)V", at = @At(value = "STORE"), name = "glowing_texture")
     private ResourceLocation renderModelGlowing_replaceForCustomTextures(ResourceLocation glowing_texture, EntityLivingBase par1EntityLivingBase) {
         int celestialType = CelestialTracker.getCelestialType(par1EntityLivingBase);
