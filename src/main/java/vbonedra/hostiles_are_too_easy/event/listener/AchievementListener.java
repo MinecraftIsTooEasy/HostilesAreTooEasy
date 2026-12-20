@@ -20,13 +20,9 @@ public class AchievementListener implements IAchievementListener {
     @Override
     public void onDimensionTravel(EntityPlayer player, int currentDimension, int destinationDimension) {
         if (destinationDimension == -2) {
-            if (HATEAchievementList.hardMode != null) {
-                player.addStat(HATEAchievementList.hardMode, 1);
-            }
+            player.addStat(HATEAchievementList.hardMode, 1);
         } else if (destinationDimension == -1) {
-            if (HATEAchievementList.extremeMode != null) {
-                player.addStat(HATEAchievementList.extremeMode, 1);
-            }
+            player.addStat(HATEAchievementList.extremeMode, 1);
         }
     }
 }

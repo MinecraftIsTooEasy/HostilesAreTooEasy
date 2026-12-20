@@ -13,7 +13,7 @@ public class ServerConfigurationManagerMixin {
 
     @Inject(method = "playerLoggedIn(Lnet/minecraft/ServerPlayer;)V", at = @At("RETURN"))
     private void playerLoggedIn_grantAchievement(ServerPlayer par1EntityPlayerMP, CallbackInfo ci) {
-        if (par1EntityPlayerMP != null && HATEAchievementList.normalMode != null) {
+        if (par1EntityPlayerMP != null) {
             par1EntityPlayerMP.addStat(HATEAchievementList.normalMode, 1);
         }
     }

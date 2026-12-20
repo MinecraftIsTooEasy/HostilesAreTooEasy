@@ -15,7 +15,7 @@ import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.*
 
 @Mixin(EntityLivingBase.class)
 public abstract class EntityLivingBaseMixin extends Entity implements ICelestialType {
-    
+
     public EntityLivingBaseMixin(World par1World) {
         super(par1World);
     }
@@ -124,7 +124,7 @@ public abstract class EntityLivingBaseMixin extends Entity implements ICelestial
     }
 
     @Inject(method = "onDeath(Lnet/minecraft/DamageSource;)V", at = @At("HEAD"))
-    private void onDeath(DamageSource damageSource, CallbackInfo ci) {
+    private void onDeath(DamageSource par1DamageSource, CallbackInfo ci) {
         if (!this.worldObj.isRemote) {
             if ((Object) this instanceof EntityWither) {
                 double sqRadius = 16384D;
@@ -135,12 +135,8 @@ public abstract class EntityLivingBaseMixin extends Entity implements ICelestial
                         double dY = player.posY - this.posY;
                         double dZ = player.posZ - this.posZ;
                         if ((dX * dX + dY * dY + dZ * dZ) <= sqRadius) {
-                            if (HATEAchievementList.killWither != null) {
-                                player.addStat(HATEAchievementList.killWither, 1);
-                            }
-                            if (HATEAchievementList.legendaryMode != null) {
-                                player.addStat(HATEAchievementList.legendaryMode, 1);
-                            }
+                            player.addStat(HATEAchievementList.killWither, 1);
+                            player.addStat(HATEAchievementList.legendaryMode, 1);
                         }
                     }
                 }
@@ -154,9 +150,7 @@ public abstract class EntityLivingBaseMixin extends Entity implements ICelestial
                         double dY = player.posY - this.posY;
                         double dZ = player.posZ - this.posZ;
                         if ((dX * dX + dY * dY + dZ * dZ) <= sqRadius) {
-                            if (HATEAchievementList.endgameMode != null) {
-                                player.addStat(HATEAchievementList.endgameMode, 1);
-                            }
+                            player.addStat(HATEAchievementList.endgameMode, 1);
                         }
                     }
                 }
