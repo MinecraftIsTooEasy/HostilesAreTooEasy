@@ -37,7 +37,7 @@ public final class TextureBaker {
 
         // key construction later on must match this one
         StringBuilder tempKey = new StringBuilder(template.toString());
-        StringBuilder tempKeyGlow = tempKey.append("_glow");
+        StringBuilder tempKeyGlow = new StringBuilder(tempKey.toString()).append("_glow");
         for (Layer layer : layersActive) {
             tempKey.append('_').append(layer.id());
             tempKeyGlow.append('_').append(layer.celestial().bit());

@@ -5,7 +5,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.GroupGhoul;
 
@@ -26,7 +25,8 @@ public abstract class EntityGhoulMixin extends EntityAnimalWatcher implements IC
                     float health = this.getHealth();
                     if (health > 0.0F) {
                         if (health < this.getMaxHealth()) {
-                            this.setHealth(health + Math.min(1.0F, result.getAmountOfHealthLost()));
+                            this.setHealth(health + Math.min(1.0F, result.getAmountOfHealthLost()*2));
+                            // TODO: add EnumParticle.vampiric_gain
                         }
                     }
                 }

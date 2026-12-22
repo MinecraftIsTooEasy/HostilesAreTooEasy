@@ -27,7 +27,7 @@ public abstract class EntityZombieMixin extends EntityMob implements ICelestialT
         super(par1World);
     }
 
-
+    // TODO: move this to 1st alive tick after initialization of celestialType, rn it never runs
     @Inject(method = "<init>", at = @At("RETURN"))
     private void init(World world, CallbackInfo ci) {
         int difficulty = get_difficulty_level(this.getWorld());

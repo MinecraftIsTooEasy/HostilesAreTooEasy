@@ -43,7 +43,14 @@
     "client.render.RendererLivingEntityMixin",
     "client.render.RenderMixinCustomGlowingTexture",
     "client.render.entity.RenderGhoulMixin",
-    "client.render.entity.RenderZombieMixin"
+
+
+
+
+    "client.render.entity.RenderZombieMixin",
+
+
+    "client.render.entity.RenderShadowMixin"
   ],
   "injectors": {
     "defaultRequire": 1

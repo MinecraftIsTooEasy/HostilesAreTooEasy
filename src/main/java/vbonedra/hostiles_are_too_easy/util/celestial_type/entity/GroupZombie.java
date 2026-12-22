@@ -17,11 +17,11 @@ public final class GroupZombie extends CelestialGroup {
     public static final Celestial RIPPER = INSTANCE.newCelestial("entity.zombie.ripper");
     public static final Celestial BRUTE = INSTANCE.newCelestial("entity.zombie.brute");
     public static final Celestial PIGLIN = INSTANCE.newCelestial("entity.zombie.piglin");
-    // PHASE - dodges attacks; phase spider colored
-    // PLAGUE - attacks apply strong poison; has red pimples
+    // PHASE - dodges attacks
+    // PLAGUE - attacks apply strong poison
     // RIPPER - lunges at target with increased damage when airborne; bloody arms and red eyes?
-    // BRUTE - when dies heals back 60% max health and loses 3% max health each second; slightly more saturated
-    // PIGLIN - attacks players without golden armor; ZombiePig with fewer wounds
+    // BRUTE - when dies heals back 60% max health and loses 3% max health each second; slightly more saturated?
+    // PIGLIN - attacks players without golden armor; ZombiePig with fewer wounds?
 
     private static final ResourceLocation PHASE_RL = new ResourceLocation("textures/entity/spider/phase_spider.png");
     private static final ResourceLocation PLAGUE_RL = new ResourceLocation("textures/items/spider_eye_fermented.png");
