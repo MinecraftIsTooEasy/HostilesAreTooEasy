@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.GroupSilverfish;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.SilverfishBlockType;
 
 import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.addCelestialType;
@@ -44,7 +45,7 @@ public abstract class BlockMixin {
                         silverfish = new EntitySilverfish(world);
                     }
 
-                    ((ICelestialType) silverfish).HATE$setCelestialType(addCelestialType(0, CelestialData.GroupSilverfish.BLOCKFISH.bit()));
+                    ((ICelestialType) silverfish).HATE$setCelestialType(addCelestialType(0, GroupSilverfish.BLOCKFISH.bit()));
                     ((ICelestialType) silverfish).HATE$setCelestialSubtype(currentBlock.blockID);
 
                     silverfish.setLocationAndAngles(

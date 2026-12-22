@@ -12,7 +12,7 @@ import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTracker;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.IronGolemBlockType;
 
-import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.GroupIronGolem.BLOCK;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.entity.GroupIronGolem.BLOCK;
 
 @Mixin(EntityIronGolem.class)
 public abstract class EntityIronGolemMixin extends EntityGolem implements ICelestialType {

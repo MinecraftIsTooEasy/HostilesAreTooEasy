@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.GroupInvisibleStalker;
 
 import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasCelestialType;
 
@@ -18,7 +19,7 @@ public abstract class EntityInvisibleStalkerMixin extends EntityLiving implement
 
     @Inject(method = "onLivingUpdate", at = @At("RETURN"))
     public void onLivingUpdate(CallbackInfo ci) {
-        if (hasCelestialType(this.HATE$getCelestialType(), CelestialData.GroupInvisibleStalker.MIRROR.bit())) {
+        if (hasCelestialType(this.HATE$getCelestialType(), GroupInvisibleStalker.MIRROR.bit())) {
             EntityLivingBase target = this.getTarget();
             if (target != null) {
                 for (int slot = 0; slot <= 4; slot++) {

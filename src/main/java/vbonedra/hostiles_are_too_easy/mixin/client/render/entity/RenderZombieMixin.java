@@ -2,72 +2,21 @@ package vbonedra.hostiles_are_too_easy.mixin.client.render.entity;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTracker;
-import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.GroupZombie;
+import vbonedra.hostiles_are_too_easy.util.visual_util.TextureBaker;
 
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
-
-import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.*;
-import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.cacheResourceLocation;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTracker.*;
 
 @Mixin(RenderZombie.class)
 public abstract class RenderZombieMixin {
-    @Unique private static final ResourceLocation PHASE_RL = new ResourceLocation("textures/entity/spider/phase_spider.png");
-    @Unique private static final ResourceLocation PLAGUE_RL = new ResourceLocation("textures/items/spider_eye_fermented.png");
 
     @Inject(method = "func_110863_a(Lnet/minecraft/EntityZombie;)Lnet/minecraft/ResourceLocation;", at = @At("RETURN"), cancellable = true)
-    private void func_110863_a(EntityZombie par1EntityZombie, CallbackInfoReturnable<ResourceLocation> cir) {
+    private void getEntityTexture(EntityZombie par1EntityZombie, CallbackInfoReturnable<ResourceLocation> cir) {
         if (par1EntityZombie.worldObj == null) return;
-
-        int celestialType = CelestialTracker.getCelestialType(par1EntityZombie);
-        if (!CelestialData.hasAnyCelestialTypeSet(celestialType)) return;
-        int celestialSubtype = CelestialTracker.getCelestialSubtype(par1EntityZombie);
-        if (!CelestialData.hasAnyCelestialSubtypeSet(celestialSubtype)) return;
-
-        boolean isPhase = hasCelestialType(celestialType, GroupZombie.PHASE.bit());
-        boolean isPlague = hasCelestialType(celestialType, GroupZombie.PLAGUE.bit());
-
-        String templateTexture = cir.getReturnValue().getResourcePath();
-
-        StringBuilder sb = new StringBuilder(templateTexture);
-        if (isPhase) sb.append("_").append(PHASE_RL.getResourcePath());
-        if (isPlague) sb.append("_plague_").append((byte) (celestialSubtype & 0xFF));
-        String cacheKeyFinal = sb.toString();
-
-        if (cacheResourceLocation.containsKey(cacheKeyFinal)) {
-            cir.setReturnValue(cacheResourceLocation.get(cacheKeyFinal));
-            return;
-        }
-
-        Minecraft mc = Minecraft.getMinecraft();
-        ResourceLocation dynamicResource = TexturePacker.createInMemoryTexture(
-                templateTexture,
-                cacheKeyFinal,
-                (baseImg) -> {
-                    BufferedImage current = baseImg;
-
-                    if (isPhase) {
-                        BufferedImage mask = ImageIO.read(mc.getResourceManager().getResource(PHASE_RL).getInputStream());
-                        current = TexturePacker.maskTemplateWithPixelSourceByBrightness(mask, current, 1.0F, 0.0F, -1, false);
-                    }
-
-                    if (isPlague) {
-                        BufferedImage mask = ImageIO.read(mc.getResourceManager().getResource(PLAGUE_RL).getInputStream());
-                        current = TexturePacker.maskTemplateWithPixelSourceRandomDots(mask, current, 1.0F, 1.0F, (byte) (celestialSubtype & 0xFF), 0.15F);
-                    }
-
-                    return current;
-                }
-        );
-
-        if (dynamicResource != null) {
-            cir.setReturnValue(dynamicResource);
-        }
+        cir.setReturnValue(TextureBaker.bake(cir.getReturnValue(), getCelestialType(par1EntityZombie), getCelestialSubtype(par1EntityZombie), GroupZombie.LAYERS));
     }
+
 }

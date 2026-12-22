@@ -7,6 +7,7 @@
     "EntityLivingBaseMixin",
     "EntityLivingBaseMixinInitializeCelestial",
     "EntityMixin",
+    "EntityMixinNames",
     "achievement_trigger.BlockSkullMixin",
     "ai.EntityAIArrowAttackMixinShootFasterNearTarget",
     "ai.EntityAIAttackOnCollideMixinTargetGolem",
@@ -16,7 +17,6 @@
     "ai.EntityAITargetMixin",
     "block.BlockMixin",
     "block.BlockPumpkinMixinMetalGolem",
-    "client.render.entity.RenderGhoulMixin",
     "entity.EntityArachnidMixin",
     "entity.EntityBoneLordMixin",
     "entity.EntityCreeperMixin",
@@ -35,20 +35,14 @@
     "misc.ItemEnderEyeMixinWitherRequirement",
     "misc.WorldServerMixinDynamicMobSpawner",
     "network.EntityTrackerEntryMixinSendCelestialData",
-    "network.WorldMixin",
-    "EntityMixinNames"
+    "network.WorldMixin"
   ],
   "client": [
     "achievement_trigger.ServerConfigurationManagerMixin",
     "client.MinecraftMixinClearCelestialTracker",
     "client.render.RendererLivingEntityMixin",
-    "client.render.entity.RenderArachnidMixin",
-    "client.render.entity.RenderCreeperMixin",
-    "client.render.entity.RenderIronGolemMixin",
-    "client.render.entity.RenderShadowMixin",
-    "client.render.entity.RenderSilverfishMixin",
-    "client.render.entity.RenderSkeletonMixin",
-    "client.render.entity.RenderSquidMixin",
+    "client.render.RenderMixinCustomGlowingTexture",
+    "client.render.entity.RenderGhoulMixin",
     "client.render.entity.RenderZombieMixin"
   ],
   "injectors": {

@@ -5,334 +5,206 @@ import net.minecraft.*;
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.io.InputStream;
+import java.util.*;
 
 import static vbonedra.hostiles_are_too_easy.HostilesAreTooEasyMod.HATE_LOGGER;
 
+/**
+ * Rules:
+ * - maskTWS functions should not have aliases with modified arguments, they must take BufferedImage and give BufferedImage, not ResourceLocation
+ * - single pixel related functions must be in Pixel class
+ * - images pulled from cache must be copied using createImage()
+ */
 public class TexturePacker {
     public static final Map<String, ResourceLocation> cacheResourceLocation = new HashMap<>();
     public static final Map<String, BufferedImage> cacheBufferedImage = new HashMap<>();
-
-    // used to store customGlowingTextures in pairs of customTexture-customGlowingTexture
     public static final Map<ResourceLocation, ResourceLocation> customGlowingTextures = new HashMap<>();
 
-    // TODO: add cutTemplateInSource(), which would be mainly used to cut out customGlowingTexture from customTexture
+    public static final int NO_BIOME_TINT = -1;
+    public static final ThreadLocal<Integer> BIOME_TINT = ThreadLocal.withInitial(() -> NO_BIOME_TINT); // used in rare cases, e.g. creeper block mimicking
 
-    private static int getPixelSourcePixel(List<Double> templateBrightnesses, double currentTemplateBrightness, List<PixelSourcePixelData> pixelSourcePalette, boolean reverseBrightness) {
-        int rankInTemplate = java.util.Collections.binarySearch(templateBrightnesses, currentTemplateBrightness);
-        if (rankInTemplate < 0) rankInTemplate = -rankInTemplate - 1;
-
-        double relativeBrightnessPct = (double) rankInTemplate / Math.max(1, templateBrightnesses.size() - 1);
-
-        if (reverseBrightness) {
-            relativeBrightnessPct = 1.0 - relativeBrightnessPct;
+    public static class Pixel {
+        public static int alpha(int pixel) {
+            return pixel >>> 24;
         }
 
-        int targetPixelSourceIdx = (int) (relativeBrightnessPct * (pixelSourcePalette.size() - 1));
-        targetPixelSourceIdx = Math.min(pixelSourcePalette.size() - 1, Math.max(0, targetPixelSourceIdx));
+        public static double brightness(int pixel) {
+            return 0.2126 * ((pixel >> 16) & 0xFF) + 0.7152 * ((pixel >> 8) & 0xFF) + 0.0722 * (pixel & 0xFF);
+        }
 
-        return pixelSourcePalette.get(targetPixelSourceIdx).rgb;
+        public static int applyBiomeTint(int pixel) {
+            int tint = BIOME_TINT.get();
+            if (tint == NO_BIOME_TINT) return pixel;
+            int r = (int) (((pixel >> 16) & 0xFF) * ((tint >> 16) & 0xFF) / 255.0F);
+            int g = (int) (((pixel >> 8) & 0xFF) * ((tint >> 8) & 0xFF) / 255.0F);
+            int b = (int) ((pixel & 0xFF) * (tint & 0xFF) / 255.0F);
+            return (pixel & 0xFF000000) | (r << 16) | (g << 8) | b;
+        }
+        
+        public static int mixChannel(int first, int second, int shift, float firstFactor, float secondFactor) {
+            float sum = firstFactor + secondFactor;
+            if (sum <= 0.0F) sum = 1.0F;
+            int value = (int) ((
+                    ((first >> shift) & 0xFF) * firstFactor +
+                    ((second >> shift) & 0xFF) * secondFactor
+            ) / sum);
+            return Math.min(255, Math.max(0, value)) << shift;
+        }
+
+        public static int mixAll(int first, int second, float firstFactor, float secondFactor, int alpha) {
+            return (alpha << 24)
+                    | mixChannel(first, second, 16, firstFactor, secondFactor)
+                    | mixChannel(first, second, 8, firstFactor, secondFactor)
+                    | mixChannel(first, second, 0, firstFactor, secondFactor);
+        }
     }
 
-    private record PixelSourcePixelData(int rgb, double brightness) {}
+    @FunctionalInterface
+    public interface PixelOperator {
+        int apply(int x, int y, int pixel);
+    }
 
-    // paints one texture over another with factor: longdead + wither skeleton = withered longdead
-    public static BufferedImage blendForegroundOverBackgroundWithFactor(BufferedImage bgImage, BufferedImage fgImage,
-                                                                        float bgFactor, float fgFactor) {
+    public static BufferedImage readImage(ResourceLocation resourceLocation) throws IOException {
+        String key = resourceLocation.toString();
+        BufferedImage bufferedImage = cacheBufferedImage.get(key);
+        if (bufferedImage == null) {
+            try (InputStream stream = Minecraft.getMinecraft().getResourceManager().getResource(resourceLocation).getInputStream()) {
+                bufferedImage = ImageIO.read(stream);
+            }
+            cacheBufferedImage.put(key, bufferedImage);
+        }
+        return bufferedImage;
+    }
+    
+    public static int[] getPixels(BufferedImage bufferedImage) {
+        int width = bufferedImage.getWidth();
+        return bufferedImage.getRGB(0, 0, width, bufferedImage.getHeight(), null, 0, width);
+    }
+
+    public static BufferedImage createImage(int[] pixels, int width, int height) {
+        BufferedImage bufferedImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+        bufferedImage.setRGB(0, 0, width, height, pixels, 0, width);
+        return bufferedImage;
+    }
+
+    public static BufferedImage mapOpaquePixels(BufferedImage bufferedImage, PixelOperator operator) {
+        int width = bufferedImage.getWidth();
+        int[] pixels = getPixels(bufferedImage);
+        for (int i = 0; i < pixels.length; i++) {
+            pixels[i] = Pixel.alpha(pixels[i]) == 0 ? 0 : operator.apply(i % width, i / width, pixels[i]);
+        }
+        return createImage(pixels, width, bufferedImage.getHeight());
+    }
+
+    public static int[] getOpaquePixels(BufferedImage bufferedImage) {
+        int[] palette = Arrays.stream(getPixels(bufferedImage)).filter(pixel -> Pixel.alpha(pixel) != 0).toArray();
+        return palette.length > 0 ? palette : new int[]{0xFFFFFFFF};
+    }
+
+    /**
+     * Returns templateImg with no pixels at position when ones appear in sourceImg.
+     * Use case: cut glowing texture from custom texture to prevent z-fighting.
+     */
+    public static BufferedImage maskTWS_CutSourceInTemplate(BufferedImage sourceImg, BufferedImage templateImg) {
+        int width = templateImg.getWidth();
+        int[] pixels = getPixels(templateImg);
+        for (int i = 0; i < pixels.length; i++) {
+            int x = i % width, y = i / width;
+            if (x < sourceImg.getWidth() && y < sourceImg.getHeight() && Pixel.alpha(sourceImg.getRGB(x, y)) != 0) pixels[i] = 0;
+        }
+        return createImage(pixels, width, templateImg.getHeight());
+    }
+
+
+    /**
+     * Returns templateImg with pixels blended with ones that appear in sourceImg.
+     * Use case: Wither Skeleton source + Longdead Guardian template = Withered Longdead Guardian template blended in source colors.
+     * TODO: many edge-cases unsupported, right now works wel only with textures of same type, like ones in "Use case"
+     */
+    public static BufferedImage maskTWS_Blend(BufferedImage sourceImg, BufferedImage templateImg, float templatePixel, float sourceFactor) {
+        int width = templateImg.getWidth();
+        int[] pixels = getPixels(templateImg);
+        for (int i = 0; i < pixels.length; i++) {
+            int x = i % width;
+            int y = i / width;
+            int sourcePixel = x < sourceImg.getWidth() && y < sourceImg.getHeight() ? sourceImg.getRGB(x, y) : 0;
+            pixels[i] = Pixel.mixAll(pixels[i], sourcePixel, templatePixel, sourceFactor, Pixel.alpha(sourcePixel));
+        }
+        return createImage(pixels, width, templateImg.getHeight());
+    }
+
+    /**
+     * Blends templateImg pixels with corresponding by relative brightness pixels from sourceImg.
+     * Use case: Zombie template + Phase Spider source = Phase Zombie template with source colors.
+     */
+    public static BufferedImage maskTWS_BlendByBrightness(
+            BufferedImage sourceImg, BufferedImage templateImg,
+            float sourceFactor, float templateFactor, boolean reverseBrightness) {
         try {
-            // make new texture, paint all on bgImage
-            int width = bgImage.getWidth();
-            int height = bgImage.getHeight();
+            int[] sourcePixelsByBrightness = Arrays.stream(getOpaquePixels(sourceImg))  // get int[], int[] -> IntStream
+                    .map(Pixel::applyBiomeTint)                                         // apply BIOME_TINT, for cases when source is biome-tinted block
+                    .boxed()                                                            // int[] -> Stream<Integer>
+                    .sorted(Comparator.comparingDouble(Pixel::brightness))              // sort by brightness
+                    .mapToInt(Integer::intValue)                                        // Stream<Integer> -> IntStream
+                    .toArray();                                                         // IntStream -> int[]
+            double[] templatePixelsByBrightness = Arrays.stream(getPixels(templateImg)) // get int[], int[] -> IntStream
+                    .filter(pixel -> Pixel.alpha(pixel) != 0)                       // leave only opaque
+                    .mapToDouble(Pixel::brightness)                                     // IntStream -> DoubleStream, apply brightness to all
+                    .sorted()                                                           // sort
+                    .toArray();                                                         // DoubleStream -> double[]
 
-            float factorSum = bgFactor + fgFactor;
-            if (factorSum <= 0.0f) {
-                factorSum = 1.0f;
-            }
-
-            for (int y = 0; y < height; y++) {
-                for (int x = 0; x < width; x++) {
-                    int bgPixel = bgImage.getRGB(x, y);
-
-                    int fgPixel = (x < fgImage.getWidth() && y < fgImage.getHeight()) ? fgImage.getRGB(x, y) : 0x00000000;
-
-                    int bgA = (bgPixel >> 24) & 0xFF;
-                    int bgR = (bgPixel >> 16) & 0xFF;
-                    int bgG = (bgPixel >> 8) & 0xFF;
-                    int bgB = bgPixel & 0xFF;
-
-                    int fgA = (fgPixel >> 24) & 0xFF;
-                    int fgR = (fgPixel >> 16) & 0xFF;
-                    int fgG = (fgPixel >> 8) & 0xFF;
-                    int fgB = fgPixel & 0xFF;
-
-                    int finalA = Math.min(255, Math.max(0, (int) ((bgA * bgFactor + fgA * fgFactor) / factorSum)));
-                    int finalR = Math.min(255, Math.max(0, (int) ((bgR * bgFactor + fgR * fgFactor) / factorSum)));
-                    int finalG = Math.min(255, Math.max(0, (int) ((bgG * bgFactor + fgG * fgFactor) / factorSum)));
-                    int finalB = Math.min(255, Math.max(0, (int) ((bgB * bgFactor + fgB * fgFactor) / factorSum)));
-
-                    int blendedPixel = (finalA << 24) | (finalR << 16) | (finalG << 8) | finalB;
-                    bgImage.setRGB(x, y, blendedPixel);
-                }
-            }
+            return mapOpaquePixels(templateImg, (x, y, pixel) -> {                                               // for all opaque template pixels
+                double rel_brightness = (double) Arrays.binarySearch(templatePixelsByBrightness, Pixel.brightness(pixel))   // find corresponding brightness-index
+                        / Math.max(1, templatePixelsByBrightness.length - 1);                                               // calculate abstract brightness position
+                if (reverseBrightness) rel_brightness = 1.0 - rel_brightness;                                               // reverse rel_brightness if required
+                int sourcePixel = sourcePixelsByBrightness[(int) (rel_brightness * (sourcePixelsByBrightness.length - 1))]; // get source pixel corresponding to rel_brightness
+                return Pixel.mixAll(sourcePixel, pixel, sourceFactor, templateFactor, Pixel.alpha(pixel));                  // mix source and template pixels
+            });
         } catch (Exception e) {
-            System.err.println("blendForegroundOverBackgroundWithFactor caught error: " + e);
+            HATE_LOGGER.error("maskTWS_ColorByBrightness failed masking", e);
+            return templateImg;
         }
-
-
-        return bgImage;
     }
 
-    // takes pixels from source and applies them on template with factor - make zombie use phase spider's color pallet
-    public static BufferedImage maskTemplateWithPixelSourceByBrightness(String pixelSourceImage, String templateImage,
-                                                                        float sourceFactor, float templateFactor, int biomeTint, boolean reverseBrightness) throws IOException {
-        Minecraft mc = Minecraft.getMinecraft();
-        return maskTemplateWithPixelSourceByBrightness(
-                ImageIO.read(mc.getResourceManager().getResource(new ResourceLocation(pixelSourceImage)).getInputStream()),
-                ImageIO.read(mc.getResourceManager().getResource(new ResourceLocation(templateImage)).getInputStream()),
-                sourceFactor, templateFactor, biomeTint, reverseBrightness);
-    }
-    public static BufferedImage maskTemplateWithPixelSourceByBrightness(BufferedImage pixelSourceImage, BufferedImage templateImage,
-                                                                        float sourceFactor, float templateFactor, int biomeTint, boolean reverseBrightness) {
+    /**
+     * Returns sourceImg repeated infinitely blended over templateImg.
+     * Use case: Silverfish + Iron Ore = Iron Ore Blockfish, aka Iron Ore pattern-colored Silverfish
+     */
+    public static BufferedImage maskTWS_RepeatedPasting(
+            BufferedImage sourceImg, BufferedImage templateImg,
+            float sourceFactor, float templateFactor) {
         try {
-            int pixelSourceW = pixelSourceImage.getWidth();
-            int pixelSourceH = pixelSourceImage.getHeight();
-            int tempW = templateImage.getWidth();
-            int tempH = templateImage.getHeight();
-
-            float tintR = ((biomeTint >> 16) & 0xFF) / 255.0F;
-            float tintG = ((biomeTint >> 8) & 0xFF) / 255.0F;
-            float tintB = (biomeTint & 0xFF) / 255.0F;
-
-            java.util.List<PixelSourcePixelData> pixelSourcePalette = new java.util.ArrayList<>();
-            for (int bY = 0; bY < pixelSourceH; bY++) {
-                for (int bX = 0; bX < pixelSourceW; bX++) {
-                    int rgb = pixelSourceImage.getRGB(bX, bY);
-                    if (((rgb >> 24) & 0xFF) == 0) continue;
-
-                    int r = (rgb >> 16) & 0xFF;
-                    int g = (rgb >> 8) & 0xFF;
-                    int b = rgb & 0xFF;
-
-                    if (biomeTint >= 0) {
-                        r = (int)(r * tintR);
-                        g = (int)(g * tintG);
-                        b = (int)(b * tintB);
-                        rgb = (0xFF << 24) | (r << 16) | (g << 8) | b;
-                    }
-
-                    double brightness = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-                    pixelSourcePalette.add(new PixelSourcePixelData(rgb, brightness));
-                }
-            }
-
-            if (pixelSourcePalette.isEmpty()) {
-                pixelSourcePalette.add(new PixelSourcePixelData(0xFFFFFFFF, 255.0));
-            }
-
-            pixelSourcePalette.sort(java.util.Comparator.comparingDouble(p -> p.brightness));
-
-            java.util.List<Double> templateBrightnesses = new java.util.ArrayList<>();
-            for (int tY = 0; tY < tempH; tY++) {
-                for (int tX = 0; tX < tempW; tX++) {
-                    int rgb = templateImage.getRGB(tX, tY);
-                    if (((rgb >> 24) & 0xFF) == 0) continue;
-
-                    int r = (rgb >> 16) & 0xFF;
-                    int g = (rgb >> 8) & 0xFF;
-                    int b = rgb & 0xFF;
-                    templateBrightnesses.add(0.2126 * r + 0.7152 * g + 0.0722 * b);
-                }
-            }
-            templateBrightnesses.sort(java.util.Comparator.naturalOrder());
-
-            BufferedImage outputImage = new BufferedImage(tempW, tempH, BufferedImage.TYPE_INT_ARGB);
-            float totalFactor = sourceFactor + templateFactor;
-            if (totalFactor < 1.0f) totalFactor = 1.0f;
-
-            for (int y = 0; y < tempH; y++) {
-                for (int x = 0; x < tempW; x++) {
-                    int templatePixel = templateImage.getRGB(x, y);
-                    int templateA = (templatePixel >> 24) & 0xFF;
-
-                    if (templateA == 0) {
-                        outputImage.setRGB(x, y, 0x00000000);
-                        continue;
-                    }
-
-                    int templateR = (templatePixel >> 16) & 0xFF;
-                    int templateG = (templatePixel >> 8) & 0xFF;
-                    int templateB = templatePixel & 0xFF;
-                    double currentTemplateBrightness = 0.2126 * templateR + 0.7152 * templateG + 0.0722 * templateB;
-
-                    int pixelSourcePixel = getPixelSourcePixel(templateBrightnesses, currentTemplateBrightness, pixelSourcePalette, reverseBrightness);
-                    int sourceR = (pixelSourcePixel >> 16) & 0xFF;
-                    int sourceG = (pixelSourcePixel >> 8) & 0xFF;
-                    int sourceB = pixelSourcePixel & 0xFF;
-
-                    int finalR = Math.min(255, Math.max(0, (int) ((sourceR * sourceFactor + templateR * templateFactor) / totalFactor)));
-                    int finalG = Math.min(255, Math.max(0, (int) ((sourceG * sourceFactor + templateG * templateFactor) / totalFactor)));
-                    int finalB = Math.min(255, Math.max(0, (int) ((sourceB * sourceFactor + templateB * templateFactor) / totalFactor)));
-
-                    int blendedPixel = (templateA << 24) | (finalR << 16) | (finalG << 8) | finalB;
-                    outputImage.setRGB(x, y, blendedPixel);
-                }
-            }
-
-            return outputImage;
-
+            return mapOpaquePixels(templateImg, (x, y, pixel) -> {
+                int sourcePixel = sourceImg.getRGB(x % sourceImg.getWidth(), y % sourceImg.getHeight());
+                if (Pixel.alpha(sourcePixel) == 0) return pixel;
+                return Pixel.mixAll(Pixel.applyBiomeTint(sourcePixel), pixel, sourceFactor, templateFactor, Pixel.alpha(pixel));
+            });
         } catch (Exception e) {
-            System.err.println("maskTemplateWithPixelSourceByBrightness failed masking: " + e);
-            return templateImage;
+            HATE_LOGGER.error("maskTWS_RepeatedPasting failed masking", e);
+            return templateImg;
         }
     }
 
-
-    // puts source over template with factor over and over again - silverfish using ore texture
-    public static BufferedImage maskTemplateWithPixelSource(String pixelSourceImage, String templateImage,
-                                                            float sourceFactor, float templateFactor, int biomeTint) throws IOException {
-        Minecraft mc = Minecraft.getMinecraft();
-        return maskTemplateWithPixelSource(
-                ImageIO.read(mc.getResourceManager().getResource(new ResourceLocation(pixelSourceImage)).getInputStream()),
-                ImageIO.read(mc.getResourceManager().getResource(new ResourceLocation(templateImage)).getInputStream()),
-                sourceFactor,
-                templateFactor,
-                biomeTint
-        );
-    }
-    public static BufferedImage maskTemplateWithPixelSource(BufferedImage pixelSourceImage, BufferedImage templateImage,
-                                                            float sourceFactor, float templateFactor, int biomeTint) {
+    /**
+     * Returns templateImg with randomly placed and blended pixels from sourceImg.
+     * Use case: Zombie + Fermented Spider Eye = Plague Zombie
+     */
+    public static BufferedImage maskTWS_RandomDots(
+            BufferedImage sourceImg, BufferedImage templateImg,
+            float sourceFactor, float templateFactor, byte patternId, float amountFactor) {
         try {
-            int pixelSourceW = pixelSourceImage.getWidth();
-            int pixelSourceH = pixelSourceImage.getHeight();
-            int tempW = templateImage.getWidth();
-            int tempH = templateImage.getHeight();
-
-            float tintR = ((biomeTint >> 16) & 0xFF) / 255.0F;
-            float tintG = ((biomeTint >> 8) & 0xFF) / 255.0F;
-            float tintB = (biomeTint & 0xFF) / 255.0F;
-
-            BufferedImage outputImage = new BufferedImage(tempW, tempH, BufferedImage.TYPE_INT_ARGB);
-            float totalFactor = sourceFactor + templateFactor;
-            if (totalFactor <= 0.0f) totalFactor = 1.0f;
-
-            for (int y = 0; y < tempH; y++) {
-                for (int x = 0; x < tempW; x++) {
-                    int templatePixel = templateImage.getRGB(x, y);
-                    int templateA = (templatePixel >> 24) & 0xFF;
-
-                    if (templateA == 0) {
-                        outputImage.setRGB(x, y, 0x00000000);
-                        continue;
-                    }
-
-                    int pixelSourceX = x % pixelSourceW;
-                    int pixelSourceY = y % pixelSourceH;
-                    int pixelSourcePixel = pixelSourceImage.getRGB(pixelSourceX, pixelSourceY);
-
-                    int sourceR = (pixelSourcePixel >> 16) & 0xFF;
-                    int sourceG = (pixelSourcePixel >> 8) & 0xFF;
-                    int sourceB = pixelSourcePixel & 0xFF;
-
-                    if (biomeTint != -1) {
-                        sourceR = (int) (sourceR * tintR);
-                        sourceG = (int) (sourceG * tintG);
-                        sourceB = (int) (sourceB * tintB);
-                    }
-
-                    int templateR = (templatePixel >> 16) & 0xFF;
-                    int templateG = (templatePixel >> 8) & 0xFF;
-                    int templateB = templatePixel & 0xFF;
-
-                    int finalR = Math.min(255, Math.max(0, (int) ((sourceR * sourceFactor + templateR * templateFactor) / totalFactor)));
-                    int finalG = Math.min(255, Math.max(0, (int) ((sourceG * sourceFactor + templateG * templateFactor) / totalFactor)));
-                    int finalB = Math.min(255, Math.max(0, (int) ((sourceB * sourceFactor + templateB * templateFactor) / totalFactor)));
-
-                    int blendedPixel = (templateA << 24) | (finalR << 16) | (finalG << 8) | finalB;
-                    outputImage.setRGB(x, y, blendedPixel);
-                }
-            }
-
-            return outputImage;
-
+            int[] palette = getOpaquePixels(sourceImg);
+            Random random = new Random(patternId);
+            return mapOpaquePixels(templateImg, (x, y, pixel) -> {
+                if (random.nextFloat() >= amountFactor) return pixel;
+                return Pixel.mixAll(palette[random.nextInt(palette.length)], pixel, sourceFactor, templateFactor, Pixel.alpha(pixel));
+            });
         } catch (Exception e) {
-            System.err.println("maskTemplateWithPixelSource failed masking: " + e);
-            return templateImage;
+            HATE_LOGGER.error("maskTemplateWithPixelSourceRandomDots failed masking", e);
+            return templateImg;
         }
     }
-
-    // puts random pixels of color with factor - add red pimples to infected zombie
-    public static BufferedImage maskTemplateWithPixelSourceRandomDots(BufferedImage pixelSourceImage, BufferedImage templateImage,
-                                                                      float sourceFactor, float templateFactor, byte patternId, float amountFactor) {
-        try {
-            int pixelSourceW = pixelSourceImage.getWidth();
-            int pixelSourceH = pixelSourceImage.getHeight();
-            int tempW = templateImage.getWidth();
-            int tempH = templateImage.getHeight();
-
-            java.util.List<Integer> pixelSourcePalette = new java.util.ArrayList<>();
-            for (int bY = 0; bY < pixelSourceH; bY++) {
-                for (int bX = 0; bX < pixelSourceW; bX++) {
-                    int rgb = pixelSourceImage.getRGB(bX, bY);
-                    if (((rgb >> 24) & 0xFF) != 0) {
-                        pixelSourcePalette.add(rgb);
-                    }
-                }
-            }
-
-            if (pixelSourcePalette.isEmpty()) {
-                pixelSourcePalette.add(0xFFFFFFFF);
-            }
-
-            java.util.Random random = new java.util.Random(patternId);
-            BufferedImage outputImage = new BufferedImage(tempW, tempH, BufferedImage.TYPE_INT_ARGB);
-            float totalFactor = sourceFactor + templateFactor;
-            if (totalFactor <= 0.0f) totalFactor = 1.0f;
-
-            for (int y = 0; y < tempH; y++) {
-                for (int x = 0; x < tempW; x++) {
-                    int templatePixel = templateImage.getRGB(x, y);
-                    int templateA = (templatePixel >> 24) & 0xFF;
-
-                    if (templateA == 0) {
-                        outputImage.setRGB(x, y, 0x00000000);
-                        continue;
-                    }
-
-                    int templateR = (templatePixel >> 16) & 0xFF;
-                    int templateG = (templatePixel >> 8) & 0xFF;
-                    int templateB = templatePixel & 0xFF;
-
-                    int finalR = templateR;
-                    int finalG = templateG;
-                    int finalB = templateB;
-
-                    if (random.nextFloat() < amountFactor) {
-                        int pixelSourcePixel = pixelSourcePalette.get(random.nextInt(pixelSourcePalette.size()));
-                        int sourceR = (pixelSourcePixel >> 16) & 0xFF;
-                        int sourceG = (pixelSourcePixel >> 8) & 0xFF;
-                        int sourceB = pixelSourcePixel & 0xFF;
-
-                        finalR = Math.min(255, Math.max(0, (int) ((sourceR * sourceFactor + templateR * templateFactor) / totalFactor)));
-                        finalG = Math.min(255, Math.max(0, (int) ((sourceG * sourceFactor + templateG * templateFactor) / totalFactor)));
-                        finalB = Math.min(255, Math.max(0, (int) ((sourceB * sourceFactor + templateB * templateFactor) / totalFactor)));
-                    }
-
-                    int blendedPixel = (templateA << 24) | (finalR << 16) | (finalG << 8) | finalB;
-                    outputImage.setRGB(x, y, blendedPixel);
-                }
-            }
-
-            return outputImage;
-
-        } catch (Exception e) {
-            System.err.println("maskTemplateWithPixelSourceByPattern caught error: " + e);
-            return templateImage;
-        }
-    }
-
-
 
     // TODO: modded blocks might save block textures differently, maybe its better to change how it gets texture path
     // takes block and its metadata to generate its block path
@@ -341,53 +213,20 @@ public class TexturePacker {
         try {
             Icon blockIcon = block.getIcon(1, metadata);
             if (blockIcon != null && blockIcon.getIconName() != null) {
-                return "textures/blocks/" + blockIcon.getIconName() + ".png";
+                String name = blockIcon.getIconName();
+                int colon = name.indexOf(':');
+                return name.substring(0, colon + 1) + "textures/blocks/" + name.substring(colon + 1) + ".png";
             }
         } catch (Exception e) {
-            System.err.println(nameForError + " has hard time getting blockIcon / texture path: " + e);
+            HATE_LOGGER.error("{} has hard time getting blockIcon / texture path", nameForError, e);
         }
         return "textures/blocks/dirt.png";
     }
-
 
     public static void saveToCache(BufferedImage bufferedImage, String cacheKey) {
         DynamicTexture dynamicTexture = new DynamicTexture(bufferedImage);
         ResourceLocation dynamicLocation = Minecraft.getMinecraft().getTextureManager().getDynamicTextureLocation(cacheKey, dynamicTexture);
         cacheResourceLocation.put(cacheKey, dynamicLocation);
     }
-
-
-
-    @FunctionalInterface
-    public interface TextureProcessor {
-        BufferedImage process(BufferedImage base) throws Exception;
-    }
-
-    public static ResourceLocation createInMemoryTexture(String templateTexture, String cacheKey, TextureProcessor processor) {
-        if (cacheResourceLocation.containsKey(cacheKey)) {
-            return cacheResourceLocation.get(cacheKey);
-        }
-
-        try {
-            Minecraft mc = Minecraft.getMinecraft();
-
-            BufferedImage baseImg = cacheBufferedImage.get(templateTexture);
-            if (baseImg == null) {
-                baseImg = ImageIO.read(mc.getResourceManager().getResource(new ResourceLocation(templateTexture)).getInputStream());
-                cacheBufferedImage.put(templateTexture, baseImg);
-            }
-
-            BufferedImage resultImg = processor.process(baseImg);
-
-            saveToCache(resultImg, cacheKey);
-
-            return cacheResourceLocation.get(cacheKey);
-
-        } catch (Exception e) {
-            HATE_LOGGER.error("Error when trying to create {}: {}", cacheKey, e);
-            return new ResourceLocation(templateTexture);
-        }
-    }
-
 
 }

@@ -28,8 +28,6 @@ public class TextureCreator {
 
     public static final ResourceLocation SQUID_MASK = new ResourceLocation("textures/blocks/wool_colored_cyan.png");
     public static final ResourceLocation SQUID_BASE = new ResourceLocation("textures/entity/squid.png");
-    public static final ResourceLocation GHOUL_SHADOW_MASK = new ResourceLocation("textures/entity/zombie/revenant_glow.png");
-    public static final ResourceLocation GHOUL_SHADOW_BASE = new ResourceLocation("textures/entity/earth_elemental/earth_elemental_glow.png");
 
 
 

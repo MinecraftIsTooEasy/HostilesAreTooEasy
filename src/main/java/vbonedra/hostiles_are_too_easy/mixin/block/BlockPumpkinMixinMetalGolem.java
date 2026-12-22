@@ -7,9 +7,12 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
+import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.GroupIronGolem;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.IronGolemBlockType;
 
 import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.addCelestialType;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.celestialTypeVanilla;
+
 
 @Mixin(BlockPumpkin.class)
 public abstract class BlockPumpkinMixinMetalGolem {
@@ -57,7 +60,7 @@ public abstract class BlockPumpkinMixinMetalGolem {
             customGolem.setLocationAndAngles((double)x + 0.5D, (double)y - 1.95D, (double)z + 0.5D, 0.0F, 0.0F);
 
             ICelestialType iCelestialType = (ICelestialType) customGolem;
-            iCelestialType.HATE$setCelestialType(addCelestialType(CelestialData.celestialTypeVanilla, CelestialData.GroupIronGolem.BLOCK.bit()));
+            iCelestialType.HATE$setCelestialType(addCelestialType(celestialTypeVanilla, GroupIronGolem.BLOCK.bit()));
             iCelestialType.HATE$setCelestialSubtype(blockId);
 
             customGolem.reapplyEntityAttributes();
