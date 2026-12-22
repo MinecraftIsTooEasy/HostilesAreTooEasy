@@ -32,8 +32,7 @@ public class HelperPhaseSpiderLogic {
                                 double distance = World.getDistanceFromDeltas(delta_pos_x, delta_pos_y, delta_pos_z);
                                 entity.worldObj.blockFX( // create particles
                                         EnumBlockFX.particle_trail, x, y, z,
-                                        (new SignalData()).setByte(particle.ordinal())
-                                                .setShort((int)((double)16.0F * distance))
+                                        (new SignalData()).setByte(particle.ordinal()).setShort((int)((double)16.0F * distance))
                                                 .setApproxPosition(
                                                         MathHelper.floor_double(entity.posX),
                                                         MathHelper.floor_double(entity.posY),
