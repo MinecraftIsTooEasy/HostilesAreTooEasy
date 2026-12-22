@@ -1,5 +1,6 @@
 accessWidener v2 named
 
+# TODO: find why we need those and add comments
 accessible method net/minecraft/Damage getImmediateEntity ()Lnet/minecraft/Entity;
 accessible method net/minecraft/Damage getResponsibleEntity ()Lnet/minecraft/Entity;
 accessible field net/minecraft/EntityLiving tasks Lnet/minecraft/EntityAITasks;
@@ -9,3 +10,7 @@ accessible field net/minecraft/EntityAIArrowAttack maxRangedAttackTime I
 accessible field net/minecraft/EntityAIMovementTask task_owner Lnet/minecraft/EntityLiving;
 accessible field net/minecraft/EntityDamageResult amount_of_health_lost F
 
+# HelperPhaseSpiderLogic
+accessible field net/minecraft/Entity rand Ljava/util/Random;
+accessible method net/minecraft/EntityLiving findPlayerToAttack (F)Lnet/minecraft/EntityPlayer;
+accessible method net/minecraft/EntityLiving getMaxTargettingRange ()F

@@ -20,7 +20,7 @@
     "main.entity.EntityArachnidMixin",
     "main.entity.EntityBoneLordMixin",
     "main.entity.EntityCreeperMixin",
-    "main.entity.EntityGhoulMixin",
+    "main.entity.ghoul.vampiric.EntityGhoulMixin",
     "main.entity.EntityInvisibleStalkerMixin",
     "main.entity.EntityIronGolemMixin",
     "main.entity.EntityPhaseSpiderMixin",
@@ -29,7 +29,9 @@
     "main.entity.EntitySkeletonMixin",
     "main.entity.EntitySquidMixin",
     "main.entity.EntityWitherMixin",
-    "main.entity.EntityZombieMixin",
+    "main.entity.zombie.plague.EntityLivingBaseMixinPlagueZombieAttack",
+    "main.entity.zombie.plague.EntityZombieMixin",
+    "main.entity.zombie.phase.EntityZombieMixin",
     "main.misc.BiomeGenHellMixinMoreHellishMobs",
     "main.misc.ExplosionMixinCreeperOnFire",
     "main.misc.ItemEnderEyeMixinWitherRequirement",
@@ -38,19 +40,13 @@
     "main.network.WorldMixin"
   ],
   "client": [
-    "main.achievement_trigger.ServerConfigurationManagerMixin",
     "client.MinecraftMixinClearCelestialTracker",
     "client.render.RendererLivingEntityMixin",
     "client.render.RenderMixinCustomGlowingTexture",
     "client.render.entity.RenderGhoulMixin",
-
-
-
-
+    "client.render.entity.RenderShadowMixin",
     "client.render.entity.RenderZombieMixin",
-
-
-    "client.render.entity.RenderShadowMixin"
+    "main.achievement_trigger.ServerConfigurationManagerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

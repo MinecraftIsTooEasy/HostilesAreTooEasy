@@ -108,21 +108,6 @@ public abstract class EntityLivingBaseMixin extends Entity implements ICelestial
         return original;
     }
 
-    @Inject(method = "attackEntityFrom(Lnet/minecraft/Damage;)Lnet/minecraft/EntityDamageResult;", at = @At("RETURN"))
-    private void attackEntityFrom(Damage damage, CallbackInfoReturnable<EntityDamageResult> cir) {
-        EntityDamageResult result = cir.getReturnValue();
-        if (result != null && result.entityLostHealth() && !result.entityWasDestroyed()) {
-            Entity attacker = damage.getResponsibleEntity();
-            if (attacker instanceof EntityZombie && attacker instanceof ICelestialType) {
-                int celestialType = ((ICelestialType) attacker).HATE$getCelestialType();
-                if (hasCelestialType(celestialType, GroupZombie.PLAGUE.bit())) {
-                    EntityLivingBase victim = (EntityLivingBase) (Object) this;
-                    victim.addPotionEffect(new PotionEffect(Potion.poison.id, 480, 0));
-                }
-            }
-        }
-    }
-
     @Inject(method = "onDeath(Lnet/minecraft/DamageSource;)V", at = @At("HEAD"))
     private void onDeath(DamageSource par1DamageSource, CallbackInfo ci) {
         if (!this.worldObj.isRemote) {
