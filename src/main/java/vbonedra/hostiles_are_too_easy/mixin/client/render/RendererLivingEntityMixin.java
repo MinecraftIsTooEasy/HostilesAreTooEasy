@@ -95,6 +95,7 @@ public abstract class RendererLivingEntityMixin {
                             MathHelper.floor_double(entityShadow.posY),
                             MathHelper.floor_double(entityShadow.posZ)
                     );
+                    // FIXME
                     GL11.glColor4f(1, 1, 1, lightLevel / 15f);
                 }
             }
