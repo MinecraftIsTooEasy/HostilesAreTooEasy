@@ -40,9 +40,7 @@ public abstract class EntityShadowMixin extends EntityMob implements ICelestialT
                         MathHelper.floor_double(this.posY),
                         MathHelper.floor_double(this.posZ)
                 );
-
                 livingTarget.addPotionEffect(new PotionEffect(Potion.wither.id, (int) (((9 - lightLevel) / 9.0F) * 200.0F), 0));
-
                 if (lightLevel < 7) {
                     livingTarget.addPotionEffect(new PotionEffect(Potion.confusion.id, 200, 0));
                     if (lightLevel == 0) {
@@ -64,45 +62,54 @@ public abstract class EntityShadowMixin extends EntityMob implements ICelestialT
                         MathHelper.floor_double(this.posY),
                         MathHelper.floor_double(this.posZ)
                 );
-
                 float lightFactor = (9 - lightLevel) / 9.0F;
-
-                float speedModifier = 0.23F + (lightFactor * 0.12F);
-                float damageModifier = 5.0F + (lightFactor * 5.0F);
-
-                this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setAttribute(speedModifier);
-                this.getEntityAttribute(SharedMonsterAttributes.attackDamage).setAttribute(damageModifier);
+                this.getEntityAttribute(SharedMonsterAttributes.movementSpeed).setAttribute(0.23F + (lightFactor * 0.12F));
+                this.getEntityAttribute(SharedMonsterAttributes.attackDamage).setAttribute(5.0F + (lightFactor * 5.0F));
             }
             if (hasCelestialType(celestialType, GroupShadow.SPECTRAL.bit())) {
                 // skips a few path nodes to target entity
-                if (this.onServer() && this.getHealth() > 0.0F) {
-                    int ticks_existed_with_offset = this.getTicksExistedWithOffset();
-                    if ((this.getTarget() != null) && ticks_existed_with_offset % 10 == 0 && this.rand.nextInt(3) == 0) {
-                        PathEntity path = this.worldObj.getPathEntityToEntity(this, this.getTarget(),
-                                32.0F,
-                                true,
-                                false,
-                                this.avoidsPathingThroughWater(),
-                                true
-                        );
-                        if (path != null && !path.isFinished()) {
-                            int n = path.getNumRemainingPathPoints();
-                            if (n > 1) {
-                                int path_index_advancement = MathHelper.clamp_int(this.rand.nextInt(n), 1, 4);
-                                PathPoint path_point = path.getPathPointFromCurrentIndex(path_index_advancement);
-                                // TODO: scan path points from furthest to nearest and teleport to 1st one with 0 light
-                                if (path_point.distanceSqTo(this) > 3.0F &&
-                                        HelperPhaseSpiderLogic.tryTeleportTo(
-                                                this,
-                                                path_point.xCoord + 0.5D,
-                                                path_point.yCoord + 0.0D,
-                                                path_point.zCoord + 0.5D,
-                                                EnumParticle.smoke,
-                                                "random.fizz", 0.65F, 0.8F,
-                                                "mob.ghast.fireball", 0.55F, 0.8F
-                                        )
-                                ) {
-                                    path.setCurrentPathIndex(path.getCurrentPathIndex() + path_index_advancement - 1);
+                if (this.onServer()
+                        && this.getHealth() > 0.0F
+                        && (this.hasPath() || this.getTarget() != null)
+                        && this.getTicksExistedWithOffset() % 10 == 0
+                        && this.rand.nextInt(3) == 0) {
+                    PathEntity path = this.hasPath()
+                            ? this.getPathToEntity()
+                            : this.worldObj.getPathEntityToEntity(
+                            this,
+                            this.getTarget(),
+                            32.0F,
+                            true,
+                            false,
+                            this.avoidsPathingThroughWater(),
+                            true
+                    );
+                    if (path != null && !path.isFinished()) {
+                        int remainingPathPoints = path.getNumRemainingPathPoints();
+                        if (remainingPathPoints > 1) {
+                            int maxPathIndex = Math.min(remainingPathPoints - 1, 4);
+                            int teleportationPathIndex = -1;
+                            // search for furthest point in darkness.
+                            for (int i = maxPathIndex; i >= 1; i--) {
+                                PathPoint pathPoint = path.getPathPointFromCurrentIndex(i);
+                                if (this.worldObj.getBlockLightValue(pathPoint.xCoord, pathPoint.yCoord, pathPoint.zCoord) == 0) {
+                                    teleportationPathIndex = i;
+                                    break;
+                                }
+                            }
+                            if (teleportationPathIndex != -1) {
+                                PathPoint pathPoint = path.getPathPointFromCurrentIndex(teleportationPathIndex);
+                                if (pathPoint.distanceSqTo(this) > 3.0F
+                                        && HelperPhaseSpiderLogic.tryTeleportTo(
+                                        this,
+                                        pathPoint.xCoord + 0.5D,
+                                        pathPoint.yCoord + 0.0D,
+                                        pathPoint.zCoord + 0.5D,
+                                        EnumParticle.smoke,
+                                        "random.fizz", 0.65F, 0.8F,
+                                        "mob.ghast.fireball", 0.55F, 0.8F
+                                )) {
+                                    if (this.hasPath()) path.setCurrentPathIndex(path.getCurrentPathIndex() + teleportationPathIndex - 1);
                                 }
                             }
                         }
