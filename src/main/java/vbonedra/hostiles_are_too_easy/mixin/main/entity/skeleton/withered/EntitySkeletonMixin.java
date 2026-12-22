@@ -1,4 +1,4 @@
-package vbonedra.hostiles_are_too_easy.mixin.main.entity;
+package vbonedra.hostiles_are_too_easy.mixin.main.entity.skeleton.withered;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.*;
@@ -19,7 +19,7 @@ public abstract class EntitySkeletonMixin extends EntityMob implements ICelestia
     }
 
     @Inject(method = "dropFewItems", at = @At("RETURN"))
-    private void dropFewItemsEvolved(boolean recently_hit_by_player, DamageSource damage_source, CallbackInfo ci) {
+    private void dropFewItems(boolean recently_hit_by_player, DamageSource damage_source, CallbackInfo ci) {
         if (hasCelestialType(this.HATE$getCelestialType(), GroupSkeleton.WITHERED.bit())) {
             int looting = damage_source.getLootingModifier();
             int num_drops = this.rand.nextInt(3 + looting) - 1;
@@ -31,39 +31,41 @@ public abstract class EntitySkeletonMixin extends EntityMob implements ICelestia
                 this.dropItem(Item.coal.itemID, 1);
             }
 
-            if (recently_hit_by_player && !this.has_taken_massive_fall_damage && this.rand.nextInt(this.getBaseChanceOfRareDrop()) < 5 + looting * 2 && this.rand.nextFloat() <= 0.25) {
+            if (recently_hit_by_player &&
+                    !this.has_taken_massive_fall_damage &&
+                    this.rand.nextInt(this.getBaseChanceOfRareDrop()) < 5 + looting * 2 &&
+                    this.rand.nextFloat() <= 0.25 // difference to Wither Skeleton drop
+            ) {
                 this.dropItemStack(new ItemStack(Item.skull.itemID, 1, 1), 0.0F);
             }
 
         }
     }
+
     @Inject(method = "isHarmedByFire", at = @At("RETURN"), cancellable = true)
-    private void isHarmedByFireEvolved(CallbackInfoReturnable<Boolean> cir) {
+    private void isHarmedByFire(CallbackInfoReturnable<Boolean> cir) {
         if (hasCelestialType(this.HATE$getCelestialType(), GroupSkeleton.WITHERED.bit())) {
             cir.setReturnValue(false);
-        }
-    }
-    @Inject(method = "isHarmedByLava", at = @At("RETURN"), cancellable = true)
-    private void isHarmedByLavaEvolved(CallbackInfoReturnable<Boolean> cir) {
-        if (hasCelestialType(this.HATE$getCelestialType(), GroupSkeleton.WITHERED.bit())) {
-            cir.setReturnValue(false);
-        }
-    }
-    @Inject(method = "attackEntityAsMob", at = @At("RETURN"))
-    private void attackEntityAsMobEvolved(Entity target, CallbackInfoReturnable<EntityDamageResult> cir) {
-        EntityDamageResult result = cir.getReturnValue();
-        if (result != null && !result.entityWasDestroyed()) {
-            if (result.entityLostHealth() && hasCelestialType(this.HATE$getCelestialType(), GroupSkeleton.WITHERED.bit()) && target instanceof EntityLivingBase) {
-                target.getAsEntityLivingBase().addPotionEffect(new PotionEffect(Potion.wither.id, 200));
-            }
-        }
-    }
-    @Inject(method = "attackEntityWithRangedAttack", at = @At(value = "RETURN"))
-    private void attackEntityWithRangedAttackEvolved(EntityLivingBase target, float par2, CallbackInfo ci, @Local EntityArrow var3) {
-        if (hasCelestialType(this.HATE$getCelestialType(), GroupSkeleton.WITHERED.bit())) {
-            var3.setFire(100);
         }
     }
 
+    @Inject(method = "isHarmedByLava", at = @At("RETURN"), cancellable = true)
+    private void isHarmedByLava(CallbackInfoReturnable<Boolean> cir) {
+        if (hasCelestialType(this.HATE$getCelestialType(), GroupSkeleton.WITHERED.bit())) {
+            cir.setReturnValue(false);
+        }
+    }
+
+    @Inject(method = "attackEntityAsMob", at = @At("RETURN"))
+    private void attackEntityAsMob(Entity target, CallbackInfoReturnable<EntityDamageResult> cir) {
+        EntityDamageResult result = cir.getReturnValue();
+        if (result != null && !result.entityWasDestroyed()) {
+            if (hasCelestialType(this.HATE$getCelestialType(), GroupSkeleton.WITHERED.bit())) {
+                if (result.entityLostHealth() && target instanceof EntityLivingBase targetLivingBase) {
+                    targetLivingBase.addPotionEffect(new PotionEffect(Potion.wither.id, 200));
+                }
+            }
+        }
+    }
 
 }

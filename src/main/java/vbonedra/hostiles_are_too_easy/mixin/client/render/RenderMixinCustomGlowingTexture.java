@@ -13,8 +13,12 @@ public abstract class RenderMixinCustomGlowingTexture {
 
     @Inject(method = "getGlowingTextureCounterpart", at = @At("HEAD"), cancellable = true)
     public void getGlowingTextureCounterpart(ResourceLocation texture, CallbackInfoReturnable<ResourceLocation> cir) {
-        if (customGlowingTextures.containsKey(texture)) cir.setReturnValue(customGlowingTextures.get(texture));
+        if (customGlowingTextures.containsKey(texture)) {
+            cir.setReturnValue(customGlowingTextures.get(texture));
+        }
+        else if (vanillaGlowingTextures.containsKey(texture)) {
+            cir.setReturnValue(vanillaGlowingTextures.get(texture));
+        }
     }
-
 
 }

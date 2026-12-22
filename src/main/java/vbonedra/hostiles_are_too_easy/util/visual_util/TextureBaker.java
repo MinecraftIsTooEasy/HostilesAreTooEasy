@@ -31,12 +31,12 @@ public final class TextureBaker {
     /**
      * Bakes custom texture and custom glowing texture in order of listing.
      */
-    public static ResourceLocation bake(ResourceLocation template, int celestialType, int celestialSubtype, List<Layer> layersAll) {
+    public static ResourceLocation bake(Render render, ResourceLocation original_texture, int celestialType, int celestialSubtype, List<Layer> layersAll) {
         List<Layer> layersActive = layersAll.stream().filter(layer -> hasCelestialType(celestialType, layer.celestial().bit())).toList();
-        if (layersActive.isEmpty()) return template;
+        if (layersActive.isEmpty()) return original_texture;
 
         // key construction later on must match this one
-        StringBuilder tempKey = new StringBuilder(template.toString());
+        StringBuilder tempKey = new StringBuilder(original_texture.toString());
         StringBuilder tempKeyGlow = new StringBuilder(tempKey.toString()).append("_glow");
         for (Layer layer : layersActive) {
             tempKey.append('_').append(layer.id());
@@ -54,9 +54,9 @@ public final class TextureBaker {
 
         try {
             BIOME_TINT.set(NO_BIOME_TINT); // TODO: unsupported BIOME_TINT at the moment
-            BufferedImage main = readImage(template);
+            BufferedImage main = readImage(original_texture);
             BufferedImage glow = null;
-            String mainKey = template.toString();
+            String mainKey = original_texture.toString();
             String glowKey = mainKey + "_glow";
 
             for (Layer layer : layersActive) {
@@ -93,12 +93,19 @@ public final class TextureBaker {
                 saveToCache(glow, finalKeyGlow);
                 customGlowingTextures.put(cacheResourceLocation.get(finalKey), cacheResourceLocation.get(finalKeyGlow));
             }
-            return cacheResourceLocation.get(finalKey);
+
+            ResourceLocation custom_texture = cacheResourceLocation.get(finalKey);
+
+            if (!TexturePacker.vanillaGlowingTextures.containsKey(custom_texture)) {
+                TexturePacker.vanillaGlowingTextures.put(custom_texture, render.getGlowingTextureCounterpart(original_texture));
+            }
+
+            return custom_texture;
 
         } catch (Exception e) {
             HATE_LOGGER.error("Error when trying to bake {} (switched to vanilla texture, please report this bug): {}", finalKey, e);
-            cacheResourceLocation.put(finalKey, template);
-            return template;
+            cacheResourceLocation.put(finalKey, original_texture);
+            return original_texture;
         }
     }
 

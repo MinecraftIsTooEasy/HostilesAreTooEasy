@@ -19,7 +19,8 @@ import static vbonedra.hostiles_are_too_easy.HostilesAreTooEasyMod.HATE_LOGGER;
 public class TexturePacker {
     public static final Map<String, ResourceLocation> cacheResourceLocation = new HashMap<>();
     public static final Map<String, BufferedImage> cacheBufferedImage = new HashMap<>();
-    public static final Map<ResourceLocation, ResourceLocation> customGlowingTextures = new HashMap<>();
+    public static final Map<ResourceLocation, ResourceLocation> customGlowingTextures = new HashMap<>(); // for custom glow, overrides vanilla glow
+    public static final Map<ResourceLocation, ResourceLocation> vanillaGlowingTextures = new HashMap<>(); // for preserving vanilla glow
 
     public static final int NO_BIOME_TINT = -1;
     public static final ThreadLocal<Integer> BIOME_TINT = ThreadLocal.withInitial(() -> NO_BIOME_TINT); // used in rare cases, e.g. creeper block mimicking
@@ -122,7 +123,7 @@ public class TexturePacker {
      * Use case: Wither Skeleton source + Longdead Guardian template = Withered Longdead Guardian template blended in source colors.
      * TODO: many edge-cases unsupported, right now works wel only with textures of same type, like ones in "Use case"
      */
-    public static BufferedImage maskTWS_Blend(BufferedImage sourceImg, BufferedImage templateImg, float templatePixel, float sourceFactor) {
+    public static BufferedImage maskTWS_Blend(BufferedImage sourceImg, BufferedImage templateImg, float sourceFactor, float templatePixel) {
         int width = templateImg.getWidth();
         int[] pixels = getPixels(templateImg);
         for (int i = 0; i < pixels.length; i++) {

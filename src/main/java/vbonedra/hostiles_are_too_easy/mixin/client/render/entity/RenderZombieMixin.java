@@ -11,12 +11,18 @@ import vbonedra.hostiles_are_too_easy.util.visual_util.TextureBaker;
 import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTracker.*;
 
 @Mixin(RenderZombie.class)
-public abstract class RenderZombieMixin {
+public abstract class RenderZombieMixin extends Render {
 
     @Inject(method = "func_110863_a(Lnet/minecraft/EntityZombie;)Lnet/minecraft/ResourceLocation;", at = @At("RETURN"), cancellable = true)
     private void getEntityTexture(EntityZombie par1EntityZombie, CallbackInfoReturnable<ResourceLocation> cir) {
         if (par1EntityZombie.worldObj == null) return;
-        cir.setReturnValue(TextureBaker.bake(cir.getReturnValue(), getCelestialType(par1EntityZombie), getCelestialSubtype(par1EntityZombie), GroupZombie.LAYERS));
+
+        cir.setReturnValue(TextureBaker.bake(
+                this,
+                cir.getReturnValue(),
+                getCelestialType(par1EntityZombie), getCelestialSubtype(par1EntityZombie),
+                GroupZombie.LAYERS
+        ));
     }
 
 }
