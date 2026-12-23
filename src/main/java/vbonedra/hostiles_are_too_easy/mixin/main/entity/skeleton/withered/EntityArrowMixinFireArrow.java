@@ -14,8 +14,8 @@ import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.h
 @Mixin(EntityArrow.class)
 public abstract class EntityArrowMixinFireArrow {
 
-    @Inject(method = "setThrowableHeading", at = @At("RETURN"))
-    private void setThrowableHeading(CallbackInfo ci) {
+    @Inject(method = "onUpdate", at = @At("RETURN"))
+    private void onUpdate(CallbackInfo ci) {
         EntityArrow arrow = (EntityArrow) (Object) this;
         if (arrow.shootingEntity instanceof EntitySkeleton entitySkeleton) {
             if (hasCelestialType(((ICelestialType) entitySkeleton).HATE$getCelestialType(), GroupSkeleton.WITHERED.bit())) {

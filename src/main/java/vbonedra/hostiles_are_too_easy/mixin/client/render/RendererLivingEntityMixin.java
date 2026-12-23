@@ -3,85 +3,15 @@ package vbonedra.hostiles_are_too_easy.mixin.client.render;
 import net.minecraft.*;
 import org.lwjgl.opengl.GL11;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTracker;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.GroupShadow;
-import vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker;
-
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
-
-import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.*;
-import static vbonedra.hostiles_are_too_easy.util.visual_util.TextureCreator.*;
-import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.*;
 
 @Mixin(RendererLivingEntity.class)
 public abstract class RendererLivingEntityMixin {
-
-
-    // TODO: instead of replacing glowing_texture its better to create separate HashMap with custom_texture-custom_glowing_texture pairs
-    //  then in head injection to Render.class getGlowingTextureCounterpart() texture would be checked for custom_texture being in HashMap,
-    //  and return would be replaced with custom_glowing_texture;
-    //  this way we can stop bothering with modifying this method, instead we would just dynamically add glowing textures
-//    @ModifyVariable(method = "renderModelGlowing(Lnet/minecraft/EntityLivingBase;FFFFFF)V", at = @At(value = "STORE"), name = "glowing_texture")
-//    private ResourceLocation renderModelGlowing_replaceForCustomTextures(ResourceLocation glowing_texture, EntityLivingBase par1EntityLivingBase) {
-//        int celestialType = CelestialTracker.getCelestialType(par1EntityLivingBase);
-//
-//        if (par1EntityLivingBase instanceof EntitySkeleton skeleton) {
-//            if (skeleton.isBoneLord()) {
-//                return BONE_LORD_GLOW;
-//            }
-//            if (skeleton.isLongdeadGuardian()) {
-//                return LONGDEAD_GUARDIAN_GLOW;
-//            }
-//        }
-//        if (par1EntityLivingBase instanceof EntityZombie zombie) {
-//            if (zombie.isRevenant()) {
-//                return REVENANT_GLOW;
-//            }
-//        }
-//        if (par1EntityLivingBase instanceof EntityArachnid) {
-//            if (par1EntityLivingBase.getClass() == EntityPhaseSpider.class) {
-//                return PHASE_SPIDER_GLOW;
-//            }
-//        }
-//        if (par1EntityLivingBase instanceof EntitySquid) {
-//            if (hasCelestialType(celestialType, GroupSquid.GLOW.bit())) {
-//                if (cacheResourceLocation.containsKey(SQUID_CACHE_KEY)) {
-//                    return cacheResourceLocation.get(SQUID_CACHE_KEY);
-//                }
-//
-//                Minecraft mc = Minecraft.getMinecraft();
-//                ResourceLocation dynamicResource = TexturePacker.createInMemoryTexture(
-//                        SQUID_BASE.getResourcePath(),
-//                        SQUID_CACHE_KEY,
-//                        (baseImg) -> {
-//                            BufferedImage maskImg = ImageIO.read(mc.getResourceManager().getResource(SQUID_MASK).getInputStream());
-//                            return TexturePacker.maskTemplateWithPixelSourceByBrightness(
-//                                    maskImg,
-//                                    baseImg,
-//                                    1.0F,
-//                                    1.0F,
-//                                    false
-//                            );
-//                        }
-//                );
-//
-//                if (dynamicResource != null) return dynamicResource;
-//            }
-//        }
-//        if (par1EntityLivingBase instanceof EntityGhoul) {
-//            if (hasCelestialType(celestialType, GroupGhoul.VAMPIRIC.bit())) {
-//            }
-//        }
-//
-//        return glowing_texture;
-//    }
 
     @Inject(method = "preRenderCallback", at = @At("HEAD"))
     protected void preRenderCallback(EntityLivingBase par1EntityLivingBase, float par2, CallbackInfo ci) {
@@ -95,8 +25,13 @@ public abstract class RendererLivingEntityMixin {
                             MathHelper.floor_double(entityShadow.posY),
                             MathHelper.floor_double(entityShadow.posZ)
                     );
-                    // FIXME
-                    GL11.glColor4f(1, 1, 1, lightLevel / 15f);
+                    // NOTE: only issue it provides is Gloom Spectral not rendering Gloom's glowing eyes when entity is facing away from camera
+                    GL11.glPushMatrix();
+                    GL11.glColor4f(1f, 1f, 1f, Math.max(lightLevel, 14) / 14.0f);
+                    GL11.glEnable(GL11.GL_BLEND);
+                    GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+                    GL11.glAlphaFunc(GL11.GL_GREATER, 1/255f);
+                    GL11.glPopMatrix();
                 }
             }
         }
