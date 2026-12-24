@@ -19,10 +19,8 @@ public abstract class EntityLivingBaseMixinMaxHealth extends Entity implements I
         super(par1World);
     }
 
-    @Unique
-    private boolean loadedFromNbt = false;
-    @Unique
-    private boolean spawnHealApplied = false;
+    @Unique private boolean loadedFromNbt = false;
+    @Unique private boolean spawnHealApplied = false;
 
     @Inject(method = "getMaxHealth", at = @At("RETURN"), cancellable = true)
     private void getMaxHealth(CallbackInfoReturnable<Float> cir) {

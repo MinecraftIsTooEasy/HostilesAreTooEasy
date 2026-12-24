@@ -104,8 +104,7 @@ public class BlockSkullMixin {
     }
 
 
-    @Unique
-    private boolean isWitherSkull(World par1World, int par2, int par3, int par4) {
+    @Unique private boolean isWitherSkull(World par1World, int par2, int par3, int par4) {
         if (par1World.getBlockId(par2, par3, par4) != Block.skull.blockID) {
             return false;
         } else {
@@ -114,16 +113,14 @@ public class BlockSkullMixin {
         }
     }
 
-    @Unique
-    private void displayActionBarMessage(String text) {
+    @Unique private void displayActionBarMessage(String text) {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.ingameGUI != null) {
             mc.ingameGUI.func_110326_a(text, false);
         }
     }
 
-    @Unique
-    private void playClientWitherSound() {
+    @Unique private void playClientWitherSound() {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.sndManager != null) {
             float pitch = (mc.theWorld.rand.nextFloat() - mc.theWorld.rand.nextFloat()) * 0.2F + 1.0F;

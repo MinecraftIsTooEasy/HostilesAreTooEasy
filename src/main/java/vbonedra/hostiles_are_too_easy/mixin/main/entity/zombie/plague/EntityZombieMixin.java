@@ -20,13 +20,10 @@ public abstract class EntityZombieMixin extends EntityMob implements ICelestialT
         super(par1World);
     }
 
-    @Unique
-    private static final UUID PLAGUE_SPEED_BOOST_UUID = UUID.nameUUIDFromBytes((MOD_ID_ACRONYM + ":plague_zombie_speed").getBytes());
-    @Unique
-    private static final AttributeModifier PLAGUE_SPEED_BOOST =
+    @Unique private static final UUID PLAGUE_SPEED_BOOST_UUID = UUID.nameUUIDFromBytes((MOD_ID_ACRONYM + ":plague_zombie_speed").getBytes());
+    @Unique private static final AttributeModifier PLAGUE_SPEED_BOOST =
             (new AttributeModifier(PLAGUE_SPEED_BOOST_UUID, MOD_ID_ACRONYM + ":plague_zombie_speed", 0.3D, 1)).setSaved(false);
-    @Unique
-    private Entity previousEntityToAttack;
+    @Unique private Entity previousEntityToAttack;
 
     @Inject(method = "onUpdate", at = @At("HEAD"))
     public void onUpdate(CallbackInfo ci) {

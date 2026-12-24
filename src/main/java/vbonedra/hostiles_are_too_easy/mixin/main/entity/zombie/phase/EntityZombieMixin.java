@@ -22,12 +22,9 @@ public abstract class EntityZombieMixin extends EntityMob implements ICelestialT
     }
 
     // NOTE: later on this might be rewritten into IEvasionEntity or something like that
-    @Unique
-    private int num_evasions;
-    @Unique
-    private int max_num_evasions;
-    @Unique
-    private boolean evasion_initialized;
+    @Unique private int num_evasions;
+    @Unique private int max_num_evasions;
+    @Unique private boolean evasion_initialized;
 
     @Inject(method = "isAIEnabled", at = @At("RETURN"), cancellable = true)
     protected void isAIEnabled(CallbackInfoReturnable<Boolean> cir) {

@@ -13,8 +13,7 @@ import static vbonedra.hostiles_are_too_easy.util.DifficultyMode.get_difficulty_
 @Mixin(WorldServer.class)
 public abstract class WorldServerMixinDynamicMobSpawner extends World {
 
-    @Unique
-    int nextIntSafe(int n) {
+    @Unique int nextIntSafe(int n) {
         return n > 0 ? this.rand.nextInt(n) : 0;
     }
 

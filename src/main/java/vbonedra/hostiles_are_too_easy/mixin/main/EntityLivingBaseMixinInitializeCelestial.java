@@ -17,8 +17,7 @@ import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.*
 @Mixin(EntityLivingBase.class)
 public abstract class EntityLivingBaseMixinInitializeCelestial extends Entity implements ICelestialType, IGiantHitboxHelper {
 
-    @Unique
-    private int celestialType = celestialTypeUnset;
+    @Unique private int celestialType = celestialTypeUnset;
 
     @Override
     public int HATE$getCelestialType() {
@@ -30,8 +29,7 @@ public abstract class EntityLivingBaseMixinInitializeCelestial extends Entity im
         this.celestialType = type;
     }
 
-    @Unique
-    private int celestialSubtype = celestialSubtypeUnset;
+    @Unique private int celestialSubtype = celestialSubtypeUnset;
 
     @Override
     public int HATE$getCelestialSubtype() {
@@ -169,8 +167,7 @@ public abstract class EntityLivingBaseMixinInitializeCelestial extends Entity im
 //        }
 //    }
 
-    @Unique
-    private boolean hasSpaceToSpawnGiant() {
+    @Unique private boolean hasSpaceToSpawnGiant() {
         EntityLivingBase entityLivingBase = this.getAsEntityLivingBase();
         World world = entityLivingBase.worldObj;
         if (world == null) return false;

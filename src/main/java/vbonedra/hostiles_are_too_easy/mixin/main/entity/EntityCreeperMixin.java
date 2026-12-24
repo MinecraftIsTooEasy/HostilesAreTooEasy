@@ -113,8 +113,7 @@ public abstract class EntityCreeperMixin extends Entity implements ICelestialTyp
         }
     }
 
-    @Unique
-    public void faceEntity(Entity entity, float f, float g) {
+    @Unique public void faceEntity(Entity entity, float f, float g) {
         EntityCreeper creeper = (EntityCreeper) (Object) this;
         double var4 = entity.posX - creeper.posX;
         double var8 = entity.posZ - creeper.posZ;
@@ -132,8 +131,7 @@ public abstract class EntityCreeperMixin extends Entity implements ICelestialTyp
         creeper.rotationYaw = this.updateRotation(creeper.rotationYaw, var12, f);
     }
 
-    @Unique
-    private float updateRotation(float f, float g, float h) {
+    @Unique private float updateRotation(float f, float g, float h) {
         float var4 = MathHelper.wrapAngleTo180_float(g - f);
         if (var4 > h) {
             var4 = h;

@@ -12,8 +12,7 @@ import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.SilverfishBlock
 
 @Mixin(EntitySilverfish.class)
 public abstract class EntitySilverfishMixin extends EntityMob implements ICelestialType {
-    @Unique
-    private int celestialType = 0;
+    @Unique private int celestialType = 0;
 
     @Override
     public int HATE$getCelestialType() {
@@ -30,8 +29,7 @@ public abstract class EntitySilverfishMixin extends EntityMob implements ICelest
         super(par1World);
     }
 
-    @Unique
-    private void applyCelestialAttributes() {
+    @Unique private void applyCelestialAttributes() {
         if (this.celestialType > 0) {
             float damage = 1.0F;
             float health = 4.0F;
