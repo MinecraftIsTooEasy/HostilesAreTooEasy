@@ -11,8 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(EntityAITarget.class)
 public abstract class EntityAITargetMixin {
 
-    @Shadow
-    protected EntityCreature taskOwner;
+    @Shadow protected EntityCreature taskOwner;
 
     @Inject(method = "shouldCheckSight", at = @At("RETURN"), cancellable = true)
     private void shouldCheckSight(Entity potential_target, CallbackInfoReturnable<Boolean> cir) {

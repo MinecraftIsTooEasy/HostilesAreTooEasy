@@ -20,8 +20,7 @@ public abstract class EntityIronGolemMixin extends EntityGolem implements ICeles
         super(par1World);
     }
 
-    @Shadow
-    private int attackTimer;
+    @Shadow private int attackTimer;
 
     // it's fine to do it like this, since we set celestialType for BLOCK golems before they tick even once
     @Inject(method = "applyEntityAttributes()V", at = @At("RETURN"))

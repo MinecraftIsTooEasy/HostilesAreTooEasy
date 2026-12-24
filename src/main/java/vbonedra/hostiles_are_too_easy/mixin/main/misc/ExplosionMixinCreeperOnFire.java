@@ -12,10 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Explosion.class)
 public abstract class ExplosionMixinCreeperOnFire {
 
-    @Shadow
-    public boolean isFlaming;
-    @Shadow
-    public Entity exploder;
+    @Shadow public boolean isFlaming;
+    @Shadow public Entity exploder;
 
     @Inject(method = "doExplosionA()V", at = @At("HEAD"))
     private void onDoExplosionA(CallbackInfo ci) {

@@ -17,17 +17,13 @@ public abstract class EntityWitherMixin extends EntityMob {
     }
 
 
-    @Shadow
-    protected abstract double func_82214_u(int par1);
+    @Shadow protected abstract double func_82214_u(int par1);
 
-    @Shadow
-    protected abstract double func_82208_v(int par1);
+    @Shadow protected abstract double func_82208_v(int par1);
 
-    @Shadow
-    protected abstract double func_82213_w(int par1);
+    @Shadow protected abstract double func_82213_w(int par1);
 
-    @Shadow
-    public abstract boolean isArmored();
+    @Shadow public abstract boolean isArmored();
 
 
     @Inject(method = "applyEntityAttributes()V", at = @At("RETURN"))

@@ -12,11 +12,9 @@ import java.util.List;
 @Mixin(EntityAIFleeAttackerOrPanic.class)
 public class EntityAIFleeAttackerOrPanicMixinFearToolItem {
 
-    @Shadow
-    private int panic_countdown;
+    @Shadow private int panic_countdown;
 
-    @Shadow
-    public void startPanicking() {
+    @Shadow public void startPanicking() {
     }
 
     @Inject(method = "isPanicking", at = @At("HEAD"))

@@ -1,4 +1,4 @@
-package vbonedra.hostiles_are_too_easy.mixin.main.entity;
+package vbonedra.hostiles_are_too_easy.mixin.main.entity.arachnid.warp;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -7,6 +7,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.GroupArachnid;
+
+import java.util.List;
 
 import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasCelestialType;
 
@@ -25,21 +27,21 @@ public abstract class EntityPhaseSpiderMixin extends EntityMob implements ICeles
                 AxisAlignedBB searchBox = this.boundingBox.expand(searchRadius, searchRadius, searchRadius);
 
                 IEntitySelector teleportableSelector = entity -> {
-                    if (entity instanceof EntityPlayer || entity instanceof EntityArachnid || !entity.isEntityAlive())
-                        return false;
-                    return entity instanceof IMob || entity instanceof EntityMob;
+                    if (entity instanceof EntityPlayer || entity instanceof EntityArachnid || !entity.isEntityAlive()) return false;
+                    return entity instanceof IMob;
                 };
 
-                java.util.List<EntityLivingBase> targets = this.worldObj.selectEntitiesWithinAABB(EntityLivingBase.class, searchBox, teleportableSelector);
+                List targets = this.worldObj.selectEntitiesWithinAABB(EntityLivingBase.class, searchBox, teleportableSelector);
 
                 EntityLivingBase targetMob = null;
                 double closestDistance = Double.MAX_VALUE;
 
-                for (EntityLivingBase entity : targets) {
-                    double distance = this.getDistanceSqToEntity(entity);
+                for (Object entityObj : targets) {
+                    EntityLivingBase entityLivingBase = (EntityLivingBase) entityObj;
+                    double distance = this.getDistanceSqToEntity(entityLivingBase);
                     if (distance < closestDistance) {
                         closestDistance = distance;
-                        targetMob = entity;
+                        targetMob = entityLivingBase;
                     }
                 }
 

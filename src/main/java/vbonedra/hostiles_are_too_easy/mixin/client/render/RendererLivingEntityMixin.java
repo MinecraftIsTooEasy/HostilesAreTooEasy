@@ -27,7 +27,7 @@ public abstract class RendererLivingEntityMixin {
                     );
                     // NOTE: only issue it provides is Gloom Spectral not rendering Gloom's glowing eyes when entity is facing away from camera
                     GL11.glPushMatrix();
-                    GL11.glColor4f(1f, 1f, 1f, Math.max(lightLevel, 14) / 14.0f);
+                    GL11.glColor4f(1f, 1f, 1f, Math.min(lightLevel, 14) / 14.0f);
                     GL11.glEnable(GL11.GL_BLEND);
                     GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
                     GL11.glAlphaFunc(GL11.GL_GREATER, 1 / 255f);

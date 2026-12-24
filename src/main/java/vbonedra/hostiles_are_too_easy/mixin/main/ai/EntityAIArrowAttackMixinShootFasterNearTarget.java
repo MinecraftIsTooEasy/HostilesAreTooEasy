@@ -15,10 +15,8 @@ import static vbonedra.hostiles_are_too_easy.util.DifficultyMode.get_difficulty_
 @Mixin(EntityAIArrowAttack.class)
 public class EntityAIArrowAttackMixinShootFasterNearTarget {
     @Final
-    @Shadow
-    private EntityLiving entityHost;
-    @Shadow
-    private EntityLivingBase attackTarget;
+    @Shadow private EntityLiving entityHost;
+    @Shadow private EntityLivingBase attackTarget;
 
     @Redirect(method = "updateTask", at = @At(value = "FIELD", target = "Lnet/minecraft/EntityAIArrowAttack;maxRangedAttackTime:I", opcode = Opcodes.GETFIELD))
     private int updateTask(EntityAIArrowAttack entityAIArrowAttack) {

@@ -19,10 +19,8 @@ public abstract class EntityCreeperMixin extends Entity implements ICelestialTyp
         super(par1World);
     }
 
-    @Shadow
-    private int fuseTime;
-    @Shadow
-    private int timeSinceIgnited;
+    @Shadow private int fuseTime;
+    @Shadow private int timeSinceIgnited;
 
     // TODO: what must be done at 1st update tick, not at init
     @Inject(method = "<init>", at = @At("RETURN"))
