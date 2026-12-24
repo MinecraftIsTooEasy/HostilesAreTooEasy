@@ -1,4 +1,4 @@
-package vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
+package  vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
 
 import net.minecraft.*;
 import java.util.HashMap;

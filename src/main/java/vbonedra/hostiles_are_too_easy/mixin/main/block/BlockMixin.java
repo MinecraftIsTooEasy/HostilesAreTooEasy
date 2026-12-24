@@ -1,4 +1,4 @@
-package vbonedra.hostiles_are_too_easy.mixin.main.block;
+package  vbonedra.hostiles_are_too_easy.mixin.main.block;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;

@@ -1,4 +1,4 @@
-package vbonedra.hostiles_are_too_easy.util.visual_util;
+package  vbonedra.hostiles_are_too_easy.util.visual_util;
 
 import net.minecraft.*;
 

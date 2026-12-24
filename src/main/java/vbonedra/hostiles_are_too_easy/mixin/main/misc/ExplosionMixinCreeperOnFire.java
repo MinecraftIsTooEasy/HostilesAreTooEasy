@@ -1,4 +1,4 @@
-package vbonedra.hostiles_are_too_easy.mixin.main.misc;
+package  vbonedra.hostiles_are_too_easy.mixin.main.misc;
 
 import net.minecraft.Entity;
 import net.minecraft.EntityCreeper;
