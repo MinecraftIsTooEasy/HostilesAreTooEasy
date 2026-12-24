@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.achievement_trigger;
+package vbonedra.hostiles_are_too_easy.mixin.main.achievement_trigger;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;

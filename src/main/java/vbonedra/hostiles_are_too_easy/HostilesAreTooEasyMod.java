@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy;
+package vbonedra.hostiles_are_too_easy;
 
 import vbonedra.hostiles_are_too_easy.event.HATEEventRIC;
 import net.fabricmc.api.ModInitializer;

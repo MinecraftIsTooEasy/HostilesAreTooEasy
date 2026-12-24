@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.achievement_lib;
+package vbonedra.hostiles_are_too_easy.achievement_lib;
 
 import net.minecraft.*;
 import vbonedra.achievement_lib.core.AchievementExtended;

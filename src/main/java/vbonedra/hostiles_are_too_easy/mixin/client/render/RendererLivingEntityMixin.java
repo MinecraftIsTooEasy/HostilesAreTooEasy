@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.client.render;
+package vbonedra.hostiles_are_too_easy.mixin.client.render;
 
 import net.minecraft.*;
 import org.lwjgl.opengl.GL11;

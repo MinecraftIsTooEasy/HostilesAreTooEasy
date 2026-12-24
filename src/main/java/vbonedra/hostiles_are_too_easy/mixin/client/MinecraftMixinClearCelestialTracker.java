@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.client;
+package vbonedra.hostiles_are_too_easy.mixin.client;
 
 import net.minecraft.Minecraft;
 import net.minecraft.WorldClient;

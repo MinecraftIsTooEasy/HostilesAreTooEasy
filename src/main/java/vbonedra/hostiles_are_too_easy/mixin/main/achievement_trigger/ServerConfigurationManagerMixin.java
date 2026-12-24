@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.achievement_trigger;
+package vbonedra.hostiles_are_too_easy.mixin.main.achievement_trigger;
 
 import net.minecraft.ServerPlayer;
 import net.minecraft.ServerConfigurationManager;

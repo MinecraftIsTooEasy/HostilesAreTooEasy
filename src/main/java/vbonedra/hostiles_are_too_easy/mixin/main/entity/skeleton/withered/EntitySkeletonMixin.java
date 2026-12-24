@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.entity.skeleton.withered;
+package vbonedra.hostiles_are_too_easy.mixin.main.entity.skeleton.withered;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.*;

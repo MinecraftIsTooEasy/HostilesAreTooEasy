@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.client.render.entity;
+package vbonedra.hostiles_are_too_easy.mixin.client.render.entity;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;

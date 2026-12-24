@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.network;
+package vbonedra.hostiles_are_too_easy.mixin.main.network;
 
 import net.minecraft.Entity;
 import net.minecraft.World;
