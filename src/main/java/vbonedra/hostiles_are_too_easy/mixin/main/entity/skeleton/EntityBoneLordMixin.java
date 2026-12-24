@@ -1,4 +1,4 @@
-package vbonedra.hostiles_are_too_easy.mixin.main.entity;
+package vbonedra.hostiles_are_too_easy.mixin.main.entity.skeleton;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,4 +22,5 @@ public abstract class EntityBoneLordMixin extends EntitySkeleton {
             skeleton.setHealth(skeleton.getMaxHealth());
         }
     }
+
 }

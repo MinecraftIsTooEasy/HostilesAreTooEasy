@@ -7,17 +7,15 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import vbonedra.hostiles_are_too_easy.util.HATENBT;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.*;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.*;
 
-import static vbonedra.hostiles_are_too_easy.HostilesAreTooEasyMod.MOD_ID_ACRONYM;
 import static vbonedra.hostiles_are_too_easy.util.DifficultyMode.get_difficulty_level;
 import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.*;
 
 @Mixin(EntityLivingBase.class)
 public abstract class EntityLivingBaseMixinInitializeCelestial extends Entity implements ICelestialType, IGiantHitboxHelper {
-
-    @Shadow protected abstract boolean isAIEnabled();
 
     @Unique private int celestialType = celestialTypeUnset;
     @Override public int HATE$getCelestialType() {
@@ -40,102 +38,103 @@ public abstract class EntityLivingBaseMixinInitializeCelestial extends Entity im
 
     @Inject(method = "onEntityUpdate()V", at = @At("HEAD"))
     private void onEntityUpdate_CelestialTypeInit(CallbackInfo ci) {
+        if (this.HATE$getCelestialType() != celestialTypeUnset) return;
+
+        this.HATE$setCelestialType(celestialTypeVanilla);
+
+        Object entity = this;
+        World world = this.worldObj;
+
+        if (world == null || world.isWorldClient()
+                || (Object) this instanceof EntityPlayer
+                || (Object) this instanceof EntityDragon
+                || (Object) this instanceof EntityWither
+        ) return;
+
+        int difficulty = get_difficulty_level(world);
+        boolean isLoaded = world.getChunkProvider().chunkExists(this.getChunkPosX(), this.getChunkPosZ());
+        double chanceLurkers = isLoaded && world.canBlockSeeTheSky(this.getBlockPosX(), this.getBlockPosY(), this.getBlockPosZ()) ? 0.05 : world.isOverworld() ? 0.1 : 0.2;
+
+        int celestialTypePlanned = this.HATE$getCelestialType();
+        int celestialSubtypePlanned = this.HATE$getCelestialSubtype();
 
 
-        if (this.HATE$getCelestialType() == celestialTypeUnset) {
-            this.HATE$setCelestialType(celestialTypeVanilla);
-
-            Object entity = this;
-            World world = this.worldObj;
-
-            if (world == null || world.isWorldClient()
-                    || (Object) this instanceof EntityPlayer
-                    || (Object) this instanceof EntityDragon
-                    || (Object) this instanceof EntityWither
-            ) return;
-
-            int difficulty = get_difficulty_level(world);
-            boolean isLoaded = world.getChunkProvider().chunkExists(this.getChunkPosX(), this.getChunkPosZ());
-            double chanceLurkers = isLoaded && world.canBlockSeeTheSky(this.getBlockPosX(), this.getBlockPosY(), this.getBlockPosZ()) ? 0.05 : world.isOverworld() ? 0.1 : 0.2;
-
-            int celestialTypePlanned = this.HATE$getCelestialType();
-            int celestialSubtypePlanned = this.HATE$getCelestialSubtype();
-
-
-            if (entity instanceof EntityPhaseSpider) {
-                if (this.rand.nextFloat() < difficulty * chanceLurkers * 0.5) {
-                    celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupArachnid.WARP.bit());
-                }
+        if (entity instanceof EntityPhaseSpider) {
+            if (this.rand.nextFloat() < difficulty * chanceLurkers * 0.5) {
+                celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupArachnid.WARP.bit());
             }
-            else if (entity instanceof EntityCreeper) {
+        }
+        else if (entity instanceof EntityCreeper) {
 //                    if (entity.getClass().getSimpleName().equals("EntityCreeper")) {
 //                        if (this.rand.nextFloat() < difficulty * 0.2) {
 //                            this.HATE$setCelestialType(GroupCreeper_Fire);
 //                        }
 //                    }
-                if (this.rand.nextFloat() < difficulty * 0.2) {
-                    celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupCreeper.MIMIC.bit());
-                }
+            if (this.rand.nextFloat() < difficulty * 0.2) {
+                celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupCreeper.MIMIC.bit());
             }
-            else if (entity instanceof EntitySkeleton) {
-                if (this.rand.nextFloat() < (difficulty - (world.isOverworld() ? 1 : 0)) * chanceLurkers) {
+        }
+        else if (entity instanceof EntitySkeleton entitySkeleton) {
+            if (this.rand.nextFloat() < (difficulty - (world.isOverworld() ? 1 : 0)) * chanceLurkers) {
+                if (entitySkeleton.getSkeletonType() != 1) {
                     celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupSkeleton.WITHERED.bit());
                 }
             }
-            else if (entity instanceof EntityZombie) {
-                if (this.rand.nextFloat() < (difficulty + 1) * chanceLurkers * 0.5) {
-                    celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupZombie.PHASE.bit());
-                }
-                if (this.rand.nextFloat() < difficulty * chanceLurkers) {
-                    celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupZombie.PLAGUE.bit());
-                    celestialSubtypePlanned = (byte) this.rand.nextInt(256);
-                }
-            }
-            else if (entity instanceof EntityGhoul) {
-                if (this.rand.nextFloat() < (difficulty + 1) * chanceLurkers) {
-                    celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupGhoul.VAMPIRIC.bit());
-                }
-            }
-            else if (entity instanceof EntityShadow) {
-                if (this.rand.nextFloat() > 0.5 || this.rand.nextFloat() < (difficulty + 1) * 0.1) {
-                    celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupShadow.GLOOM.bit());
-                }
-                if (this.rand.nextFloat() > 0.5 || this.rand.nextFloat() < difficulty * 0.1) {
-                    celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupShadow.SPECTRAL.bit());
-                }
-            }
-            else if (entity instanceof EntitySquid) {
-                if (this.rand.nextFloat() < (difficulty + 1) * 0.1) {
-                    celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupSquid.GLOW.bit());
-                }
-            }
-            else if (entity instanceof EntityInvisibleStalker) {
-                if (entity.getClass().getSimpleName().equals("EntityInvisibleStalker")) {
-                    if (this.rand.nextFloat() < difficulty * 0.05) {
-                        celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupInvisibleStalker.MIRROR.bit());
-                    }
-                }
-            }
-
-            HATE$setCelestialType(celestialTypePlanned);
-            HATE$setCelestialSubtype(celestialSubtypePlanned);
-
         }
+        else if (entity instanceof EntityZombie) {
+            if (this.rand.nextFloat() < (difficulty + 1) * chanceLurkers * 0.5) {
+                celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupZombie.PHASE.bit());
+            }
+            if (this.rand.nextFloat() < difficulty * chanceLurkers) {
+                celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupZombie.PLAGUE.bit());
+                celestialSubtypePlanned = (byte) this.rand.nextInt(256);
+            }
+        }
+        else if (entity instanceof EntityGhoul) {
+            if (this.rand.nextFloat() < (difficulty + 1) * chanceLurkers) {
+                celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupGhoul.VAMPIRIC.bit());
+            }
+        }
+        else if (entity instanceof EntityShadow) {
+            if (this.rand.nextFloat() < (difficulty + 1) * 0.1) {
+                celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupShadow.GLOOM.bit());
+            }
+            if (this.rand.nextFloat() < difficulty * 0.1) {
+                celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupShadow.SPECTRAL.bit());
+            }
+        }
+        else if (entity instanceof EntitySquid) {
+            if (this.rand.nextFloat() < (difficulty + 1) * 0.1) {
+                celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupSquid.GLOW.bit());
+            }
+        }
+        else if (entity instanceof EntityInvisibleStalker) {
+            if (entity.getClass().getSimpleName().equals("EntityInvisibleStalker")) {
+                if (this.rand.nextFloat() < difficulty * 0.05) {
+                    celestialTypePlanned = addCelestialType(celestialTypePlanned, GroupInvisibleStalker.MIRROR.bit());
+                }
+            }
+        }
+
+        HATE$setCelestialType(celestialTypePlanned);
+        HATE$setCelestialSubtype(celestialSubtypePlanned);
+
+
     }
 
     @Inject(method = "writeEntityToNBT", at = @At("RETURN"))
-    private void writeEntityToNBT(NBTTagCompound nbt, CallbackInfo ci) {
-        nbt.setInteger(MOD_ID_ACRONYM+":CelestialType", this.HATE$getCelestialType());
-        nbt.setInteger(MOD_ID_ACRONYM+":CelestialSubtype", this.celestialSubtype);
+    private void writeEntityToNBT(NBTTagCompound par1NBTTagCompound, CallbackInfo ci) {
+        par1NBTTagCompound.setInteger(HATENBT.CELESTIAL_TYPE, this.HATE$getCelestialType());
+        par1NBTTagCompound.setInteger(HATENBT.CELESTIAL_SUBTYPE, this.celestialSubtype);
     }
 
     @Inject(method = "readEntityFromNBT", at = @At("RETURN"))
-    private void readEntityFromNBT(NBTTagCompound nbt, CallbackInfo ci) {
-        if (nbt.hasKey(MOD_ID_ACRONYM+":CelestialType")) {
-            this.HATE$setCelestialType(nbt.getInteger(MOD_ID_ACRONYM+":CelestialType"));
+    private void readEntityFromNBT(NBTTagCompound par1NBTTagCompound, CallbackInfo ci) {
+        if (par1NBTTagCompound.hasKey(HATENBT.CELESTIAL_TYPE)) {
+            this.HATE$setCelestialType(par1NBTTagCompound.getInteger(HATENBT.CELESTIAL_TYPE));
         }
-        if (nbt.hasKey(MOD_ID_ACRONYM+":CelestialSubtype")) {
-            this.HATE$setCelestialSubtype(nbt.getInteger(MOD_ID_ACRONYM+":CelestialSubtype"));
+        if (par1NBTTagCompound.hasKey(HATENBT.CELESTIAL_SUBTYPE)) {
+            this.HATE$setCelestialSubtype(par1NBTTagCompound.getInteger(HATENBT.CELESTIAL_SUBTYPE));
         }
     }
 

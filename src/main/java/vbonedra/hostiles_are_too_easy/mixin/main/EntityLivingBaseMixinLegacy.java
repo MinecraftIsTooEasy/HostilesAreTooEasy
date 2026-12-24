@@ -14,9 +14,9 @@ import java.util.List;
 import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.*;
 
 @Mixin(EntityLivingBase.class)
-public abstract class EntityLivingBaseMixin extends Entity implements ICelestialType {
+public abstract class EntityLivingBaseMixinLegacy extends Entity implements ICelestialType {
 
-    public EntityLivingBaseMixin(World par1World) {
+    public EntityLivingBaseMixinLegacy(World par1World) {
         super(par1World);
     }
 

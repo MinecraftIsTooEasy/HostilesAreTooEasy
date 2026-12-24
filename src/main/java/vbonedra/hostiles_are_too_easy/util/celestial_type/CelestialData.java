@@ -5,6 +5,12 @@ import net.xiaoyu233.fml.FishModLoader;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialGroup.Celestial;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.*;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
+
 public class CelestialData {
 
     public static int celestialTypeUnset = 0;
@@ -95,29 +101,31 @@ public class CelestialData {
     }
 
     @FunctionalInterface
-    public interface OnMatchFunction {
-        String apply(Celestial celestial, int celestialSubtype);
+    public interface OnMatchFunction<ReturnType> {
+        ReturnType apply(Celestial celestial, int celestialSubtype);
     }
-    public static OnMatchFunction getCelestialPrefix = (Celestial celestial, int celestialSubtype) -> {
+    public static OnMatchFunction<String> getCelestialPrefix = (celestial, celestialSubtype) -> {
         if (celestial.equals(GroupIronGolem.BLOCK)) {
             return StatCollector.translateToLocal(IronGolemBlockType.getGolemData(celestialSubtype).langKey());
         }
         return StatCollector.translateToLocal(celestial.langKey());
     };
-    public static OnMatchFunction getCelestialPrefixWithSpaces = (Celestial c, int s) -> getCelestialPrefix.apply(c, s) + " ";
-    public static OnMatchFunction getCelestialPrefixWithUnderscores = (Celestial c, int s) -> getCelestialPrefix.apply(c, s) + "_";
 
     /**
-     * String sum of all function's returns, calls function(Celestial, celestialSubtype)->String on each Celestial match on celestialType
+     * Returns List of all called OnMatchFunction results;
+     * Calls function(Celestial, celestialSubtype)->Type on each Celestial match on celestialType
      */
-    public static String onCelestialMatchFunction(int celestialType, int celestialSubtype, CelestialGroup celestialGroup, OnMatchFunction function) {
-        StringBuilder sb = new StringBuilder();
+    public static <ReturnType> List<ReturnType> onCelestialMatchFunction(
+            int celestialType, int celestialSubtype, CelestialGroup celestialGroup,
+            OnMatchFunction<ReturnType> function
+    ) {
+        List<ReturnType> results = new ArrayList<>();
         for (Celestial celestial : celestialGroup.all) {
             if (hasCelestialType(celestialType, celestial.bit())) {
-                sb.append(function.apply(celestial, celestialSubtype));
+                results.add(function.apply(celestial, celestialSubtype));
             }
         }
-        return sb.toString();
+        return results;
     }
 
     public static String getNameWithCelestialPrefix(Entity entity, String name) {
@@ -131,8 +139,27 @@ public class CelestialData {
         if (FishModLoader.isDevelopmentEnvironment()) prefix += "[" + Integer.toBinaryString(celestialType) + " | " + celestialSubtype + "] ";
 
         CelestialGroup celestialGroup = getCorrespondingCelestialGroup(entity.getAsEntityLivingBase().getClass());
-        if (celestialGroup != null) prefix += onCelestialMatchFunction(celestialType, celestialSubtype, celestialGroup, getCelestialPrefixWithSpaces);
+        if (celestialGroup != null) prefix += String.join(
+                " ",
+                onCelestialMatchFunction(celestialType, celestialSubtype, celestialGroup, getCelestialPrefix)
+        );
 
         return name.startsWith(prefix) ? name : prefix + name;
     }
+
+    public static float getSummedMaxHealthMultiplier(int celestialType, int celestialSubtype, CelestialGroup celestialGroup) {
+        List<Float> maxHealthMultipliers = CelestialData.onCelestialMatchFunction(
+                celestialType, celestialSubtype, celestialGroup,
+                (CelestialGroup.Celestial c, int s) -> c.maxHealthMultiplier()
+        );
+
+        float summedMaxHealthMultiplier = 1.0f;
+        for (Float maxHealthMultiplier : maxHealthMultipliers) {
+            summedMaxHealthMultiplier += maxHealthMultiplier - 1.0f;
+        }
+
+        return summedMaxHealthMultiplier;
+    }
+
+
 }

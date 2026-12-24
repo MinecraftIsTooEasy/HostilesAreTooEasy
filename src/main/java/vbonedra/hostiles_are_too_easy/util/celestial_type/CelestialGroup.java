@@ -12,10 +12,33 @@ import java.util.List;
  */
 public class CelestialGroup {
 
-    public record Celestial(byte bit, String langKey) {
-        public Celestial(int bit, String langKey) {
-            this((byte) bit, langKey);
+    public static class Celestial {
+
+        private final byte bit;
+        private final String langKey;
+        private float maxHealthMultiplier;
+
+        public byte bit() {
+            return this.bit;
         }
+        public String langKey() {
+            return this.langKey;
+        }
+        public float maxHealthMultiplier() {
+            return this.maxHealthMultiplier;
+        }
+
+        public Celestial(int bit, String langKey) {
+            this.bit = (byte) bit;
+            this.langKey = langKey;
+            this.maxHealthMultiplier = 1.0F;
+        }
+
+        public Celestial setMaxHealthMultiplier(float maxHealthMultiplier) {
+            this.maxHealthMultiplier = maxHealthMultiplier;
+            return this;
+        }
+
     }
 
     public static final ArrayList<CelestialGroup> allGroups = new ArrayList<>();
