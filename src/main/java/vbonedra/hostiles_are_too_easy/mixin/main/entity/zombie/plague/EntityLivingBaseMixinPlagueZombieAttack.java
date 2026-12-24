@@ -1,4 +1,4 @@
-package vbonedra.hostiles_are_too_easy.mixin.main.entity.zombie.plague;
+package  vbonedra.hostiles_are_too_easy.mixin.main.entity.zombie.plague;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;

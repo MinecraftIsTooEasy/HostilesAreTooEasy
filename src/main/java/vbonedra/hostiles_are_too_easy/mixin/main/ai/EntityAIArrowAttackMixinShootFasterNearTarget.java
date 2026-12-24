@@ -1,4 +1,4 @@
-package vbonedra.hostiles_are_too_easy.mixin.main.ai;
+package  vbonedra.hostiles_are_too_easy.mixin.main.ai;
 
 import net.minecraft.EntityAIArrowAttack;
 import net.minecraft.EntityLiving;

@@ -1,4 +1,4 @@
-package vbonedra.hostiles_are_too_easy.mixin.main.entity.shadow.gloom;
+package  vbonedra.hostiles_are_too_easy.mixin.main.entity.shadow.gloom;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
