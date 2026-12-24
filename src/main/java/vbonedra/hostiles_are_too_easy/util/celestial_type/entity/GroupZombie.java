@@ -1,6 +1,7 @@
-package  vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
+package vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
 
-import net.minecraft.*;
+import net.minecraft.EntityZombie;
+import net.minecraft.ResourceLocation;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialGroup;
 import vbonedra.hostiles_are_too_easy.util.visual_util.TextureBaker.Layer;
 
@@ -9,7 +10,10 @@ import java.util.List;
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.*;
 
 public final class GroupZombie extends CelestialGroup {
-    private GroupZombie() { super(EntityZombie.class); }
+    private GroupZombie() {
+        super(EntityZombie.class);
+    }
+
     public static final GroupZombie INSTANCE = new GroupZombie();
 
     public static final Celestial PHASE = INSTANCE.newCelestial("entity.zombie.phase");

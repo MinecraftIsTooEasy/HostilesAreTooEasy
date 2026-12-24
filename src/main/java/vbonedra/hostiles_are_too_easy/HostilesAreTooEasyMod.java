@@ -1,13 +1,11 @@
-package  vbonedra.hostiles_are_too_easy;
+package vbonedra.hostiles_are_too_easy;
 
-import vbonedra.hostiles_are_too_easy.event.HATEEventRIC;
 import net.fabricmc.api.ModInitializer;
-
 import net.xiaoyu233.fml.ModResourceManager;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import vbonedra.hostiles_are_too_easy.event.HATEEventRIC;
 import vbonedra.hostiles_are_too_easy.network.HATENetwork;
-import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData;
 
 public class HostilesAreTooEasyMod implements ModInitializer {
     public static final String MOD_ID = "hostiles_are_too_easy";

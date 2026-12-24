@@ -1,8 +1,11 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main;
+package vbonedra.hostiles_are_too_easy.mixin.main;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vbonedra.hostiles_are_too_easy.achievement_lib.HATEAchievementList;
@@ -11,7 +14,8 @@ import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.*;
 
 import java.util.List;
 
-import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.*;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.celestialTypeVanilla;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasCelestialType;
 
 @Mixin(EntityLivingBase.class)
 public abstract class EntityLivingBaseMixinLegacy extends Entity implements ICelestialType {
@@ -43,26 +47,23 @@ public abstract class EntityLivingBaseMixinLegacy extends Entity implements ICel
 
         if (entity instanceof EntitySkeleton) {
             if (celestialType != celestialTypeVanilla) cir.setReturnValue(cir.getReturnValue() * 2);
-        }
-        else if (entity instanceof EntityZombie) {
+        } else if (entity instanceof EntityZombie) {
             if (hasCelestialType(celestialType, GroupZombie.PHASE.bit())) cir.setReturnValue(cir.getReturnValue() * 2);
             if (hasCelestialType(celestialType, GroupZombie.PLAGUE.bit())) cir.setReturnValue(cir.getReturnValue() * 2);
-        }
-        else if (entity instanceof EntityCreeper) {
+        } else if (entity instanceof EntityCreeper) {
             if (hasCelestialType(celestialType, GroupCreeper.MIMIC.bit())) cir.setReturnValue(cir.getReturnValue() * 2);
-        }
-        else if (entity instanceof EntityGhoul) {
-            if (hasCelestialType(celestialType, GroupGhoul.VAMPIRIC.bit())) cir.setReturnValue(cir.getReturnValue() * 2);
-        }
-        else if (entity instanceof EntityShadow) {
+        } else if (entity instanceof EntityGhoul) {
+            if (hasCelestialType(celestialType, GroupGhoul.VAMPIRIC.bit()))
+                cir.setReturnValue(cir.getReturnValue() * 2);
+        } else if (entity instanceof EntityShadow) {
             if (hasCelestialType(celestialType, GroupShadow.GLOOM.bit())) cir.setReturnValue(cir.getReturnValue() * 2);
-            if (hasCelestialType(celestialType, GroupShadow.SPECTRAL.bit())) cir.setReturnValue(cir.getReturnValue() * 2);
-        }
-        else if (entity instanceof EntitySquid) {
+            if (hasCelestialType(celestialType, GroupShadow.SPECTRAL.bit()))
+                cir.setReturnValue(cir.getReturnValue() * 2);
+        } else if (entity instanceof EntitySquid) {
             if (hasCelestialType(celestialType, GroupSquid.GLOW.bit())) cir.setReturnValue(cir.getReturnValue() * 2);
-        }
-        else if (entity instanceof EntityInvisibleStalker) {
-            if (hasCelestialType(celestialType, GroupInvisibleStalker.MIRROR.bit())) cir.setReturnValue(cir.getReturnValue() * 2);
+        } else if (entity instanceof EntityInvisibleStalker) {
+            if (hasCelestialType(celestialType, GroupInvisibleStalker.MIRROR.bit()))
+                cir.setReturnValue(cir.getReturnValue() * 2);
         }
 
     }
@@ -80,9 +81,9 @@ public abstract class EntityLivingBaseMixinLegacy extends Entity implements ICel
             }
         }
         if (entity instanceof EntityGhoul) {
-            if (hasCelestialType(celestialType, GroupGhoul.VAMPIRIC.bit())) cir.setReturnValue(cir.getReturnValue() + 4);
-        }
-        else if (entity instanceof EntitySilverfish) {
+            if (hasCelestialType(celestialType, GroupGhoul.VAMPIRIC.bit()))
+                cir.setReturnValue(cir.getReturnValue() + 4);
+        } else if (entity instanceof EntitySilverfish) {
             if (celestialType > 0) {
                 Block block = Block.getBlock(celestialType);
                 if (block != null) {

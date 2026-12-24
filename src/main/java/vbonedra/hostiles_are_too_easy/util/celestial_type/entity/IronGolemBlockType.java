@@ -1,6 +1,9 @@
-package  vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
+package vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
 
-import net.minecraft.*;
+import net.minecraft.Block;
+import net.minecraft.EnumEquipmentMaterial;
+import net.minecraft.Item;
+
 import java.util.HashMap;
 import java.util.Map;
 

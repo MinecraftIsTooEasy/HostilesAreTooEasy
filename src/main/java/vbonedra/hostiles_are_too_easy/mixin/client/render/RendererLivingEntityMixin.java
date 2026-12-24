@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.client.render;
+package vbonedra.hostiles_are_too_easy.mixin.client.render;
 
 import net.minecraft.*;
 import org.lwjgl.opengl.GL11;
@@ -30,7 +30,7 @@ public abstract class RendererLivingEntityMixin {
                     GL11.glColor4f(1f, 1f, 1f, Math.max(lightLevel, 14) / 14.0f);
                     GL11.glEnable(GL11.GL_BLEND);
                     GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-                    GL11.glAlphaFunc(GL11.GL_GREATER, 1/255f);
+                    GL11.glAlphaFunc(GL11.GL_GREATER, 1 / 255f);
                     GL11.glPopMatrix();
                 }
             }

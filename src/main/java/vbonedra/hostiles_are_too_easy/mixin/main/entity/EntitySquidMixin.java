@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.entity;
+package vbonedra.hostiles_are_too_easy.mixin.main.entity;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -27,6 +27,7 @@ public abstract class EntitySquidMixin extends EntityWaterMob implements ICelest
             }
         }
     }
+
     @Inject(method = "collideWithEntity", at = @At("RETURN"))
     public void collideWithEntity(Entity entity, CallbackInfo ci) {
         if (this.onServer() && this.preysUpon(entity) && entity.isEntityLiving() && this.hasLineOfStrike(entity)) {

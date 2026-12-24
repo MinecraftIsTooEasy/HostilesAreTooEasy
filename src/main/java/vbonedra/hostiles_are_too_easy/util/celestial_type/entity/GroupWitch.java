@@ -1,10 +1,13 @@
-package  vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
+package vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
 
-import net.minecraft.*;
+import net.minecraft.EntityWitch;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialGroup;
 
 public final class GroupWitch extends CelestialGroup {
-    private GroupWitch() { super(EntityWitch.class); }
+    private GroupWitch() {
+        super(EntityWitch.class);
+    }
+
     public static final GroupWitch INSTANCE = new GroupWitch();
     public static final Celestial
             CRAZY = INSTANCE.newCelestial("entity.witch.crazy"),

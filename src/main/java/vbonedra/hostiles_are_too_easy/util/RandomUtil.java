@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.util;
+package vbonedra.hostiles_are_too_easy.util;
 
 import net.minecraft.World;
 
@@ -11,6 +11,7 @@ public class RandomUtil {
         }
         return rand.nextInt(bound);
     }
+
     public static int nextIntSafe(World world, int bound) {
         if (bound <= 0) {
             return 0;

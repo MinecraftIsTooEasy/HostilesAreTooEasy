@@ -1,10 +1,12 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.entity;
+package vbonedra.hostiles_are_too_easy.mixin.main.entity;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
 
@@ -17,8 +19,10 @@ public abstract class EntityCreeperMixin extends Entity implements ICelestialTyp
         super(par1World);
     }
 
-    @Shadow private int fuseTime;
-    @Shadow private int timeSinceIgnited;
+    @Shadow
+    private int fuseTime;
+    @Shadow
+    private int timeSinceIgnited;
 
     // TODO: what must be done at 1st update tick, not at init
     @Inject(method = "<init>", at = @At("RETURN"))
@@ -89,13 +93,13 @@ public abstract class EntityCreeperMixin extends Entity implements ICelestialTyp
 
 
     @Inject(method = "onUpdate()V", at = @At("HEAD"))
-    private void onUpdate_jumpBeforeExploding(CallbackInfo ci){
-    EntityCreeper creeper = (EntityCreeper) (Object)this;
-    if (this.timeSinceIgnited == (this.fuseTime - 8) && creeper.getCreeperState() == 1) {
-        EntityLivingBase target = creeper.getAttackTarget();
+    private void onUpdate_jumpBeforeExploding(CallbackInfo ci) {
+        EntityCreeper creeper = (EntityCreeper) (Object) this;
+        if (this.timeSinceIgnited == (this.fuseTime - 8) && creeper.getCreeperState() == 1) {
+            EntityLivingBase target = creeper.getAttackTarget();
 
-        if(target != null) {
-            if (this.posY - 2.5 < target.posY) {
+            if (target != null) {
+                if (this.posY - 2.5 < target.posY) {
                     creeper.motionY = 0.38;
                 }
                 double var1 = target.posX - creeper.posX;
@@ -111,19 +115,19 @@ public abstract class EntityCreeperMixin extends Entity implements ICelestialTyp
 
     @Unique
     public void faceEntity(Entity entity, float f, float g) {
-        EntityCreeper creeper = (EntityCreeper) (Object)this;
+        EntityCreeper creeper = (EntityCreeper) (Object) this;
         double var4 = entity.posX - creeper.posX;
         double var8 = entity.posZ - creeper.posZ;
         double var6;
         if (entity instanceof EntityLivingBase var10) {
-            var6 = var10.posY + (double)var10.getEyeHeight() - (creeper.posY + (double)creeper.getEyeHeight());
+            var6 = var10.posY + (double) var10.getEyeHeight() - (creeper.posY + (double) creeper.getEyeHeight());
         } else {
-            var6 = (entity.boundingBox.minY + entity.boundingBox.maxY) / (double)2.0F - (creeper.posY + (double)creeper.getEyeHeight());
+            var6 = (entity.boundingBox.minY + entity.boundingBox.maxY) / (double) 2.0F - (creeper.posY + (double) creeper.getEyeHeight());
         }
 
-        double var14 =MathHelper.sqrt_double(var4 * var4 + var8 * var8);
-        float var12 = (float)(Math.atan2(var8, var4) * (double)180.0F / (double)(float)Math.PI) - 90.0F;
-        float var13 = (float)(-(Math.atan2(var6, var14) * (double)180.0F / (double)(float)Math.PI));
+        double var14 = MathHelper.sqrt_double(var4 * var4 + var8 * var8);
+        float var12 = (float) (Math.atan2(var8, var4) * (double) 180.0F / (double) (float) Math.PI) - 90.0F;
+        float var13 = (float) (-(Math.atan2(var6, var14) * (double) 180.0F / (double) (float) Math.PI));
         creeper.rotationPitch = this.updateRotation(creeper.rotationPitch, var13, g);
         creeper.rotationYaw = this.updateRotation(creeper.rotationYaw, var12, f);
     }

@@ -1,10 +1,13 @@
-package  vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
+package vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
 
-import net.minecraft.*;
+import net.minecraft.EntityVillager;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialGroup;
 
 public final class GroupVillager extends CelestialGroup {
-    private GroupVillager() { super(EntityVillager.class); }
+    private GroupVillager() {
+        super(EntityVillager.class);
+    }
+
     public static final GroupVillager INSTANCE = new GroupVillager();
     public static final Celestial
             SICK = INSTANCE.newCelestial("entity.villager.sick"),

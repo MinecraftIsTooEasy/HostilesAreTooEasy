@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.util.celestial_type;
+package vbonedra.hostiles_are_too_easy.util.celestial_type;
 
 import net.minecraft.EntityLivingBase;
 
@@ -21,9 +21,11 @@ public class CelestialGroup {
         public byte bit() {
             return this.bit;
         }
+
         public String langKey() {
             return this.langKey;
         }
+
         public float maxHealthMultiplier() {
             return this.maxHealthMultiplier;
         }

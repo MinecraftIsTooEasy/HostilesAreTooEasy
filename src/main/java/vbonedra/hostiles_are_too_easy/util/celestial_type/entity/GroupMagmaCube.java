@@ -1,10 +1,13 @@
-package  vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
+package vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
 
-import net.minecraft.*;
+import net.minecraft.EntityMagmaCube;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialGroup;
 
 public final class GroupMagmaCube extends CelestialGroup {
-    private GroupMagmaCube() { super(EntityMagmaCube.class); }
+    private GroupMagmaCube() {
+        super(EntityMagmaCube.class);
+    }
+
     public static final GroupMagmaCube INSTANCE = new GroupMagmaCube();
     public static final Celestial
             OBSIDIAN = INSTANCE.newCelestial("entity.magma_cube.obsidian"),

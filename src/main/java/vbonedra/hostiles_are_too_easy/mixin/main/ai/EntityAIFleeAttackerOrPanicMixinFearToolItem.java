@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.ai;
+package vbonedra.hostiles_are_too_easy.mixin.main.ai;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -12,8 +12,12 @@ import java.util.List;
 @Mixin(EntityAIFleeAttackerOrPanic.class)
 public class EntityAIFleeAttackerOrPanicMixinFearToolItem {
 
-    @Shadow private int panic_countdown;
-    @Shadow public void startPanicking() {}
+    @Shadow
+    private int panic_countdown;
+
+    @Shadow
+    public void startPanicking() {
+    }
 
     @Inject(method = "isPanicking", at = @At("HEAD"))
     private void isPanicking_fearItemTool(CallbackInfoReturnable<Boolean> cir) {

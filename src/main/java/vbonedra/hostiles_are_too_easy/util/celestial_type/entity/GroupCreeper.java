@@ -1,10 +1,13 @@
-package  vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
+package vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
 
-import net.minecraft.*;
+import net.minecraft.EntityCreeper;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialGroup;
 
 public final class GroupCreeper extends CelestialGroup {
-    private GroupCreeper() { super(EntityCreeper.class); }
+    private GroupCreeper() {
+        super(EntityCreeper.class);
+    }
+
     public static final GroupCreeper INSTANCE = new GroupCreeper();
     public static final Celestial
             MIMIC = INSTANCE.newCelestial("entity.creeper.mimic"),

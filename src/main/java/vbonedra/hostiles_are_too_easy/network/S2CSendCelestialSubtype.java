@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.network;
+package vbonedra.hostiles_are_too_easy.network;
 
 import moddedmite.rustedironcore.network.Packet;
 import moddedmite.rustedironcore.network.PacketByteBuf;

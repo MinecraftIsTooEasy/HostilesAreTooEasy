@@ -1,15 +1,14 @@
-package  vbonedra.hostiles_are_too_easy.util.celestial_type;
+package vbonedra.hostiles_are_too_easy.util.celestial_type;
 
-import net.minecraft.*;
+import net.minecraft.Entity;
+import net.minecraft.EntityLivingBase;
+import net.minecraft.StatCollector;
 import net.xiaoyu233.fml.FishModLoader;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialGroup.Celestial;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.*;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collector;
-import java.util.stream.Collectors;
 
 public class CelestialData {
 
@@ -32,7 +31,9 @@ public class CelestialData {
     //  yea, such states better be their own nbt data instead of global subtype, shared among all Celestials,
     //  but we never need to use more than 1 additional variable.
 
-    /** Call once during mod init so every group registers itself. */
+    /**
+     * Call once during mod init so every group registers itself.
+     */
     public static void bootstrapGroups() {
         Object[] groups = {
                 GroupSquid.INSTANCE,
@@ -73,12 +74,15 @@ public class CelestialData {
     public static boolean hasCelestialType(int type, byte target) {
         return (type & (1 << target)) != 0;
     }
+
     public static boolean hasAnyCelestialTypeSet(int type) {
         return (type & ~1) != 0;
     }
+
     public static boolean hasAnyCelestialSubtypeSet(int celestialSubtype) {
         return celestialSubtype != celestialSubtypeUnset && celestialSubtype != celestialSubtypeVanilla;
     }
+
     public static int addCelestialType(int type, byte target) {
         return type | (1 << target);
     }
@@ -104,6 +108,7 @@ public class CelestialData {
     public interface OnMatchFunction<ReturnType> {
         ReturnType apply(Celestial celestial, int celestialSubtype);
     }
+
     public static OnMatchFunction<String> getCelestialPrefix = (celestial, celestialSubtype) -> {
         if (celestial.equals(GroupIronGolem.BLOCK)) {
             return StatCollector.translateToLocal(IronGolemBlockType.getGolemData(celestialSubtype).langKey());
@@ -136,7 +141,8 @@ public class CelestialData {
         int celestialSubtype = CelestialTracker.getCelestialSubtype(entity);
 
         String prefix = "";
-        if (FishModLoader.isDevelopmentEnvironment()) prefix += "[" + Integer.toBinaryString(celestialType) + " | " + celestialSubtype + "] ";
+        if (FishModLoader.isDevelopmentEnvironment())
+            prefix += "[" + Integer.toBinaryString(celestialType) + " | " + celestialSubtype + "] ";
 
         CelestialGroup celestialGroup = getCorrespondingCelestialGroup(entity.getAsEntityLivingBase().getClass());
         if (celestialGroup != null) prefix += String.join(

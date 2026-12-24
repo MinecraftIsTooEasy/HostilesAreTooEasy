@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.util.visual_util;
+package vbonedra.hostiles_are_too_easy.util.visual_util;
 
 import net.minecraft.*;
 
@@ -42,13 +42,13 @@ public class TexturePacker {
             int b = (int) ((pixel & 0xFF) * (tint & 0xFF) / 255.0F);
             return (pixel & 0xFF000000) | (r << 16) | (g << 8) | b;
         }
-        
+
         public static int mixChannel(int first, int second, int shift, float firstFactor, float secondFactor) {
             float sum = firstFactor + secondFactor;
             if (sum <= 0.0F) sum = 1.0F;
             int value = (int) ((
                     ((first >> shift) & 0xFF) * firstFactor +
-                    ((second >> shift) & 0xFF) * secondFactor
+                            ((second >> shift) & 0xFF) * secondFactor
             ) / sum);
             return Math.min(255, Math.max(0, value)) << shift;
         }
@@ -77,7 +77,7 @@ public class TexturePacker {
         }
         return bufferedImage;
     }
-    
+
     public static int[] getPixels(BufferedImage bufferedImage) {
         int width = bufferedImage.getWidth();
         return bufferedImage.getRGB(0, 0, width, bufferedImage.getHeight(), null, 0, width);
@@ -112,7 +112,8 @@ public class TexturePacker {
         int[] pixels = getPixels(templateImg);
         for (int i = 0; i < pixels.length; i++) {
             int x = i % width, y = i / width;
-            if (x < sourceImg.getWidth() && y < sourceImg.getHeight() && Pixel.alpha(sourceImg.getRGB(x, y)) != 0) pixels[i] = 0;
+            if (x < sourceImg.getWidth() && y < sourceImg.getHeight() && Pixel.alpha(sourceImg.getRGB(x, y)) != 0)
+                pixels[i] = 0;
         }
         return createImage(pixels, width, templateImg.getHeight());
     }
@@ -158,7 +159,8 @@ public class TexturePacker {
             return mapOpaquePixels(templateImg, (x, y, pixel) -> {                                               // for all opaque template pixels
                 double rel_brightness = (double) Arrays.binarySearch(templatePixelsByBrightness, Pixel.brightness(pixel))   // find corresponding brightness-index
                         / Math.max(1, templatePixelsByBrightness.length - 1);                                               // calculate abstract brightness position
-                if (reverseBrightness) rel_brightness = 1.0 - rel_brightness;                                               // reverse rel_brightness if required
+                if (reverseBrightness)
+                    rel_brightness = 1.0 - rel_brightness;                                               // reverse rel_brightness if required
                 int sourcePixel = sourcePixelsByBrightness[(int) (rel_brightness * (sourcePixelsByBrightness.length - 1))]; // get source pixel corresponding to rel_brightness
                 return Pixel.mixAll(sourcePixel, pixel, sourceFactor, templateFactor, Pixel.alpha(pixel));                  // mix source and template pixels
             });

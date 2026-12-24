@@ -1,9 +1,7 @@
-package  vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
+package vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
 
-import net.minecraft.*;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import net.minecraft.EntityShadow;
+import net.minecraft.ResourceLocation;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialGroup;
 import vbonedra.hostiles_are_too_easy.util.visual_util.TextureBaker;
 
@@ -13,7 +11,10 @@ import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.mask
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.readImage;
 
 public final class GroupShadow extends CelestialGroup {
-    private GroupShadow() { super(EntityShadow.class); }
+    private GroupShadow() {
+        super(EntityShadow.class);
+    }
+
     public static final GroupShadow INSTANCE = new GroupShadow();
 
     public static final Celestial GLOOM = INSTANCE.newCelestial("entity.shadow.gloom");

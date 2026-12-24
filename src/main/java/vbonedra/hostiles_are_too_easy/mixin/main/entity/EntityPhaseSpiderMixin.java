@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.entity;
+package vbonedra.hostiles_are_too_easy.mixin.main.entity;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -25,7 +25,8 @@ public abstract class EntityPhaseSpiderMixin extends EntityMob implements ICeles
                 AxisAlignedBB searchBox = this.boundingBox.expand(searchRadius, searchRadius, searchRadius);
 
                 IEntitySelector teleportableSelector = entity -> {
-                    if (entity instanceof EntityPlayer || entity instanceof EntityArachnid || !entity.isEntityAlive()) return false;
+                    if (entity instanceof EntityPlayer || entity instanceof EntityArachnid || !entity.isEntityAlive())
+                        return false;
                     return entity instanceof IMob || entity instanceof EntityMob;
                 };
 
@@ -52,7 +53,7 @@ public abstract class EntityPhaseSpiderMixin extends EntityMob implements ICeles
                             MathHelper.floor_double(this.lastTickPosZ),
                             (new SignalData())
                                     .setByte(EnumParticle.runegate.ordinal())
-                                    .setShort((int)((double)16.0F * World.getDistanceFromDeltas(
+                                    .setShort((int) ((double) 16.0F * World.getDistanceFromDeltas(
                                             this.lastTickPosX - this.posX,
                                             this.lastTickPosY - this.posY,
                                             this.lastTickPosZ - this.posZ

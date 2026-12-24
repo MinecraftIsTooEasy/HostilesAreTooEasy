@@ -1,11 +1,14 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.entity.skeleton;
+package vbonedra.hostiles_are_too_easy.mixin.main.entity.skeleton;
 
-import net.minecraft.*;
+import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.EntityBoneLord;
+import net.minecraft.EntityLivingBase;
+import net.minecraft.EntitySkeleton;
+import net.minecraft.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import com.llamalad7.mixinextras.sugar.Local;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
 
 @Mixin(EntityBoneLord.class)

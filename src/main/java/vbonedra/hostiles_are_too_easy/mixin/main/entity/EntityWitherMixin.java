@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.entity;
+package vbonedra.hostiles_are_too_easy.mixin.main.entity;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,10 +17,17 @@ public abstract class EntityWitherMixin extends EntityMob {
     }
 
 
-    @Shadow protected abstract double func_82214_u(int par1);
-    @Shadow protected abstract double func_82208_v(int par1);
-    @Shadow protected abstract double func_82213_w(int par1);
-    @Shadow public abstract boolean isArmored();
+    @Shadow
+    protected abstract double func_82214_u(int par1);
+
+    @Shadow
+    protected abstract double func_82208_v(int par1);
+
+    @Shadow
+    protected abstract double func_82213_w(int par1);
+
+    @Shadow
+    public abstract boolean isArmored();
 
 
     @Inject(method = "applyEntityAttributes()V", at = @At("RETURN"))
@@ -82,7 +89,7 @@ public abstract class EntityWitherMixin extends EntityMob {
             return;
         }
 
-        this.worldObj.playAuxSFXAtEntity(null, 1014, (int)this.posX, (int)this.posY, (int)this.posZ, 0);
+        this.worldObj.playAuxSFXAtEntity(null, 1014, (int) this.posX, (int) this.posY, (int) this.posZ, 0);
 
         EntityWitherSkull skull = new EntityWitherSkull(this.worldObj, this, motionX, motionY, motionZ);
         if (isDangerous) {
@@ -112,7 +119,7 @@ public abstract class EntityWitherMixin extends EntityMob {
                 this.worldObj.playSoundAtEntity(this, "mob.blaze.breathe", 1.0F, 1.0F);
 
                 int numberOfFireballs = 8;
-                double spawnHeight = this.posY + (double)this.getEyeHeight();
+                double spawnHeight = this.posY + (double) this.getEyeHeight();
 
                 for (int i = 0; i < numberOfFireballs; i++) {
                     double angle = ((double) i * 2.0D * Math.PI) / (double) numberOfFireballs;

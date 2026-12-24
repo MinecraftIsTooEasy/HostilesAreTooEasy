@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.entity.zombie.phase;
+package vbonedra.hostiles_are_too_easy.mixin.main.entity.zombie.phase;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -11,8 +11,6 @@ import vbonedra.hostiles_are_too_easy.util.HelperPhaseSpiderLogic;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.GroupZombie;
 
-import java.util.UUID;
-
 import static vbonedra.hostiles_are_too_easy.HostilesAreTooEasyMod.MOD_ID_ACRONYM;
 import static vbonedra.hostiles_are_too_easy.util.DifficultyMode.get_difficulty_level;
 import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasCelestialType;
@@ -22,10 +20,14 @@ public abstract class EntityZombieMixin extends EntityMob implements ICelestialT
     public EntityZombieMixin(World par1World) {
         super(par1World);
     }
+
     // NOTE: later on this might be rewritten into IEvasionEntity or something like that
-    @Unique private int num_evasions;
-    @Unique private int max_num_evasions;
-    @Unique private boolean evasion_initialized;
+    @Unique
+    private int num_evasions;
+    @Unique
+    private int max_num_evasions;
+    @Unique
+    private boolean evasion_initialized;
 
     @Inject(method = "isAIEnabled", at = @At("RETURN"), cancellable = true)
     protected void isAIEnabled(CallbackInfoReturnable<Boolean> cir) {
@@ -80,21 +82,21 @@ public abstract class EntityZombieMixin extends EntityMob implements ICelestialT
 
     @Inject(method = "writeEntityToNBT(Lnet/minecraft/NBTTagCompound;)V", at = @At("RETURN"))
     private void writeEntityToNBT(NBTTagCompound par1NBTTagCompound, CallbackInfo ci) {
-        par1NBTTagCompound.setInteger(MOD_ID_ACRONYM+":PHASE.num_evasions", this.num_evasions);
-        par1NBTTagCompound.setInteger(MOD_ID_ACRONYM+":PHASE.max_num_evasions", this.max_num_evasions);
-        par1NBTTagCompound.setBoolean(MOD_ID_ACRONYM+":PHASE.evasion_initialized", this.evasion_initialized);
+        par1NBTTagCompound.setInteger(MOD_ID_ACRONYM + ":PHASE.num_evasions", this.num_evasions);
+        par1NBTTagCompound.setInteger(MOD_ID_ACRONYM + ":PHASE.max_num_evasions", this.max_num_evasions);
+        par1NBTTagCompound.setBoolean(MOD_ID_ACRONYM + ":PHASE.evasion_initialized", this.evasion_initialized);
     }
 
     @Inject(method = "readEntityFromNBT(Lnet/minecraft/NBTTagCompound;)V", at = @At("RETURN"))
     private void readEntityFromNBT(NBTTagCompound par1NBTTagCompound, CallbackInfo ci) {
-        if (par1NBTTagCompound.hasKey(MOD_ID_ACRONYM+":PHASE.num_evasions")) {
-            this.num_evasions = par1NBTTagCompound.getInteger(MOD_ID_ACRONYM+":PHASE.num_evasions");
+        if (par1NBTTagCompound.hasKey(MOD_ID_ACRONYM + ":PHASE.num_evasions")) {
+            this.num_evasions = par1NBTTagCompound.getInteger(MOD_ID_ACRONYM + ":PHASE.num_evasions");
         }
-        if (par1NBTTagCompound.hasKey(MOD_ID_ACRONYM+":PHASE.max_num_evasions")) {
-            this.max_num_evasions = par1NBTTagCompound.getInteger(MOD_ID_ACRONYM+":PHASE.max_num_evasions");
+        if (par1NBTTagCompound.hasKey(MOD_ID_ACRONYM + ":PHASE.max_num_evasions")) {
+            this.max_num_evasions = par1NBTTagCompound.getInteger(MOD_ID_ACRONYM + ":PHASE.max_num_evasions");
         }
-        if (par1NBTTagCompound.hasKey(MOD_ID_ACRONYM+":PHASE.evasion_initialized")) {
-            this.evasion_initialized = par1NBTTagCompound.getBoolean(MOD_ID_ACRONYM+":PHASE.evasion_initialized");
+        if (par1NBTTagCompound.hasKey(MOD_ID_ACRONYM + ":PHASE.evasion_initialized")) {
+            this.evasion_initialized = par1NBTTagCompound.getBoolean(MOD_ID_ACRONYM + ":PHASE.evasion_initialized");
         }
     }
 

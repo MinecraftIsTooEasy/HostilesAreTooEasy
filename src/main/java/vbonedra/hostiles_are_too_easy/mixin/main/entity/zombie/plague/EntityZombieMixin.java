@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.entity.zombie.plague;
+package vbonedra.hostiles_are_too_easy.mixin.main.entity.zombie.plague;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -19,10 +19,14 @@ public abstract class EntityZombieMixin extends EntityMob implements ICelestialT
     public EntityZombieMixin(World par1World) {
         super(par1World);
     }
-    @Unique private static final UUID PLAGUE_SPEED_BOOST_UUID = UUID.nameUUIDFromBytes((MOD_ID_ACRONYM+":plague_zombie_speed").getBytes());
-    @Unique private static final AttributeModifier PLAGUE_SPEED_BOOST =
-            (new AttributeModifier(PLAGUE_SPEED_BOOST_UUID, MOD_ID_ACRONYM+":plague_zombie_speed", 0.3D, 1)).setSaved(false);
-    @Unique private Entity previousEntityToAttack;
+
+    @Unique
+    private static final UUID PLAGUE_SPEED_BOOST_UUID = UUID.nameUUIDFromBytes((MOD_ID_ACRONYM + ":plague_zombie_speed").getBytes());
+    @Unique
+    private static final AttributeModifier PLAGUE_SPEED_BOOST =
+            (new AttributeModifier(PLAGUE_SPEED_BOOST_UUID, MOD_ID_ACRONYM + ":plague_zombie_speed", 0.3D, 1)).setSaved(false);
+    @Unique
+    private Entity previousEntityToAttack;
 
     @Inject(method = "onUpdate", at = @At("HEAD"))
     public void onUpdate(CallbackInfo ci) {

@@ -1,6 +1,5 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.entity.skeleton.withered;
+package vbonedra.hostiles_are_too_easy.mixin.main.entity.skeleton.withered;
 
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -27,7 +26,7 @@ public abstract class EntitySkeletonMixin extends EntityMob implements ICelestia
                 num_drops -= this.rand.nextInt(num_drops + 1);
             }
 
-            for(int i = 0; i < num_drops; ++i) {
+            for (int i = 0; i < num_drops; ++i) {
                 this.dropItem(Item.coal.itemID, 1);
             }
 

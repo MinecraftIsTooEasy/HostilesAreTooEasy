@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.achievement_trigger;
+package vbonedra.hostiles_are_too_easy.mixin.main.achievement_trigger;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -113,6 +113,7 @@ public class BlockSkullMixin {
             return var6 instanceof TileEntitySkull && ((TileEntitySkull) var6).getSkullType() == 1;
         }
     }
+
     @Unique
     private void displayActionBarMessage(String text) {
         Minecraft mc = Minecraft.getMinecraft();
@@ -120,7 +121,9 @@ public class BlockSkullMixin {
             mc.ingameGUI.func_110326_a(text, false);
         }
     }
-    @Unique private void playClientWitherSound() {
+
+    @Unique
+    private void playClientWitherSound() {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.sndManager != null) {
             float pitch = (mc.theWorld.rand.nextFloat() - mc.theWorld.rand.nextFloat()) * 0.2F + 1.0F;

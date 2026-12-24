@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main;
+package vbonedra.hostiles_are_too_easy.mixin.main;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -7,7 +7,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
 
-import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.*;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.celestialTypeUnset;
+import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.celestialTypeVanilla;
 
 @Mixin(Entity.class)
 public abstract class EntityMixin {
@@ -21,7 +22,8 @@ public abstract class EntityMixin {
         }
         if (entity instanceof EntitySilverfish) {
 
-            if (celestialType == celestialTypeVanilla || celestialType == celestialTypeUnset || damage_source == null) return;
+            if (celestialType == celestialTypeVanilla || celestialType == celestialTypeUnset || damage_source == null)
+                return;
 
             Block block = Block.getBlock(celestialType);
             ItemStack item_stack = damage_source.getItemAttackedWith();
@@ -37,11 +39,9 @@ public abstract class EntityMixin {
             }
 
             cir.setReturnValue(true);
-        }
-        else if (entity instanceof EntityCreeper) {
+        } else if (entity instanceof EntityCreeper) {
             cir.setReturnValue(damage_source.isExplosion());
-        }
-        else if (entity instanceof EntityWither) {
+        } else if (entity instanceof EntityWither) {
             cir.setReturnValue(damage_source.isExplosion());
         }
     }

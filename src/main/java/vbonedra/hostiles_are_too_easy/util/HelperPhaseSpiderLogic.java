@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.util;
+package vbonedra.hostiles_are_too_easy.util;
 
 import net.minecraft.*;
 
@@ -18,7 +18,7 @@ public class HelperPhaseSpiderLogic {
             int z = self.getBlockPosZ();
             double threat_pos_x = entityToAvoid == null ? self.posX : entityToAvoid.posX;
             double threat_pos_z = entityToAvoid == null ? self.posZ : entityToAvoid.posZ;
-            for(int attempts = 0; attempts < 64; ++attempts) {
+            for (int attempts = 0; attempts < 64; ++attempts) {
                 int dx = self.rand.nextInt(11) - 5;
                 int dy = self.rand.nextInt(9) - 4;
                 int dz = self.rand.nextInt(11) - 5;
@@ -26,15 +26,15 @@ public class HelperPhaseSpiderLogic {
                     int try_x = x + dx;
                     int try_y = y + dy;
                     int try_z = z + dz;
-                    double try_pos_x = (double)try_x + (double)0.5F;
-                    double try_pos_z = (double)try_z + (double)0.5F;
+                    double try_pos_x = (double) try_x + (double) 0.5F;
+                    double try_pos_z = (double) try_z + (double) 0.5F;
                     if (!(World.getDistanceSqFromDeltas(try_pos_x - threat_pos_x, try_pos_z - threat_pos_z) < min_distance_sq) &&
                             try_y >= 1 &&
                             self.worldObj.blockExists(try_x, try_y, try_z)
                     ) {
                         do {
                             --try_y;
-                        } while(!self.worldObj.isBlockSolid(try_x, try_y, try_z) && try_y >= 1);
+                        } while (!self.worldObj.isBlockSolid(try_x, try_y, try_z) && try_y >= 1);
 
                         if (try_y >= 1) {
                             ++try_y;
@@ -77,7 +77,7 @@ public class HelperPhaseSpiderLogic {
             int y = MathHelper.floor_double(pos_y);
             int z = MathHelper.floor_double(pos_z);
             if (y >= 1 && entity.worldObj.blockExists(x, y, z)) {
-                while(true) {
+                while (true) {
                     --y;
                     if (entity.worldObj.isBlockSolid(x, y, z)) {
                         ++y;
@@ -93,7 +93,7 @@ public class HelperPhaseSpiderLogic {
                                 double distance = World.getDistanceFromDeltas(delta_pos_x, delta_pos_y, delta_pos_z);
                                 entity.worldObj.blockFX(
                                         EnumBlockFX.particle_trail, x, y, z,
-                                        (new SignalData()).setByte(particle.ordinal()).setShort((int)((double)16.0F * distance))
+                                        (new SignalData()).setByte(particle.ordinal()).setShort((int) ((double) 16.0F * distance))
                                                 .setApproxPosition(
                                                         MathHelper.floor_double(entity.posX),
                                                         MathHelper.floor_double(entity.posY),

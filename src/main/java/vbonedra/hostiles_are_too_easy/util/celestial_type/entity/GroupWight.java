@@ -1,10 +1,13 @@
-package  vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
+package vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
 
-import net.minecraft.*;
+import net.minecraft.EntityWight;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialGroup;
 
 public final class GroupWight extends CelestialGroup {
-    private GroupWight() { super(EntityWight.class); }
+    private GroupWight() {
+        super(EntityWight.class);
+    }
+
     public static final GroupWight INSTANCE = new GroupWight();
     public static final Celestial
             LIEUTENANT = INSTANCE.newCelestial("entity.wight.lieutenant"),

@@ -1,6 +1,9 @@
-package  vbonedra.hostiles_are_too_easy.achievement_lib;
+package vbonedra.hostiles_are_too_easy.achievement_lib;
 
-import net.minecraft.*;
+import net.minecraft.Achievement;
+import net.minecraft.AchievementList;
+import net.minecraft.Item;
+import net.minecraft.ItemGelatinousSphere;
 import vbonedra.achievement_lib.core.AchievementExtended;
 import vbonedra.achievement_lib.core.std.default_tab.RenderBackgroundDefault;
 import vbonedra.achievement_lib.core.std.default_tab.TabStandard;

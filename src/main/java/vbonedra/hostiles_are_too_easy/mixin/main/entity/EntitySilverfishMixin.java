@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.entity;
+package vbonedra.hostiles_are_too_easy.mixin.main.entity;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -12,19 +12,26 @@ import vbonedra.hostiles_are_too_easy.util.celestial_type.entity.SilverfishBlock
 
 @Mixin(EntitySilverfish.class)
 public abstract class EntitySilverfishMixin extends EntityMob implements ICelestialType {
-    @Unique private int celestialType = 0;
-    @Override public int HATE$getCelestialType() {
+    @Unique
+    private int celestialType = 0;
+
+    @Override
+    public int HATE$getCelestialType() {
         return this.celestialType;
     }
-    @Override public void HATE$setCelestialType(int type) {
+
+    @Override
+    public void HATE$setCelestialType(int type) {
         this.celestialType = type;
         this.applyCelestialAttributes();
     }
+
     public EntitySilverfishMixin(World par1World) {
         super(par1World);
     }
 
-    @Unique private void applyCelestialAttributes() {
+    @Unique
+    private void applyCelestialAttributes() {
         if (this.celestialType > 0) {
             float damage = 1.0F;
             float health = 4.0F;

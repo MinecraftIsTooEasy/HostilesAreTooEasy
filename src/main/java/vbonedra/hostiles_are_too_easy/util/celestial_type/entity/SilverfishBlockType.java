@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
+package vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
 
 import net.minecraft.*;
 import vbonedra.hostiles_are_too_easy.util.DifficultyMode;
@@ -17,7 +17,9 @@ public class SilverfishBlockType {
     }
 
     // TODO: add experience for each blockfish, if replaceBlockDrop its same xp as if it was broken block, unless its base multiplied by value saved there
-    public record BlockData(Rarity rarity, Class<? extends EntitySilverfish> silverfishClass, boolean replaceBlockDrop) {}
+    public record BlockData(Rarity rarity, Class<? extends EntitySilverfish> silverfishClass,
+                            boolean replaceBlockDrop) {
+    }
 
     public static final Map<Integer, BlockData> blockDataMap = new HashMap<>();
 

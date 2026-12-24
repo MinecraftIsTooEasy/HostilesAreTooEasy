@@ -1,6 +1,7 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.ai;
+package vbonedra.hostiles_are_too_easy.mixin.main.ai;
 
-import net.minecraft.*;
+import net.minecraft.EntityAICreeperSwell;
+import net.minecraft.ServerPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;

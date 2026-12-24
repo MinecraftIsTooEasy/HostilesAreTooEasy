@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.entity;
+package vbonedra.hostiles_are_too_easy.mixin.main.entity;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -9,7 +9,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(EntityArachnid.class)
 public abstract class EntityArachnidMixin extends EntityMob {
-    @Shadow public abstract boolean peacefulDuringDay();
+    @Shadow
+    public abstract boolean peacefulDuringDay();
+
     public EntityArachnidMixin(World world) {
         super(world);
     }

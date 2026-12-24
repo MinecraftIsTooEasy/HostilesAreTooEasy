@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.util;
+package vbonedra.hostiles_are_too_easy.util;
 
 import net.minecraft.World;
 
@@ -13,7 +13,7 @@ public class DifficultyMode {
         if (worldObj.getWorldInfo().hasAchievementUnlocked(extremeMode)) difficulty_level = 2;
         if (worldObj.getWorldInfo().hasAchievementUnlocked(legendaryMode)) difficulty_level = 3;
         if (worldObj.getWorldInfo().hasAchievementUnlocked(endgameMode)) difficulty_level = 4;
-        return  difficulty_level;
+        return difficulty_level;
     }
 
 }

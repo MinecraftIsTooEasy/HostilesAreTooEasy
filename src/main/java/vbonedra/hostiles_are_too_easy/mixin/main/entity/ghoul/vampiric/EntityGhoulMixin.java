@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.entity.ghoul.vampiric;
+package vbonedra.hostiles_are_too_easy.mixin.main.entity.ghoul.vampiric;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -25,7 +25,7 @@ public abstract class EntityGhoulMixin extends EntityAnimalWatcher implements IC
                     float health = this.getHealth();
                     if (health > 0.0F) {
                         if (health < this.getMaxHealth()) {
-                            this.setHealth(health + Math.min(1.0F, result.getAmountOfHealthLost()*2));
+                            this.setHealth(health + Math.min(1.0F, result.getAmountOfHealthLost() * 2));
                         }
                     }
                 }

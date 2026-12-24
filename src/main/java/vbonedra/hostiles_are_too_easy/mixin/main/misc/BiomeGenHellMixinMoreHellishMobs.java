@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.misc;
+package vbonedra.hostiles_are_too_easy.mixin.main.misc;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -29,6 +29,7 @@ public class BiomeGenHellMixinMoreHellishMobs extends BiomeGenBase {
 
         if (!hellhoundWasAdded) this.spawnableMonsterList.add(new SpawnListEntry(EntityHellhound.class, 10, 1, 2));
         if (!demonSpiderWasAdded) this.spawnableMonsterList.add(new SpawnListEntry(EntityDemonSpider.class, 10, 1, 4));
-        if (!infernalCreeperWasAdded) this.spawnableMonsterList.add(new SpawnListEntry(EntityInfernalCreeper.class, 10, 1, 1));
+        if (!infernalCreeperWasAdded)
+            this.spawnableMonsterList.add(new SpawnListEntry(EntityInfernalCreeper.class, 10, 1, 1));
     }
 }

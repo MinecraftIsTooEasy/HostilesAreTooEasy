@@ -1,12 +1,12 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.achievement_trigger;
+package vbonedra.hostiles_are_too_easy.mixin.main.achievement_trigger;
 
-import net.minecraft.ServerPlayer;
 import net.minecraft.ServerConfigurationManager;
-import vbonedra.hostiles_are_too_easy.achievement_lib.HATEAchievementList;
+import net.minecraft.ServerPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import vbonedra.hostiles_are_too_easy.achievement_lib.HATEAchievementList;
 
 @Mixin(ServerConfigurationManager.class)
 public class ServerConfigurationManagerMixin {

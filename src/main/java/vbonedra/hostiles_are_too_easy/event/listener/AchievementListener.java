@@ -1,7 +1,8 @@
-package  vbonedra.hostiles_are_too_easy.event.listener;
+package vbonedra.hostiles_are_too_easy.event.listener;
 
 import moddedmite.rustedironcore.api.event.listener.IAchievementListener;
-import net.minecraft.*;
+import net.minecraft.EntityPlayer;
+import net.minecraft.ItemStack;
 import vbonedra.hostiles_are_too_easy.achievement_lib.HATEAchievementList;
 
 public class AchievementListener implements IAchievementListener {

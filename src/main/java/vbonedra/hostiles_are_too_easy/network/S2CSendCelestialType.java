@@ -1,8 +1,9 @@
-package  vbonedra.hostiles_are_too_easy.network;
+package vbonedra.hostiles_are_too_easy.network;
 
-import net.minecraft.*;
 import moddedmite.rustedironcore.network.Packet;
 import moddedmite.rustedironcore.network.PacketByteBuf;
+import net.minecraft.EntityPlayer;
+import net.minecraft.ResourceLocation;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialTracker;
 
 public class S2CSendCelestialType implements Packet {

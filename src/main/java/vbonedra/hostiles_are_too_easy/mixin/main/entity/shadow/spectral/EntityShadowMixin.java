@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.entity.shadow.spectral;
+package vbonedra.hostiles_are_too_easy.mixin.main.entity.shadow.spectral;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -75,7 +75,8 @@ public abstract class EntityShadowMixin extends EntityMob implements ICelestialT
                                         "random.fizz", 0.65F, 0.8F,
                                         "mob.ghast.fireball", 0.55F, 0.8F
                                 )) {
-                                    if (this.hasPath()) path.setCurrentPathIndex(path.getCurrentPathIndex() + teleportationPathIndex - 1);
+                                    if (this.hasPath())
+                                        path.setCurrentPathIndex(path.getCurrentPathIndex() + teleportationPathIndex - 1);
                                 }
                             }
                         }

@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.misc;
+package vbonedra.hostiles_are_too_easy.mixin.main.misc;
 
 import net.minecraft.EntityPlayer;
 import net.minecraft.ItemEnderEye;
@@ -17,7 +17,8 @@ public class ItemEnderEyeMixinWitherRequirement {
     //  but maybe it's better to make delay player-specific,
     //  so 2 players clicking frame won't interrupt each other, though who cares?
 
-    @Unique private int lastSoundTick = 0;
+    @Unique
+    private int lastSoundTick = 0;
 
     @Inject(method = "onItemRightClick(Lnet/minecraft/EntityPlayer;FZ)Z", at = @At("HEAD"), cancellable = true)
     private void restrictEyePlacement(EntityPlayer player, float partial_tick, boolean ctrl_is_down, CallbackInfoReturnable<Boolean> cir) {
@@ -42,14 +43,16 @@ public class ItemEnderEyeMixinWitherRequirement {
         }
     }
 
-    @Unique private void displayActionBarMessage(String text) {
+    @Unique
+    private void displayActionBarMessage(String text) {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.ingameGUI != null) {
             mc.ingameGUI.func_110326_a(text, false);
         }
     }
 
-    @Unique private void playClientWitherSound() {
+    @Unique
+    private void playClientWitherSound() {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.sndManager != null) {
             float pitch = (mc.theWorld.rand.nextFloat() - mc.theWorld.rand.nextFloat()) * 0.2F + 1.0F;

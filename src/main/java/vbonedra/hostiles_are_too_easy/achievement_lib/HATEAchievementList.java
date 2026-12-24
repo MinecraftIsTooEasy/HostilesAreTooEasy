@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.achievement_lib;
+package vbonedra.hostiles_are_too_easy.achievement_lib;
 
 import net.minecraft.*;
 import net.xiaoyu233.fml.reload.utils.IdUtil;
@@ -18,7 +18,7 @@ public class HATEAchievementList {
 
     public static void registerAchievements() {
         spawnWither = new Achievement(
-        IdUtil.getNextAchievementID(),
+                IdUtil.getNextAchievementID(),
                 "spawnWither",
                 1, 16,
                 Block.slowSand,

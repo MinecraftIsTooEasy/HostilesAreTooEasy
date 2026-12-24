@@ -1,10 +1,13 @@
-package  vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
+package vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
 
-import net.minecraft.*;
+import net.minecraft.EntitySquid;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialGroup;
 
 public final class GroupSquid extends CelestialGroup {
-    private GroupSquid() { super(EntitySquid.class); }
+    private GroupSquid() {
+        super(EntitySquid.class);
+    }
+
     public static final GroupSquid INSTANCE = new GroupSquid();
     public static final Celestial
             GLOW = INSTANCE.newCelestial("entity.squid.glow"),

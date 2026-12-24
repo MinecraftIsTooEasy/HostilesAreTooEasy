@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.entity;
+package vbonedra.hostiles_are_too_easy.mixin.main.entity;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,7 +20,8 @@ public abstract class EntityIronGolemMixin extends EntityGolem implements ICeles
         super(par1World);
     }
 
-    @Shadow private int attackTimer;
+    @Shadow
+    private int attackTimer;
 
     // it's fine to do it like this, since we set celestialType for BLOCK golems before they tick even once
     @Inject(method = "applyEntityAttributes()V", at = @At("RETURN"))
@@ -30,7 +31,7 @@ public abstract class EntityIronGolemMixin extends EntityGolem implements ICeles
             int celestialSubtype = CelestialTracker.getCelestialSubtype(this);
             double calculatedHealth = IronGolemBlockType.getMaxHealthForBlockId(celestialSubtype);
             this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setAttribute(calculatedHealth);
-            this.setHealth((float)calculatedHealth);
+            this.setHealth((float) calculatedHealth);
         }
     }
 
@@ -73,14 +74,14 @@ public abstract class EntityIronGolemMixin extends EntityGolem implements ICeles
 
             int num_drops = this.rand.nextInt(3);
 
-            for(int i = 0; i < num_drops; ++i) {
+            for (int i = 0; i < num_drops; ++i) {
                 this.dropItem(Block.plantRed.blockID, 1);
             }
 
             if (recently_hit_by_player && !this.has_taken_massive_fall_damage) {
                 num_drops = 3 + this.rand.nextInt(3 + damage_source.getLootingModifier());
 
-                for(int i = 0; i < num_drops; ++i) {
+                for (int i = 0; i < num_drops; ++i) {
                     this.dropItem(IronGolemBlockType.getItemForBlockId(celestialSubtype), 1);
                 }
             }

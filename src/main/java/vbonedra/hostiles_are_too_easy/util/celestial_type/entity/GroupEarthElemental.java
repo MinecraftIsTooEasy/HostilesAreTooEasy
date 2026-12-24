@@ -1,10 +1,13 @@
-package  vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
+package vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
 
-import net.minecraft.*;
+import net.minecraft.EntityEarthElemental;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialGroup;
 
 public final class GroupEarthElemental extends CelestialGroup {
-    private GroupEarthElemental() { super(EntityEarthElemental.class); }
+    private GroupEarthElemental() {
+        super(EntityEarthElemental.class);
+    }
+
     public static final GroupEarthElemental INSTANCE = new GroupEarthElemental();
     public static final Celestial
             MIMIC = INSTANCE.newCelestial("entity.earth_elemental.mimic"),

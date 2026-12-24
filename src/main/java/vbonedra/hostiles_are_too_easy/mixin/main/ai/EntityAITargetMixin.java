@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.ai;
+package vbonedra.hostiles_are_too_easy.mixin.main.ai;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -11,7 +11,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(EntityAITarget.class)
 public abstract class EntityAITargetMixin {
 
-    @Shadow protected EntityCreature taskOwner;
+    @Shadow
+    protected EntityCreature taskOwner;
 
     @Inject(method = "shouldCheckSight", at = @At("RETURN"), cancellable = true)
     private void shouldCheckSight(Entity potential_target, CallbackInfoReturnable<Boolean> cir) {
@@ -20,15 +21,13 @@ public abstract class EntityAITargetMixin {
                 if (!this.taskOwner.worldObj.canBlockSeeTheSky(this.taskOwner.getBlockPosX(), this.taskOwner.getBlockPosY(), this.taskOwner.getBlockPosZ())) {
                     cir.setReturnValue(false);
                 }
-            }
-            else if (this.taskOwner.isEntityUndead()) {
+            } else if (this.taskOwner.isEntityUndead()) {
                 if (potential_target instanceof EntityLivingBase entityLivingBase) {
                     if (entityLivingBase.getHealth() <= entityLivingBase.getMaxHealth() * 0.4) {
                         cir.setReturnValue(false);
                     }
                 }
-            }
-            else if (this.taskOwner.isArthropod()) {
+            } else if (this.taskOwner.isArthropod()) {
                 if (potential_target instanceof EntityLivingBase entityLivingBase) {
                     if (entityLivingBase.getHealth() <= entityLivingBase.getMaxHealth() * 0.2) {
                         cir.setReturnValue(false);

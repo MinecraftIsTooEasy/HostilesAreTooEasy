@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main;
+package vbonedra.hostiles_are_too_easy.mixin.main;
 
 import net.minecraft.*;
 import org.spongepowered.asm.mixin.Mixin;
@@ -19,8 +19,10 @@ public abstract class EntityLivingBaseMixinMaxHealth extends Entity implements I
         super(par1World);
     }
 
-    @Unique private boolean loadedFromNbt = false;
-    @Unique private boolean spawnHealApplied = false;
+    @Unique
+    private boolean loadedFromNbt = false;
+    @Unique
+    private boolean spawnHealApplied = false;
 
     @Inject(method = "getMaxHealth", at = @At("RETURN"), cancellable = true)
     private void getMaxHealth(CallbackInfoReturnable<Float> cir) {

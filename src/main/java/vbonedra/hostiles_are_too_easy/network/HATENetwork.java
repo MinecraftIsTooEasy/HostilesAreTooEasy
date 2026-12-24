@@ -1,8 +1,8 @@
-package  vbonedra.hostiles_are_too_easy.network;
+package vbonedra.hostiles_are_too_easy.network;
 
+import moddedmite.rustedironcore.network.PacketReader;
 import net.minecraft.ResourceLocation;
 import net.xiaoyu233.fml.FishModLoader;
-import moddedmite.rustedironcore.network.PacketReader;
 
 import static vbonedra.hostiles_are_too_easy.HostilesAreTooEasyMod.MOD_ID;
 

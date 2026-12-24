@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.network;
+package vbonedra.hostiles_are_too_easy.mixin.main.network;
 
 import moddedmite.rustedironcore.network.Network;
 import net.minecraft.Entity;
@@ -18,7 +18,8 @@ import vbonedra.hostiles_are_too_easy.util.celestial_type.ICelestialType;
 @Mixin(EntityTrackerEntry.class)
 public class EntityTrackerEntryMixinSendCelestialData {
 
-    @Shadow public Entity myEntity;
+    @Shadow
+    public Entity myEntity;
 
     @Inject(method = "tryStartWachingThis", at = @At(value = "TAIL"))
     private void tryStartWachingThis_SendCelestialType(ServerPlayer par1EntityPlayerMP, CallbackInfo ci) {
@@ -36,7 +37,6 @@ public class EntityTrackerEntryMixinSendCelestialData {
         if (celestialSubtype != CelestialData.celestialSubtypeUnset)
             Network.sendToClient(par1EntityPlayerMP, new S2CSendCelestialSubtype(this.myEntity.entityId, celestialSubtype));
     }
-
 
 
 }

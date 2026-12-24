@@ -1,10 +1,13 @@
-package  vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
+package vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
 
-import net.minecraft.*;
+import net.minecraft.EntityGiantVampireBat;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialGroup;
 
 public final class GroupGiantVampireBat extends CelestialGroup {
-    private GroupGiantVampireBat() { super(EntityGiantVampireBat.class); }
+    private GroupGiantVampireBat() {
+        super(EntityGiantVampireBat.class);
+    }
+
     public static final GroupGiantVampireBat INSTANCE = new GroupGiantVampireBat();
     public static final Celestial
             STEALER = INSTANCE.newCelestial("entity.giant_vampire_bat.stealer");

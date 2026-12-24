@@ -1,6 +1,8 @@
-package  vbonedra.hostiles_are_too_easy.util.visual_util;
+package vbonedra.hostiles_are_too_easy.util.visual_util;
 
-import net.minecraft.*;
+import net.minecraft.DynamicTexture;
+import net.minecraft.Minecraft;
+import net.minecraft.ResourceLocation;
 
 import java.awt.image.BufferedImage;
 
@@ -30,12 +32,10 @@ public class TextureCreator {
     public static final ResourceLocation SQUID_BASE = new ResourceLocation("textures/entity/squid.png");
 
 
-
     // this must take texture data, change it and return
     // each method must do its own thing, no combined functions
     // then in any use case code must be changed to save texture data into dynamic texture and do whatever it did
     // maybe prebake all textures at register and not runtime? some random and environment textures would still be made in runtime
-
 
 
 }

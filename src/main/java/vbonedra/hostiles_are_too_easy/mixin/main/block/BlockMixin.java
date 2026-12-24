@@ -1,6 +1,9 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main.block;
+package vbonedra.hostiles_are_too_easy.mixin.main.block;
 
-import net.minecraft.*;
+import net.minecraft.Block;
+import net.minecraft.BlockBreakInfo;
+import net.minecraft.EntitySilverfish;
+import net.minecraft.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

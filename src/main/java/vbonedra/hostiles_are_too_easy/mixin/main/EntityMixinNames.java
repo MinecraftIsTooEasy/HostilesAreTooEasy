@@ -1,6 +1,9 @@
-package  vbonedra.hostiles_are_too_easy.mixin.main;
+package vbonedra.hostiles_are_too_easy.mixin.main;
 
-import net.minecraft.*;
+import net.minecraft.Entity;
+import net.minecraft.EntityHorse;
+import net.minecraft.EntityLiving;
+import net.minecraft.EntityOcelot;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

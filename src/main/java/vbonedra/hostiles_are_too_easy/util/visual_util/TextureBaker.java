@@ -1,15 +1,16 @@
-package  vbonedra.hostiles_are_too_easy.util.visual_util;
+package vbonedra.hostiles_are_too_easy.util.visual_util;
 
-import net.minecraft.*;
+import net.minecraft.Render;
+import net.minecraft.ResourceLocation;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialGroup.Celestial;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.List;
 
+import static vbonedra.hostiles_are_too_easy.HostilesAreTooEasyMod.HATE_LOGGER;
 import static vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialData.hasCelestialType;
 import static vbonedra.hostiles_are_too_easy.util.visual_util.TexturePacker.*;
-import static vbonedra.hostiles_are_too_easy.HostilesAreTooEasyMod.HATE_LOGGER;
 
 public final class TextureBaker {
 
@@ -26,7 +27,8 @@ public final class TextureBaker {
     /**
      * Main or Glow may be null. id must be unique within a list, since it represents the step
      */
-    public record Layer(Celestial celestial, String id, MainStep main, GlowStep glow, boolean subtypeDependant) {}
+    public record Layer(Celestial celestial, String id, MainStep main, GlowStep glow, boolean subtypeDependant) {
+    }
 
     /**
      * Bakes custom texture and custom glowing texture in order of listing.

@@ -1,10 +1,13 @@
-package  vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
+package vbonedra.hostiles_are_too_easy.util.celestial_type.entity;
 
-import net.minecraft.*;
+import net.minecraft.EntityGhast;
 import vbonedra.hostiles_are_too_easy.util.celestial_type.CelestialGroup;
 
 public final class GroupGhast extends CelestialGroup {
-    private GroupGhast() { super(EntityGhast.class); }
+    private GroupGhast() {
+        super(EntityGhast.class);
+    }
+
     public static final GroupGhast INSTANCE = new GroupGhast();
     public static final Celestial
             GHOST = INSTANCE.newCelestial("entity.ghast.ghost"),

@@ -1,4 +1,4 @@
-package  vbonedra.hostiles_are_too_easy.register;
+package vbonedra.hostiles_are_too_easy.register;
 
 import huix.glacier.api.entrypoint.IGameRegistry;
 import vbonedra.achievement_lib.core.tab.TabRegistry;
@@ -8,7 +8,7 @@ import static vbonedra.hostiles_are_too_easy.achievement_lib.HATEAchievementList
 
 public class HostilesAreTooEasyRegistryInit implements IGameRegistry {
     @Override
-	public void onGameRegistry() {
+    public void onGameRegistry() {
         registerAchievements();
         TabRegistry.register(TabHATEWorldDifficultyMode.class);
     }
